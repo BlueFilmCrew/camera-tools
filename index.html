@@ -6,7 +6,7 @@
 <title>Cinema Camera Tools</title>
 <meta name="claude:search" content="A depth of field calculator for cinema cameras and lenses. Pick a camera and recording mode, a circle of confusion with the screen it suits (phone, TV, theatre), a lens brand and set, a T-stop and a focus distance, and it shows the near and far limits, lens coverage and a simulated frame with background blur. Looks like black film strips on warm paper with yellow film-can labels. Similar to pCAM or a DoF chart.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=IBM+Plex+Mono:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=IBM+Plex+Mono:wght@700&family=Barlow:wght@500&display=swap" rel="stylesheet">
 <style>
 /* Same look as the Crew Pay Calculator: warm paper page, black film strips, yellow film-can accent, handwriting */
 :root{color-scheme:light;--paper:#efe9da;--amb:#f5c400;--film:#111;--edge:#e8a33d}
@@ -23,7 +23,7 @@ h1{font-size:max(min(33px,7.7vw),min(5.6vw,58px));-webkit-text-stroke:.045em cur
 main{padding-block:clamp(20px,3vw,40px);max-width:1370px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
 .col{display:grid;gap:22px}
 .vh{background:#24262a;padding:12px 16px;border-radius:6px 6px 0 0}
-@media(max-width:940px){main{grid-template-columns:minmax(0,1fr)}.col{display:contents}.o2{order:1}.o1{order:2}.o3{order:3}.o4{order:4}.o5{order:5}.o6{order:6}}
+@media(max-width:940px){main{grid-template-columns:minmax(0,1fr)}.col{display:contents}.o2{order:1}.o1{order:2}.o3{order:3}.o6{order:4}}
 /* film strip: dark band with punched sprocket holes; each .fr is a frame with edge print */
 .strip{--hole:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='22'%3E%3Crect y='5.5' width='16' height='11' rx='2.5'/%3E%3C/svg%3E");position:relative;background:var(--film);padding:18px 32px;border-radius:3px;color:#ececea;color-scheme:dark;counter-reset:fr;display:grid;gap:18px}
 .strip::before,.strip::after{content:"";position:absolute;top:0;bottom:0;width:16px;background:var(--paper);-webkit-mask:var(--hole) 0 0/16px 22px no-repeat space;mask:var(--hole) 0 0/16px 22px;mask-repeat:no-repeat space;-webkit-mask-repeat:no-repeat space}
@@ -78,24 +78,26 @@ button:hover{border-color:var(--amb)}
 .tl{color:#b4b8bd}
 svg{display:block;width:100%}
 svg text{font-family:Kalam,"Marker Felt",cursive;fill:#ececea}
-.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 14px;margin:0}
-.foc{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:6px;margin-top:14px}.foc:empty{display:none}
-.foc.card{margin-top:4px;grid-template-columns:repeat(auto-fill,minmax(98px,1fr))}.foc.card span{font-size:13px;color:#b4b8bd}.foc.card .on span{color:#111}.foc button:disabled{opacity:.38;cursor:not-allowed;border-color:#55585d}
-.foc button{display:block;padding:5px 2px;min-height:44px;line-height:1.2;text-align:center}.foc b{display:block;font-size:17px}.foc span{font-size:15px}.foc .on{background:#f5c400;color:#111;border-color:#f5c400}.foc .on span{color:#111}
-.nums dt{font-size:14px;color:#b4b8bd;line-height:1.2}.nums dd{margin:0;font-weight:700;font-size:20px;line-height:1.25}
-@media(max-width:520px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .yes{color:#6fdc8c}.near{color:#f5c400}.out .no{color:#ff6f5e}.crop{color:#b4b8bd;font-size:16px;white-space:nowrap}.scaled{color:#6fdc8c}
 .dim{paint-order:stroke;stroke:#25272a;stroke-width:4px;stroke-linejoin:round}.out{font-size:19px;margin:12px 0 0;line-height:1.35}
 
 footer{max-width:1370px;margin:0 auto;padding-bottom:48px;font-size:16px}
 footer h2{color:#111;margin:0}footer summary{display:flex;align-items:center;gap:12px;cursor:pointer;list-style:none;width:fit-content;min-height:44px}footer summary::-webkit-details-marker{display:none}footer summary::after{content:"";width:9px;height:9px;border:solid #111;border-width:0 3px 3px 0;transform:translateY(-3px) rotate(45deg)}footer details[open] summary::after{transform:translateY(3px) rotate(225deg)}footer summary:focus-visible{outline:3px solid #111;outline-offset:4px}footer details .c{margin-top:10px}footer .c{columns:300px 3;column-gap:32px}footer p{margin:0 0 10px;break-inside:avoid}
 footer a{color:#111}
-@media(max-width:520px){.lband{font-size:13px;letter-spacing:.02em}.g.one{grid-template-columns:minmax(0,1fr)}}
+.flr{display:grid;grid-template-columns:20px minmax(134px,1.5fr) minmax(52px,.7fr) minmax(84px,1fr);gap:8px;align-items:center;margin-top:8px}.flr b{font-size:20px;text-align:center;line-height:1}
+.flh{color:#b4b8bd;font-size:15px;margin-top:14px;margin-bottom:-5px}.flr select{padding:0 20px 0 8px;background-position:right 6px center}.flr input{padding:0 8px}.flr .cus{grid-column:2/-1}.fa{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:8px 0 12px}.fa p{margin:0}.fa button{width:auto;min-height:0;padding:4px 12px;font-size:15px}
+#flp{margin-top:16px}#flp svg{display:block;width:100%;border-radius:3px}
+.flt{width:100%;border-collapse:collapse;margin-top:14px;font-size:16px}.flt caption{text-align:left;color:#b4b8bd;font-size:15px}.flt th{font-weight:400;font-size:14px;color:#b4b8bd;text-align:left;padding:2px 0;line-height:1.2;vertical-align:bottom}.flt td{padding:4px 0;white-space:nowrap}.flt td:first-child,.flt th:first-child{width:28px;font-size:20px;font-weight:700}.flt td+td{padding-right:6px}
+.flt.big{margin-top:0;table-layout:fixed}.flt.big td{font-size:22px;font-weight:700}
+.go{background:var(--amb);border-color:var(--amb);color:#111}.go:hover{border-color:#fff}#flx button[hidden]{display:none}#flx .g button{padding:4px 6px}#flx .g button:nth-last-child(1 of :not([hidden])):nth-child(odd of :not([hidden])){grid-column:1/-1}
+@media(max-width:520px){.flt{font-size:15px}.flt th{font-size:13px}.flt th+th{padding-right:6px}.flh{font-size:13px;white-space:nowrap;word-spacing:-2px}.flr{gap:4px;grid-template-columns:15px minmax(0,1fr) 44px 74px}.flr select,.flr input{padding-left:6px;font-size:16px}.flr select{padding-right:15px;background-position:right 3px center}.lband{font-size:13px;letter-spacing:.02em}.g.one{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:370px){.flr{grid-template-columns:15px minmax(0,1fr) minmax(0,1fr);gap:5px;margin-top:12px}.flr>:nth-child(2){grid-column:2/-1}.flr>:nth-child(3){grid-column:2}}
+@media(max-width:360px){.flt{font-size:13px}.flt td:first-child,.flt th:first-child{width:20px}.flt td+td{padding-right:3px}.flt.big td{font-size:17px}#fhelp{overflow-wrap:anywhere}}
 </style>
 </head>
 <body>
 <header><div class="w"><h1>Cinema Camera Tools</h1></div>
-<div class="lband"><div class="w"><span>Cameras, Coverage, Focus, and Data</span><span id="count"></span></div></div></header>
+<div class="lband"><div class="w"><span>Cameras, Coverage, Focus, and Framelines</span><span id="count"></span></div></div></header>
 <svg id="art" width="0" height="0" style="position:absolute" aria-hidden="true"></svg>
 <main>
 <div class="col">
@@ -138,16 +140,26 @@ footer a{color:#111}
   <p class="mute" id="covh"></p></div>
   <div class="fr" data-e="C" id="mbs"><h2>Matte Box Coverage</h2>
     <label>Matte Box<select id="mb"></select></label>
-    <div aria-live="polite"><p class="out" id="mbm"></p><p class="out" id="mbf" style="margin-top:0"></p></div><p class="mute" id="mbh"></p><p class="mute" id="mbn">Results are estimates, please test to verify.</p></div>
+    <div aria-live="polite"><p class="out" id="mbm"></p><p class="out" id="mbf" style="margin-top:0"></p></div><p class="mute" id="mbh"></p><p class="mute" id="mbn">Results are estimates and may differ from real-world conditions.</p></div>
 </section>
-<section class="strip o5">
-  <div class="fr" data-e="D" id="rec"><h2>Recording Time</h2><div class="fit"><div id="rbig" class="huge" aria-live="polite"></div></div><div class="tl" id="rcap"></div>
-    <label style="margin-top:10px">Recording Mode<select id="mode2"></select></label>
-    <div class="g one" style="margin-top:10px"><label><span id="rcl"></span><select id="rc"></select></label><label>Frame Rate<select id="rf"></select></label></div>
-    <label id="rbw" hidden style="margin-top:10px">Data Rate (Mb/s)<input id="rb" inputmode="decimal" autocomplete="off"></label>
-    <div class="l" id="rml" style="margin-top:10px"></div><div class="foc card" id="rm" role="group" aria-labelledby="rml"></div>
-    <label id="rgw" hidden style="margin-top:10px">Card Size (GB)<input id="rg" inputmode="decimal" autocomplete="off"></label>
-    <dl class="nums" id="rn" style="margin-top:16px"></dl><p class="mute" id="rh"></p>
+<section class="strip o6" id="fls">
+  <div class="fr" data-e="E" id="flg"><h2>Frameline Generator</h2>
+    <p class="mute" id="ffor" style="margin:0"></p>
+    <div class="flr flh" aria-hidden="true"><span></span><span>Ratio</span><span>Scale %</span><span>Position</span></div>
+    <div id="flrows"></div>
+    <div class="fa"><p class="mute" id="fan"></p><button id="far" type="button">Use Safe Frameline</button></div>
+    <label id="fsw" style="margin-bottom:12px">Shading Outside Frame A<select id="fsd"><option value="0">None</option><option value="25">25%</option><option value="50">50%</option><option value="75">75%</option><option value="100">100%</option></select></label>
+    <div id="flp"></div>
+    <table class="flt"><caption>Frame Sizes</caption><thead id="fsh"></thead><tbody id="fsb"></tbody></table>
+  </div>
+  <div class="fr" data-e="E" id="flu"><h2>User Rectangles</h2>
+    <table class="flt big"><thead id="urh"></thead><tbody id="urb"></tbody></table>
+  </div>
+  <div class="fr" data-e="E" id="flx"><h2>Frameline File</h2>
+    <label>File Name<input id="fn" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+    <div class="g" style="margin-top:10px"><button id="fdl" type="button" class="go">Download XML</button><button id="fcp" type="button">Copy XML</button><button id="fpn" type="button">Overlay PNG</button></div>
+    <p class="mute" id="fmsg" aria-live="polite"></p>
+    <p class="mute" id="fhelp"></p>
   </div>
 </section>
 </div>
@@ -159,13 +171,13 @@ footer a{color:#111}
 <p>The T-stop is used as the f-stop. A lens passes slightly less light than its f-number suggests, so real depth is usually a touch shallower than shown.</p>
 <p>Lens makers' own charts can be tighter. At the same 0.025 mm circle of confusion, ZEISS's Master Prime charts nearly match this page at 50 mm, but show clearly less depth at 25, 35 and 100 mm. Pick a smaller circle of confusion when a miss would hurt, and check focus by eye.</p>
 <p>The background in the example shot blurs by distance, and those distances are estimated from the picture. The eyes stay on the top third line, or on the third line of your framelines when they are on. Framing and blur follow your camera, lens, stop and distance. Below about 13 mm on full frame the background widens a little less than it really would. The vignette edge gets sharper as you focus closer or stop down. The focus part is exaggerated so you can see it.</p>
-<p>Lens coverage compares the lens's image circle with the diagonal of the recording mode. Where circles are listed for each focal length, they change as you change lens. Coverage, the safe area and the scaled frame all go by the published circle. On primes, focusing closer can make the circle bigger. Where the whole lens moves to focus, that is about 1 plus the magnification, and the faint dashed ring shows it. It is only an estimate, and makers do not publish it, so it never counts toward coverage. Lenses that focus very close by moving glass inside, such as macros and the MiniHawks, get no ring. It does not include the T-stop, so test on the camera when it is close.</p>
+<p>Lens coverage compares the lens's image circle with the diagonal of the recording mode. Where circles are listed for each focal length, they change as you change lens. Coverage, the safe area and the scaled frame all go by the published circle. On primes, focusing closer can make the circle bigger. Where the whole lens moves to focus, that is about 1 plus the magnification, and the faint dashed ring shows it. It is only an estimate, and makers do not publish it, so it never counts toward coverage. Lenses that focus very close by moving glass inside, such as macros and the MiniHawks, get no ring. It does not include the T-stop, so test on the camera when it is close. When no circle has been published for a lens, a default for its format is used (31.1 mm for Super 35, 43.3 mm for full frame, 59.9 mm for 65 mm), marked Default, and coverage reads Likely or Unlikely.</p>
 <p>Lens weights are for the lens alone and can vary a little by mount. Where no weight is shown, none was found.</p>
 <p>An expander multiplies the focal length, the T-stop and the image circle by its number, and a reducer shrinks them the same way. Close focus stays the same. The adapter's own glass can limit coverage too, and not every lens fits every adapter.</p>
 <p>Useable coverage means the circle is short of the corners by 2% or less. The dark corners are then about a thousandth of the picture, so they are hard to spot, but bright skies and plain walls can still show them. The safe area is how much of the width and height you can keep with clean corners, by the published circle. At 86%, set your framelines to 86% or punch in to match. When the lens does not cover your framelines, a dashed green frame shows that same shape scaled down until it does.</p>
 <p>Matte box coverage uses ARRI's Matte Box Checker for the ARRI lenses it lists. Those results were made with ARRI's own LMB 4x5 and LMB 6x6, so other brands can differ a little. Three stages uses their rotating version, the deeper one. Everything else is an estimate fitted to the same results. It works from the angle of view and typical distances from the lens to each filter stage, with the lens wide open. Your lens may sit nearer or farther than that. Flags, eyebrows, rings, tilted filters and the matte box's own hood are not included.</p>
 <p>On zooms the circle is smallest at the wide end and grows as you zoom in. Fifteen zooms in the Cine Lens image circle database have both ends listed, and the rest follow the same pattern: a 10x zoom gains about a quarter, a 3x zoom about a tenth. Focus distance is left out for zooms.</p>
-<p>Recording time comes from each maker's published data rates, scaled by the pixels in the recording mode and the frame rate. Constant-quality codecs change with the picture, so treat the times as a guide. Ones marked Est. have no published rate. Frame rates stop at the top speed listed for the camera, mode, codec and card, and some need a paid licence or newer firmware. Times allow for the space a card loses to formatting.</p>
+<p>Frameline files follow the makers' own tools: the ARRI Frame Line Tool and Sony's VENICE 2 Frame Line Tool. ARRI's file changes with the camera, and each one matches what ARRI's tool writes for that body. User rectangles are worked out as shares of the picture, so they can be a few pixels off a file. The section shows only for cameras and modes that can load a frameline file, which today means the ARRI bodies and the VENICE 2. It uses the camera, recording mode and lens you have chosen, and Frame A starts on the framelines and safe scale from Lens Coverage until you edit it. Always check the lines on the camera before you shoot.</p>
 <p>Probe lenses put their optics at the tip, so depth is worked out from the front of the lens. Distances still read from the sensor. The angled and periscope versions are treated the same as the straight ones.</p>
 <p>Anamorphic depth uses the marked focal length. Sensor and lens figures come from the maker's own specs first. Where the maker lists nothing, they come from the CineD and Cinematography Salon lens databases, B&amp;H and rental-house listings. The Super Speed and Standard Speed circles are bench figures from True Lens Services and Offshoot. RED, Blackmagic and ALEXA 65 crop sizes are worked out from pixel counts. Modes marked Approx. are worked out from the full sensor size, because the maker does not list that mode in millimetres.</p></div></details>
 </footer>
@@ -214,7 +226,8 @@ const CAMS=[
 ['RED','SCARLET MX 5K',[['5K full frame',27.7,14.6]]],
 ['RED','RED ONE',[['4K full frame',24.2,12.5]]],
 ['Sony','VENICE 2 8K',[['8.6K 3:2',35.9,24],['8.6K 17:9',35.9,19],['8.2K 17:9',34.1,18],['8.2K 2.39:1',34.1,14.3],['8.1K 16:9',33.8,19],['7.7K 16:9',32,18],['5.8K S35 6:5 (anamorphic)',24.1,20.2],['5.8K S35 4:3',24.1,17.8],['5.8K S35 17:9',24.1,12.7],['5.5K S35 2.39:1',22.8,9.55],['5.4K S35 16:9',22.6,12.7]]],
-['Sony','VENICE / VENICE 2 6K',[['6K 3:2',35.9,24],['6K 17:9',36,19],['6K 1.85:1',36,19.4],['6K 2.39:1',35.9,15],['5.7K 16:9',33.7,19],['4K S35 6:5 (anamorphic)',24.3,20.4],['4K S35 4:3 (anamorphic)',24.3,18],['4K S35 17:9',24.3,12.8],['4K S35 2.39:1',24.3,10.3],['3.8K S35 16:9',22.8,12.8]]],
+['Sony','VENICE 2 6K',[['6K 3:2',35.9,24],['6K 17:9',36,19],['6K 1.85:1',36,19.4],['6K 2.39:1',35.9,15],['5.7K 16:9',33.7,19],['4K S35 6:5 (anamorphic)',24.3,20.4],['4K S35 4:3 (anamorphic)',24.3,18],['4K S35 17:9',24.3,12.8],['4K S35 2.39:1',24.3,10.3],['3.8K S35 16:9',22.8,12.8]]],
+['Sony','VENICE',[['6K 3:2',35.9,24],['6K 17:9',36,19],['6K 1.85:1',36,19.4],['6K 2.39:1',35.9,15],['5.7K 16:9',33.7,19],['4K S35 6:5 (anamorphic)',24.3,20.4],['4K S35 4:3 (anamorphic)',24.3,18],['4K S35 17:9',24.3,12.8],['4K S35 2.39:1',24.3,10.3],['3.8K S35 16:9',22.8,12.8]]],
 ['Sony','BURANO',[['FF 8.6K 16:9',35.9,20.2],['FF 8.6K 17:9',35.9,18.9],['FFc 6K 16:9',33.6,18.9],['FFc 6K 17:9',33.6,17.7],['FF 5.8K 6:5 (anamorphic)',24.2,20.2],['FFc 3.8K 16:9',32,18],['S35 5.8K 16:9',24,13.5],['S35 5.8K 17:9',24,12.6],['S35 4.3K 4:3',23.6,17.7],['S35c 4K 17:9',17,9]]],
 ['Sony','FX9',[['FF 6K 17:9',35.7,18.8],['FF 6K 16:9 (approx.)',33.4,18.8],['FF crop 5K (approx.)',28.6,15],['S35 4K (approx.)',23.8,12.5]]],
 ['Sony','FX5',[['5K 3:2 Open Gate (approx.)',35.9,23.93],['5K 17:9 (approx.)',35.9,18.93],['5K 16:9 (approx.)',35.9,20.19],['3.8K 16:9 (approx.)',27.6,15.5],['Super 35 3.2K 16:9 (approx.)',23.5,13.2]]],
@@ -227,116 +240,6 @@ const CAMS=[
 ['Other','35mm film, Super 35 4-perf',[['Full aperture',24.89,18.66]]],
 ['Other','Custom sensor',[['Custom size',24.89,14]]]
 ];
-/* ---------- recording: how each body turns a mode into data ----------
-   PITCH: photosite size in mm, to get recorded pixels from the mode size. PIX: recorded pixels per mode where that does not work.
-   Codecs: [name, bits per pixel | {24:Mb/s,...} fixed rates by frame rate, {px:[w,h] recorded size, not/only: modes, o: file overhead}] */
-const PITCH={'ALEXA 35':27.99/4608,'ALEXA 35 Xtreme':27.99/4608,'ALEXA 265':.00825,'ALEXA 65':A65,'ALEXA Mini LF':.00825,'ALEXA LF':.00825,'ALEXA Mini':.00825,AMIRA:.00825,'ALEXA SXT':.00825,'ALEXA XT / Classic':.00825,
- 'URSA Cine 17K 65':B65,'URSA Cine 12K LF':BL,'PYXIS 12K':BL,'PYXIS 6K / Cinema Camera 6K':BF,'URSA Mini Pro 12K':BU,'URSA Mini Pro 4.6K G2':BG,'Pocket 6K / G2 / Pro':BP,'Pocket 4K':BM,
- 'V-RAPTOR 8K VV':RV,'V-RAPTOR 8K S35':RS,'KOMODO 6K':RK,'KOMODO-X 6K':RK,'MONSTRO 8K VV':RV,'HELIUM 8K S35':RH,'GEMINI 5K S35':RG,'DRAGON 6K / DRAGON-X':RD,
- 'VENICE 2 8K':35.9/8640,'VENICE / VENICE 2 6K':35.9/6048,BURANO:35.9/8632,FX5:35.9/5088};
-const PIX={'Ronin 4D 8K':[[8192,4320],[7680,4320],[8192,3424],[5568,2952]],'Ronin 4D 6K':[[6008,3168],[6008,2512],[4096,2160]],'Inspire 3 (X9-8K Air)':[[8192,4320],[7680,4320],[5568,2952]],'Inspire 2 (Zenmuse X7)':[[6016,3200]],
- 'GFX ETERNA 55':[[3840,2880],[3840,2160],[4096,2160],[5824,2436],[5440,2868],[3840,2160],[4096,2160],[4776,3184],[4776,2688],[4096,2160],[8192,4320],[7680,4320],[4664,3380],[4040,3380],[6382,3590],[4096,2160]],
- 'SCARLET-W 5K':[[5120,2700]],'RAVEN 4.5K':[[4608,2160]],'EPIC MX 5K':[[5120,2700]],'SCARLET MX 5K':[[5120,2700]],'RED ONE':[[4096,2304]],F65:[[4096,2160]],'F55 / F5':[[4096,2160]]};
-const UHD={px:[3840,2160]},C4K={px:[4096,2160]},XV={o:1.08};
-const braw=a=>a.map(x=>[`Blackmagic RAW ${x}:1`,12.08/x]),r3d=(k,a)=>a.map(x=>[`REDCODE RAW ${x}:1`,k/x]);
-const PR=[['ProRes 422 HQ',3.555,{max:4096}],['ProRes 422',2.37,{max:4096}],['ProRes 422 LT',1.65,{max:4096}]];
-const pr2=(t,o)=>[['ProRes 4444 XQ',8.97],['ProRes 4444',5.98],['ProRes 422 HQ',3.98]].map(([n,b])=>[`${n} (${t})`,b,o]);
-const pr=(x,q,h,o)=>[['ProRes 4444 XQ',x,o],['ProRes 4444',q,o],['ProRes 422 HQ',h,o]];
-const XAVCI=['XAVC-I 4K',{24:240,25:250,30:300,48:480,50:500,60:600,100:1000,120:1200},XV],XAVCL=['XAVC-L 4K',{30:100,60:150},XV],XS=['XAVC S 4K 4:2:2',{25:100,30:140,60:200,120:280},XV],XHS=['XAVC HS 4K 4:2:2',{25:100,60:200,120:280},XV],XSI=['XAVC S-I 4K',XAVCI[1],XV];
-const gb=(k,u,...a)=>a.map(x=>[k,x,(x<10?x*1000:x===16?16000:x)*u]); // card kind, size, share of the printed size that is really there to record on
-const CFB=gb('CFexpress',.95,512,1,2,4),SSD=gb('SSD',.95,1,2,4),CF2=gb('CFast 2.0',.955,128,256,512),MM=gb('Mini-Mag',.95,120,240,480,960),CFA=gb('CFexpress A',.98,160,480,960,1920),SDX=gb('SDXC',.95,128,256),AXS=gb('AXS',.92,512,1),SXR=gb('SXR Drive',.927,1,2);
-const DSMC=[...r3d(14,[5,3,8,12]),...PR];
-const REC={
-'ALEXA 35':{c:[['ARRIRAW',12.76,{o:1.1,not:/S16/}],...pr(9.04,6.06,4.08)],m:gb('Compact Drive',.927,1,2)},
-'ALEXA 35 Xtreme':{c:[['ARRIRAW',12.76,{o:1.1}],['ARRICORE (est.)',6.4],['ARRICORE Overdrive (est.)',6.4],...pr(9.04,6.06,4.08)],m:gb('Compact Drive',.927,1,2)}, // ARRICORE: no published rate, reported as about half of ARRIRAW
-'ALEXA 265':{c:[['ARRIRAW',12]],m:gb('Compact Drive',.927,1,2)},
-'ALEXA 65':{c:[['ARRIRAW',12.06]],m:SXR},
-'ALEXA Mini LF':{c:[['ARRIRAW',11.75,{not:/4\.3K|3\.2K|2\.8K S35/}],...pr(7.92,5.34,3.56)],m:gb('Compact Drive',.927,1)},
-'ALEXA LF':{c:[['ARRIRAW',12],...pr(7.92,5.34,3.56)],m:SXR},
-'ALEXA Mini':{c:[['ARRIRAW',12,{not:/3\.2K|S16/,full:/4:3/}],...pr(8.97,5.98,3.98,{not:/3\.4K|2\.8K 16|S16/}),...pr2('2K',{px:[2048,1152],only:/2\.8K 16/}),...pr2('HD',{px:[1920,1080],only:/S16/}),['ProRes 4444 XQ (4K UHD)',8.97,{...UHD,only:/3\.2K/}],['ProRes 4444 (4K UHD)',5.98,{...UHD,only:/3\.2K/}],['ProRes 422 HQ (4K UHD)',3.98,{...UHD,only:/3\.2K/}]],m:CF2},
-AMIRA:{c:[...pr(8.97,5.98,3.98),['ProRes 4444 (4K UHD)',5.98,UHD],['ProRes 422 HQ (4K UHD)',3.98,UHD]],m:CF2},
-'ALEXA SXT':{c:[['ARRIRAW',12.2],...pr(8.97,5.98,3.98)],m:SXR},
-'ALEXA XT / Classic':{c:[['ARRIRAW',12],...pr(8.97,5.98,3.98,{only:/3\.2K/}),...pr2('2K',{px:[2048,1152],only:/2\.8K/}),...pr2('2K 4:3',{px:[2048,1536],only:/4:3/})],m:[...gb('XR Drive',.927,512),...gb('SxS',.95,64,128)]},
-'URSA Cine 17K 65':{c:braw([8,3,12,18]),m:[...gb('Media Module',.95,8,16),...CFB]},
-'URSA Cine 12K LF':{c:braw([8,3,12,18]),m:[...gb('Media Module',.95,8,16),...CFB]},
-'PYXIS 12K':{c:braw([8,3,12,18]),m:[...CFB,...SSD]},
-'PYXIS 6K / Cinema Camera 6K':{c:braw([5,3,8,12]),m:[...CFB,...SSD]},
-'URSA Mini Pro 12K':{c:braw([8,5,12,18]),m:[...CF2,...SSD]},
-'URSA Mini Pro 4.6K G2':{c:[...braw([5,3,8,12]),...PR],m:[...CF2,...SSD]},
-'Pocket 6K / G2 / Pro':{c:[...braw([5,3,8,12]).map(x=>[...x,{not:/4K/}]),...PR.map(x=>[x[0],x[1],{only:/4K/}])],m:[...CF2,...SDX,...SSD]},
-'Pocket 4K':{c:[...braw([5,3,8,12]),...PR.map(x=>[x[0],x[1],{only:/17:9|Ultra/}])],m:[...CF2,...SDX,...SSD]},
-'Ronin 4D 8K':{c:[['ProRes RAW',3.82],['ProRes 422 HQ',3.385,{not:/Super/}],['ProRes 422 HQ (4K)',3.385,C4K]],m:[...gb('PROSSD',.935,1),...gb('CFexpress',.95,512),...SSD]},
-'Ronin 4D 6K':{c:[['ProRes RAW',3.82],['ProRes 4444 XQ',7.63],['ProRes 422 HQ',3.385],['ProRes 422 LT',1.58]],m:[...gb('PROSSD',.935,1),...gb('CFexpress',.95,512),...SSD]},
-'Inspire 3 (X9-8K Air)':{c:[['CinemaDNG',8],['ProRes RAW',4.01],['ProRes 422 HQ',3.55,{not:/Super/}],['ProRes 422 HQ (4K)',3.55,C4K]],m:gb('PROSSD',.935,1)},
-'Inspire 2 (Zenmuse X7)':{c:[['CinemaDNG (est.)',9.1],['ProRes RAW (est.)',4],['ProRes 422 HQ (4K)',3.555,C4K],['ProRes 4444 XQ (4K UHD)',8,UHD]],m:gb('CINESSD',.95,120,240,480)},
-'GFX ETERNA 55':{c:[['ProRes 422 HQ',3.555],['ProRes 422',2.37],['ProRes 422 LT',1.65],['H.265 720 Mb/s',{120:720}],['H.265 360 Mb/s',{120:360}],['H.265 200 Mb/s',{120:200}]],m:[...gb('CFexpress',.95,512,1,2),...SDX,...gb('SSD',.95,1,2)]},
-'V-RAPTOR 8K VV':{c:[['REDCODE RAW HQ',4],['REDCODE RAW MQ',2.807],['REDCODE RAW LQ',1.752],...PR],m:gb('CFexpress',.95,512,660,1,2),clip:6400},
-'KOMODO 6K':{c:[['REDCODE RAW HQ',4],['REDCODE RAW MQ',2.807],['REDCODE RAW LQ',1.752],...PR.slice(0,2)],m:gb('CFast 2.0',.95,256,512,1),clip:2240},
-'KOMODO-X 6K':{c:[['REDCODE RAW HQ',4],['REDCODE RAW MQ',2.807],['REDCODE RAW LQ',1.752],['ProRes 4444 XQ',8,{max:4096}],['ProRes 4444',5.33,{max:4096}],...PR],m:gb('CFexpress',.95,512,1,2),clip:4480},
-'MONSTRO 8K VV':{c:DSMC,m:MM},'HELIUM 8K S35':{c:DSMC,m:MM},'GEMINI 5K S35':{c:DSMC,m:MM},'DRAGON 6K / DRAGON-X':{c:DSMC,m:MM},
-'SCARLET-W 5K':{c:r3d(14,[8,5,12]),m:MM},'RAVEN 4.5K':{c:r3d(14,[8,5,12]),m:MM.slice(0,3)},
-'EPIC MX 5K':{c:r3d(14,[5,8,12]),m:gb('REDMAG',.95,64,128,256,512)},'SCARLET MX 5K':{c:r3d(14,[5,8,12]),m:gb('REDMAG',.95,64,128,256,512)},
-'RED ONE':{c:r3d(12,[8,10,12]),m:[...gb('RED Drive',.95,320,640),...gb('CF',.95,16)]},
-'VENICE 2 8K':{c:[['X-OCN XT',4.48],['X-OCN ST',3.07],['X-OCN LT',1.81],['ProRes 4444 (4K)',5.33,C4K],['ProRes 422 HQ (4K)',3.555,C4K]],m:AXS},
-'VENICE / VENICE 2 6K':{c:[['X-OCN XT',4.5],['X-OCN ST',3.09],['X-OCN LT',1.82],['XAVC-I 4K (Class 480)',{24:384,25:400,30:480,60:960},XV],['XAVC-I 4K (Class 300)',XAVCI[1],XV]],m:[...AXS,...gb('SxS',.95,128,256)]},
-BURANO:{c:[['X-OCN LT',1.81],['XAVC H-I HQ 8K',{24:960,25:1000,30:1200},{only:/8\.6K/}],['XAVC H-I SQ 8K',{24:640,25:667,30:800},{only:/8\.6K/}],['XAVC H-L 8K',{30:520},{only:/8\.6K 16:9/}],XAVCI],m:gb('CFexpress B',.98,480,960,1920)},
-FX9:{c:[XAVCI,XAVCL],m:gb('XQD',.83,64,128,240)},
-FX5:{c:[['X-OCN LT',1.81,{not:/3\.2K/}],['X-OCN C1',1.355,{not:/3\.2K/}],['X-OCN C2',1.088,{not:/3\.2K/}],[...XSI.slice(0,2),{o:1.08,only:/5K 1/}],[...XHS.slice(0,2),{o:1.08,only:/5K 16/}],[...XS.slice(0,2),{o:1.08,only:/5K 16/}],['XAVC S-I HD',{24:89,25:93,30:111,50:185,60:222},{o:1.08,only:/3\.2K/}]],m:[...CFA.slice(1),...SDX]},
-'FX3 / FX6':{c:[['XAVC-I 4K (FX6)',XAVCI[1],XV],['XAVC S-I 4K (FX3)',XAVCI[1],XV],['XAVC-L 4K (FX6)',XAVCL[1],XV],['XAVC S 4K 4:2:2 (FX3)',XS[1],XV],['XAVC HS 4K 4:2:2 (FX3)',XHS[1],XV]],m:[...CFA,...SDX]},
-FX2:{c:[XSI,XS,XHS],m:[...CFA,...SDX]},FX30:{c:[XSI,XS,XHS],m:[...CFA,...SDX]},
-F65:{c:[['F65RAW-SQ',{24:2010,25:2096,30:2513,60:5025}],['F65RAW-Lite',{24:1215,25:1267,30:1519,60:3037}]],m:gb('SRMemory',.92,256,512,1)},
-'F55 / F5':{c:[['X-OCN ST',3.11],['X-OCN LT',1.835],['Sony RAW',4.445],XAVCI],m:[...AXS,...gb('SxS',.95,64,128)]},
-'FS7 / FS7 II':{c:[XAVCI,XAVCL],m:gb('XQD',.83,64,128,240)},
-'35mm film, Super 35 4-perf':{film:1,c:[['4-Perf',16],['3-Perf',64/3],['2-Perf',32]],m:[['Magazine',200,200],['Magazine',400,400],['Magazine',1000,1000]]},
-'Custom sensor':{c:[],m:[...CFB]}
-};
-REC['V-RAPTOR 8K S35']=REC['V-RAPTOR 8K VV'];
-const FPS=[12,23.976,24,25,29.97,30,47.95,48,50,59.94,60,72,75,90,96,100,119.88,120,144,150,180,200,240,300,330,360,400,480,500,600,660];
-/* Top frame rate for each mode, in the order of the camera's mode list. */
-const TOP={
-'ALEXA 35':[75,75,120,120,120,120,100,100,120],'ALEXA 35 Xtreme':[120,150,150,150,240,120,330,330],'ALEXA 265':[60,60,60],'ALEXA 65':[60,60,60,60,60],
-'ALEXA Mini LF':[40,60,48,60,60,60,75,75,100],'ALEXA LF':[90,150,90],'ALEXA Mini':[30,60,200,50,200],AMIRA:[60],'ALEXA SXT':[90,120,120,96,96],'ALEXA XT / Classic':[75,120,120,96],
-'URSA Cine 17K 65':[60,60,60,60,60,60,60,60,60],'URSA Cine 12K LF':[80,90,100,120,80,100,130,130],'PYXIS 12K':[40,45,50,60,40,50,65,65],'PYXIS 6K / Cinema Camera 6K':[36,46,48,60,36,50,60],
-'URSA Mini Pro 12K':[60,60,75,60,120],'URSA Mini Pro 4.6K G2':[120,120,120,120,120],'Pocket 6K / G2 / Pro':[50,60,60,60,60,120],'Pocket 4K':[60,75,60,80,120],
-'Ronin 4D 8K':[60,60,75,60],'Ronin 4D 6K':[48,60,60],'Inspire 3 (X9-8K Air)':[60,60,60],'Inspire 2 (Zenmuse X7)':[30],
-'GFX ETERNA 55':[48,60,60,29.97,29.97,60,60,24,29.97,60,24,29.97,24,24,29.97,60],
-'V-RAPTOR 8K VV':[120,150,120,137,160,192,240,480],'V-RAPTOR 8K S35':[120,150,120,137,160,192,240,480],'KOMODO 6K':[40,48,60,120],'KOMODO-X 6K':[80,96,120,240],
-'MONSTRO 8K VV':[60,75,60,60,75,96,120,240],'HELIUM 8K S35':[60,75,60,60,75,96,120,240],'GEMINI 5K S35':[75,96,120,240],'DRAGON 6K / DRAGON-X':[75,96,120],
-'SCARLET-W 5K':[50],'RAVEN 4.5K':[120],'EPIC MX 5K':[96],'SCARLET MX 5K':[12],'RED ONE':[30],
-'VENICE 2 8K':[30,48,60,72,48,60,48,60,90,120,90],'VENICE / VENICE 2 6K':[60,72,72,90,72,72,75,110,120,110],BURANO:[30,30,60,60,30,120,60,60,60,120],
-FX9:[30,30,60,60],FX5:[60,60,120,60,60],'FX3 / FX6':[120,120],FX2:[30,60],FX30:[120],F65:[60],'F55 / F5':[120],'FS7 / FS7 II':[60]};
-/* Tighter limits by codec and card: (codec, card kind, card size, mode index, mode name) => fps, 0 when that card can't take it. */
-const at=(a,i)=>a[i]??a[a.length-1],isRaw=c=>/^ARRIRAW/.test(c),isPR=c=>/^ProRes/.test(c),isXQ=c=>/XQ/.test(c);
-const LIM={
-'ALEXA 35':(c,k,g,i)=>isRaw(c)?at(g===1?[35,45,55,65,65,65,55,55]:[75,75,120,120,120,120,100,100],i):at([60,75,100,120,120,120,75,90,120],i),
-'ALEXA 35 Xtreme':(c,k,g,i)=>at((g===1?[[35,45,55,65,85,55,230,260],[80,100,125,145,195,120,330,330],[80,100,125,145,195,125,505,590],[60,70,90,105,140,90,330,330],[90,110,135,150,210,120,330,330],[120,150,150,150,240,120,330,330]]
-  :[[80,95,125,140,190,120,330,330],[120,150,150,150,240,120,330,330],[165,200,210,240,240,210,660,660],[120,150,150,150,240,120,330,330],[120,150,150,150,240,120,330,330],[120,150,150,150,240,120,330,330]])[isRaw(c)?0:/Overdrive/.test(c)?2:/CORE/.test(c)?1:isXQ(c)?3:/4444/.test(c)?4:5],i),
-'ALEXA 265':(c,k,g,i)=>g===1?at([29,37,43],i):60,
-'ALEXA LF':(c,k,g,i)=>isRaw(c)?999:isXQ(c)?at([40,60,60],i):at([60,100,60],i),
-'ALEXA Mini':(c,k,g,i,n)=>isRaw(c)?/2\.8K 16/.test(n)?48:30:isXQ(c)?at([0,30,120,50,120],i):999,
-AMIRA:c=>isXQ(c)?30:60,
-'ALEXA SXT':(c,k,g,i)=>isPR(c)?Math.floor(4400/rateOf(recCodecsAll().find(x=>x[0]===c),1)/5)*5:999, // same ProRes throughput as the ALEXA LF
-'ALEXA XT / Classic':(c,k,g,i)=>isRaw(c)?k==='SxS'?0:999:k==='SxS'?/2K 4:3/.test(c)?48:/3\.2K/.test(mode()[0])?30:60:/3\.2K/.test(mode()[0])?60:999,
-'URSA Mini Pro 4.6K G2':(c,k,g,i)=>isPR(c)&&i<2?80:999,
-'Ronin 4D 8K':(c,k)=>/4K/.test(c)?k==='SSD'?60:/Super/.test(mode()[0])?60:120:k&&k!=='PROSSD'?0:isPR(c)&&!/RAW/.test(c)?30:999,
-'Ronin 4D 6K':(c,k)=>/Super/.test(mode()[0])?/RAW|XQ/.test(c)&&k&&k!=='PROSSD'?0:60:k==='SSD'?0:k==='CFexpress'?/422/.test(c)?30:0:999,
-'Inspire 3 (X9-8K Air)':(c,k,g,i)=>/DNG/.test(c)?i===2?50:25:/4K/.test(c)?i===2?60:120:/RAW/.test(c)?999:30,
-'GFX ETERNA 55':(c,k)=>isPR(c)&&k&&k!=='CFexpress'?0:999,
-'V-RAPTOR 8K VV':(c,k,g,i)=>isPR(c)?120:/HQ/.test(c)?at([60,75,60,75,96,138,240,480],i):/MQ/.test(c)?at([60,75,60,75,160,192,240,480],i):999,
-'KOMODO 6K':(c,k,g,i)=>isPR(c)?i===3?120:60:999,'KOMODO-X 6K':(c,k,g,i)=>isXQ(c)?60:/4444/.test(c)?80:isPR(c)?120:999,
-'VENICE 2 8K':(c,k,g,i)=>Math.min(isPR(c)?60:999,g===512?at([25,25,30,30,25,48,30,30,60,90,60],i):999),
-'VENICE / VENICE 2 6K':(c,k)=>/XAVC/.test(c)?k==='AXS'?0:60:k==='SxS'?0:999,
-'F55 / F5':(c,k)=>/XAVC/.test(c)?k==='AXS'?0:60:k==='SxS'?0:999,
-BURANO:c=>/ H-/.test(c)?30:999,
-FX5:(c,k)=>/OCN/.test(c)?k==='SDXC'?0:60:/S-I/.test(c)?60:999,
-'FX3 / FX6':c=>/S-I|XAVC-L/.test(c)?60:999,FX2:(c,k,g,i)=>999,FX30:c=>/S-I/.test(c)?60:999
-};
-LIM['V-RAPTOR 8K S35']=LIM['V-RAPTOR 8K VV'];
-/* MB/s: what RED's own media is rated for, and the ceiling of the card interface elsewhere. */
-const redMag=(k,g)=>g<300?225:310;
-const BUS={'MONSTRO 8K VV':redMag,'HELIUM 8K S35':redMag,'GEMINI 5K S35':redMag,'DRAGON 6K / DRAGON-X':redMag,'SCARLET-W 5K':()=>170,'RAVEN 4.5K':()=>140,'EPIC MX 5K':()=>225,'RED ONE':()=>42.6,
- 'Inspire 2 (Zenmuse X7)':()=>555,'Pocket 6K / G2 / Pro':k=>k==='SSD'?500:PORT[k],'Pocket 4K':k=>k==='SSD'?500:PORT[k]};
-const PORT={'CFast 2.0':525,SDXC:300,SSD:1000,CFexpress:1750,'CFexpress A':800,XQD:500};
 /* ---------- lenses. ic: image circle in mm at infinity for the set, or 's35' / 'ff' / 'lf' (65 mm) when only the format is published.
    primes p: [focal, max T, close focus m, image circle at that focal if known]
    zooms z: [wide, long, max T, close focus m, ramp starts at mm, T at long end] ---------- */
@@ -345,7 +248,7 @@ const LENS=[
 {g:'Full frame primes',n:'ZEISS Supreme Prime',ic:46.2,p:[[15,1.8,.35],[18,1.5,.35],[21,1.5,.35],[25,1.5,.26],[29,1.5,.33],[35,1.5,.32],[40,1.5,.42],[50,1.5,.45],[65,1.5,.6],[85,1.5,.84],[100,1.5,1.1],[135,1.5,1.4],[150,1.8,1.5],[200,2.2,2]]},
 {g:'Full frame primes',n:'Cooke S7/i',ic:46.3,p:[[16,2,.4],[18,2,.4],[21,2,.4],[25,2,.35],[27,2,.35],[32,2,.35],[40,2,.45],[50,2,.5],[65,2,.475],[75,2,.475],[100,2,.7],[135,2,.95],[180,2,1.3],[300,3.3,2.1]]},
 {g:'Full frame primes',n:'Canon CN-E / Sumire Prime',ic:43.3,p:[[14,3.1,.2],[20,1.5,.3],[24,1.5,.3],[35,1.5,.3],[50,1.3,.45],[85,1.3,.95],[135,2.2,1]]},
-{g:'Full frame primes',n:'Sigma FF High Speed Prime',ic:43.3,p:[[14,2,.27],[20,1.5,.276],[24,1.5,.25],[28,1.5,.3],[35,1.5,.3],[40,1.5,.4],[50,1.5,.4],[65,1.5,.65],[85,1.5,.85],[105,1.5,1],[135,2,.875]]},
+{g:'Full frame primes',n:'Sigma FF High Speed Prime',ic:43.3,p:[[14,2,.27],[20,1.5,.276],[24,1.5,.25],[28,1.5,.28],[35,1.5,.3],[40,1.5,.4],[50,1.5,.4],[65,1.5,.65],[85,1.5,.85],[105,1.5,1],[135,2,.875]]},
 {g:'Full frame primes',n:'DZOFILM Vespid Prime',ic:46.5,p:[[12,2.8,.2],[16,2.8,.25],[21,2.1,.3],[25,2.1,.305],[35,2.1,.305],[40,2.1,.3],[50,2.1,.366],[75,2.1,.61],[90,2.8,.285],[100,2.1,.711],[125,2.1,.787]]},
 {g:'Full frame primes',n:'ARRI Ensō Prime',ic:46,p:[[10.5,2.8,.267],[14,2.5,.267],[18,2.1,.203],[21,2.1,.216],[24,2.1,.229],[28,2.1,.229],[32,2.1,.254],[40,2.1,.279],[47,2.1,.318],[58,2.1,.356],[75,2.1,.432],[105,2.1,.597],[150,2.5,.775],[250,2.8,1.27]]},
 {g:'Full frame primes',n:'ARRI Moviecam',ic:43.3,p:[[16,2,.2],[20,2,.2],[24,2,.28],[28,2,.31],[35,2,.36],[40,2,.28],[50,2,.43],[60,1.5,.41],[85,2,.91],[100,2.8,1.07],[135,2.8,1.3],[180,2.8,1.45]]},
@@ -364,11 +267,11 @@ const LENS=[
 {g:'Full frame primes',n:'Leitz Hektor',ic:47.8,p:[[18,2.1,.22],[25,2.1,.3],[35,2.1,.35],[50,2.1,.5],[73,2.1,.75],[100,2.1,.85]]},
 {g:'Full frame primes',n:'Canon K35',ic:43,p:[[18,1.5,.3],[24,1.6,.3],[35,1.4,.3],[55,1.4,.61],[85,1.4,.91]]},
 {g:'Full frame primes',n:'Sigma Aizu Prime',ic:46.3,p:[[21,1.3,.35],[25,1.3,.31],[27,1.3,.33],[32,1.3,.34],[35,1.3,.35],[40,1.3,.38],[50,1.3,.48],[65,1.3,.61],[75,1.3,.73],[100,1.3,1],[125,1.3,1.25]]},
-{g:'Full frame primes',n:'Sigma FF Classic Prime',ic:43.3,p:[[14,3.2,.28],[20,2.5,.28],[24,2.5,.25],[28,2.5,.3],[35,2.5,.3],[40,2.5,.4],[50,2.5,.4],[65,2.5,.65],[85,2.5,.86],[105,2.5,1],[135,3.2,.87]]},
+{g:'Full frame primes',n:'Sigma FF Classic Prime',ic:43.3,p:[[14,3.2,.28],[20,2.5,.28],[24,2.5,.25],[28,2.5,.28],[35,2.5,.3],[40,2.5,.4],[50,2.5,.4],[65,2.5,.65],[85,2.5,.86],[105,2.5,1],[135,3.2,.87]]},
 {g:'Full frame primes',n:'Tokina Vista',ic:46.7,p:[[18,1.5,.45],[21,1.5,.36],[25,1.5,.35],[29,1.5,.35],[35,1.5,.41],[40,1.5,.45],[50,1.5,.48],[65,1.5,.69],[85,1.5,.95],[100,2.9,.3],[105,1.5,1.14],[135,1.5,1.4],[180,1.9,1.5]]},
 {g:'Full frame primes',n:'Tribe7 Blackwing7 T',ic:50,p:[[17,1.9,.22,52],[20.7,1.9,.23,50],[23.7,1.9,.26,50],[27,1.9,.34,55],[37,1.9,.457,60],[47,1.9,.445,60],[57,1.9,.483,60],[77,1.8,.66,60],[107,1.8,.685,62],[137,1.9,.813,62]]},
 {g:'Full frame primes',n:'DZOFILM Arles',ic:46.5,p:[[14,1.9,.28],[18,1.4,.29],[21,1.4,.33],[25,1.4,.35],[35,1.4,.35],[40,1.4,.4],[50,1.4,.5],[75,1.4,.75],[100,1.4,.9],[135,1.4,.98],[180,2.4,1.07]]},
-{g:'Full frame primes',n:'DZOFILM Vespid Retro',ic:46.5,p:[[16,2.8,.25],[25,2.1,.3],[35,2.1,.3],[50,2.1,.37],[75,2.1,.6],[100,2.1,.7],[125,2.1,.79]]},
+{g:'Full frame primes',n:'DZOFILM Vespid Retro',ic:46.5,p:[[16,2.8,.25],[25,2.1,.3],[35,2.1,.3],[50,2.1,.46],[75,2.1,.6],[100,2.1,.7],[125,2.1,.79]]},
 {g:'Full frame primes',n:'DZOFILM Vespid Prime 2',ic:46.5,p:[[18,1.9,0.25],[24,1.9,0.3],[35,1.9,0.3],[50,1.9,0.5],[85,1.9,0.74],[105,1.9,0.9]]},
 {g:'Full frame primes',n:'DZOFILM Vespid Cyber',ic:46.5,p:[[35,2.1,0.3],[50,2.1,0.46],[75,2.1,0.6]]},
 {g:'Full frame primes',n:'DZOFILM Gnosis Macro',ic:46.5,p:[[24,2.8,0.155],[32,2.8,0.167],[65,2.8,0.237],[90,2.8,0.258]]},
@@ -376,7 +279,7 @@ const LENS=[
 {g:'Full frame primes',n:'NiSi Aureus',ic:46,p:[[18,1.4,.254],[24,1.4,.33],[35,1.4,.356],[50,1.4,.559],[85,1.4,.914]]},
 {g:'Full frame primes',n:'Gecko-Cam Genesis G35',ic:46.3,p:[[14.5,3,.28],[16,2.4,.3],[20,1.8,.2],[25,1.4,.25],[35,1.4,.33],[50,1.4,.45],[85,1.4,1.12],[135,2,.8]]},
 {g:'Full frame primes',n:'Gecko-Cam Genesis Opia',ic:46.3,p:[[18,2,.2],[20,2,.2],[25,2,.3],[35,2,.3],[40,2,.3],[50,2,.3],[58,2,.3],[65,2,.4],[75,2,.5],[85,2,.5],[100,2,.7],[125,2,.7],[150,2,.9],[210,2,1.5]]},
-{g:'Full frame primes',n:'Schneider Xenon FF',ic:43,p:[[18,2.4,.4],[25,2.1,.3],[35,2.1,.36],[50,2.1,.5],[75,2.1,.76],[100,2.1,1]]},
+{g:'Full frame primes',n:'Schneider Xenon FF',ic:43,p:[[18,2.4,.46],[25,2.1,.3],[35,2.1,.36],[50,2.1,.5],[75,2.1,.76],[100,2.1,1]]},
 {g:'Full frame primes',n:'Samyang XEEN',ic:43,p:[[14,3.1,.28],[16,2.6,.3],[20,1.9,.2],[24,1.5,.25],[35,1.5,.33],[50,1.5,.45],[85,1.5,1.12],[135,2.2,.8]]},
 {g:'Full frame primes',n:'Samyang XEEN CF',ic:43.3,p:[[16,2.6,.3],[24,1.5,.25],[35,1.5,.33],[50,1.5,.45],[85,1.5,1.12],[135,2.2,.8]]},
 {g:'Full frame primes',n:'Samyang XEEN Meister',ic:43.2,p:[[14,2.6,.35],[24,1.3,.35],[35,1.3,.34],[50,1.3,.45],[85,1.3,.8]]},
@@ -389,7 +292,7 @@ const LENS=[
 {g:'Full frame primes',n:'CHIOPT Aura',ic:43.3,p:[[16,2.2,.25],[24,1.5,.3],[35,1.5,.36],[50,1.5,.35],[85,1.5,.91]]},
 {g:'Full frame primes',n:'CHIOPT Slasher Macro',ic:43.5,p:[[24,2,.23],[35,2,.23],[50,2,.24],[75,2.8,.27],[100,2.8,.39]]},
 {g:'Full frame primes',n:'SLR Magic APO HyperPrime',ic:44,p:[[25,2.1,.31],[32,2.1,.31],[50,2.1,.6],[85,2.1,.91]]},
-{g:'Full frame primes',n:'Thypoch Simera-C',ic:43.2,p:[[16,1.9,.16],[21,1.5,.23],[28,1.5,.4],[35,1.5,.45],[50,1.5,.49],[75,1.5,.55],[100,1.9,.85]]},
+{g:'Full frame primes',n:'Thypoch Simera-C',ic:43.2,p:[[16,1.9,.16],[21,1.5,.23],[28,1.5,.4],[35,1.5,.45],[50,1.5,.45],[75,1.5,.55],[100,1.9,.85]]},
 {g:'Full frame primes',n:'Panavision PanaSpeed',ic:46,p:[[17,1.4,0.432],[21,1.4,0.356],[24,1.4,0.356],[29,1.4,0.381],[35,1.4,0.406],[40,1.4,0.406],[50,1.4,0.483],[65,1.4,0.609],[80,1.4,0.94],[100,1.4,1.07],[135,1.4,1.22],[180,1.9,1.07]]},
 {g:'Full frame primes',n:'Panavision H Series',ic:'ff',p:[[18,2.5,.61],[20,2.8,.94],[24,2.8,.61],[28,2.8,.61],[32,2.8,.61],[35,2,.61],[40,2,.61],[50,2,.61],[55,1.1,.762],[75,2,.838],[85,1.4,.762],[135,2,1.07],[150,2.8,1.52]]},
 {g:'65 mm and large format primes',n:'ARRI Prime 65',ic:62,p:[[24,4.8,.38],[28,4,.25],[35,3.5,.5],[50,3.5,.6],[80,2.8,.7],[100,2.2,.9],[150,3.2,1.3],[300,4.5,2.45]]},
@@ -400,7 +303,7 @@ const LENS=[
 {g:'65 mm and large format primes',n:'Cooke Panchro 65/i',ic:59.9,p:[[30,2.8,.4],[40,2.8,.45],[55,2.5,.5],[75,2.5,.6],[100,2.5,.7],[152,2.9,1.3]]},
 {g:'65 mm and large format primes',n:'Panavision Primo 70',ic:52.1,p:[[14,3.1,.2],[24,2,.3],[27,2,.36],[35,2,.36],[40,2,.36],[50,2,.41],[65,2,.51],[80,2,.7],[100,2,.77],[125,2,.91],[150,2,1.22],[200,2.8,1.22],[250,2.8,1.22]]},
 {g:'65 mm and large format primes',n:'Panavision Primo 65',ic:65,p:[[21,2,.457],[27,2,.381],[30,2,.381],[35,2,.381],[45,2,.438],[50,2,.457],[65,2,.483],[80,2,.711],[100,2,.99],[125,2,1.17],[170,2,1.219],[225,2.5,1.5]]},
-{g:'Super 35 primes',n:'ARRI/ZEISS Master Prime',ic:33.5,p:[[12,1.3,.4,35],[14,1.3,.35,34],[16,1.3,.35,34],[18,1.3,.35,33.5],[21,1.3,.35,35],[25,1.3,.35,35],[27,1.3,.35,35],[32,1.3,.35,36.5],[35,1.3,.35,40],[40,1.3,.4,39],[50,1.3,.5,40],[65,1.3,.65,39],[75,1.3,.8,42],[100,1.3,1.06,42],[135,1.3,.95,43],[150,1.3,1.5,43]]},
+{g:'Super 35 primes',n:'ARRI/ZEISS Master Prime',ic:33.5,p:[[12,1.3,.4,35],[14,1.3,.35,34],[16,1.3,.35,34],[18,1.3,.35,33.5],[21,1.3,.35,35],[25,1.3,.35,35],[27,1.3,.35,35],[32,1.3,.35,36.5],[35,1.3,.35,40],[40,1.3,.4,39],[50,1.3,.5,40],[65,1.3,.65,39],[75,1.3,.8,42],[100,1.3,1,42],[135,1.3,.95,43],[150,1.3,1.5,43]]},
 {g:'Super 35 primes',n:'ARRI/ZEISS Ultra Prime',ic:31,p:[[8,2.8,.35,32.5],[10,2.1,.35,31],[12,2,.3,31],[14,1.9,.22,31.5],[16,1.9,.25,33],[20,1.9,.28,38],[24,1.9,.3,38],[28,1.9,.28,39.5],[32,1.9,.35,43],[40,1.9,.38,41],[50,1.9,.6,40],[65,1.9,.65,43],[85,1.9,.9,43],[100,1.9,1,43],[135,1.9,1.5,43],[180,1.9,2.6,43]]},
 {g:'Super 35 primes',n:'Cooke S4/i',ic:30,p:[[12,2,.225],[14,2,.225],[16,2,.225],[18,2,.25],[21,2,.25],[25,2,.25],[27,2,.25],[32,2,.325],[35,2,.35],[40,2,.45],[50,2,.55],[65,2,.7],[75,2,.8],[100,2,.95],[135,2,.85],[150,2,1.05],[180,2,1.3],[300,2.8,2.1]]},
 {g:'Super 35 primes',n:'Cooke 5/i',ic:30,p:[[18,1.4,.35],[25,1.4,.35],[32,1.4,.35],[40,1.4,.4],[50,1.4,.5],[65,1.4,.6],[75,1.4,.65],[100,1.4,.75],[135,1.4,.85]]},
@@ -417,7 +320,7 @@ const LENS=[
 {g:'Super 35 primes',n:'Panavision Super Speed MKII',ic:'s35',p:[[24,2,.61],[28,2,.61],[35,1.6,.61],[50,1.4,.69],[55,1.1,.76]]},
 {g:'Super 35 primes',n:'Panavision Ultra Speed MKII',ic:'s35',p:[[14,1.9,.61],[17,1.9,.61],[20,1.9,.76],[24,1.3,.61],[29,1.3,.69],[35,1.3,.61],[40,1.3,.61],[50,1,.61],[75,1.6,.61],[100,1.6,1.22],[125,1.6,1.07],[150,1.5,1.52],[200,2,1.83],[300,2.8,4.57]]},
 {g:'Super 35 primes',n:'RED Pro Prime',ic:32,p:[[18,1.8,.31,32],[25,1.8,.31,34],[35,1.8,.31,36],[50,1.8,.31,41],[85,1.8,.61,43],[100,1.8,.76,43]]},
-{g:'Super 35 primes',n:'Schneider Cine-Xenar III',ic:31.5,p:[[18,2.2,.28],[25,2.2,.28],[35,2.1,.33],[50,2,.36],[75,2,.46],[95,2,.66]]},
+{g:'Super 35 primes',n:'Schneider Cine-Xenar III',ic:31.5,p:[[18,2.2,.26],[25,2.1,.3],[35,2,.3],[50,2,.36],[75,2,.46],[95,2,.68]]},
 {g:'Super 35 primes',n:'Sony CineAlta PL Prime MKII',ic:32,p:[[20,2,.25],[25,2,.25],[35,2,.36],[50,2,.48],[85,2,.89],[135,2,.86]]},
 {g:'Super 35 primes',n:'SIRUI Night Walker',ic:30,p:[[16,1.2,.3],[24,1.2,.3],[35,1.2,.4],[55,1.2,.6],[75,1.2,.7]]},
 {g:'Super 35 primes',n:'Meike S35 Prime',ic:33.6,p:[[12,2.5,.2,28.2],[18,2.1,.25,33.5],[25,2.1,.35],[35,2.1,.48],[50,2.1,.6],[75,2.1,.7],[100,2.1,.9]]},
@@ -426,7 +329,7 @@ const LENS=[
 {g:'Anamorphic primes',n:'Cooke Anamorphic/i 2x',ic:31.1,q:2,p:[[25,2.3,1],[32,2.3,.84],[40,2.3,.84],[50,2.3,.84],[65,2.6,.45],[75,2.3,1],[100,2.3,1.2],[135,2.3,1.4],[180,2.8,2],[300,3.5,3]]},
 {g:'Anamorphic primes',n:'Atlas Orion 2x',ic:31,q:2,p:[[18,2,.45],[21,2,.457],[25,2,.457],[28,2,.457],[32,2,.533],[40,2,.61],[50,2,.61],[65,2,.838],[80,2,.914],[100,2,1.067],[135,2.2,1.1],[200,3.2,1.1]]},
 {g:'Anamorphic primes',n:'ARRI/ZEISS Master Anamorphic 2x',ic:29.26,q:2,p:[[28,1.9,.65],[35,1.9,.75],[40,1.9,.7],[50,1.9,.75],[60,1.9,.9],[75,1.9,.9],[100,1.9,.95],[135,1.9,1.2],[180,2.8,1.5]]},
-{g:'Anamorphic primes',n:'Atlas Mercury 1.5x',ic:44.7,q:1.5,p:[[24,2.2,.46],[27,2.2,.46],[32,2.2,.46],[36,2.2,.46],[42,2.2,.56],[54,2.2,.76],[72,2.3,.91],[95,2.2,.91],[138,2.6,1.2]]},
+{g:'Anamorphic primes',n:'Atlas Mercury 1.5x',ic:44.7,q:1.5,p:[[24,2.2,.46],[27,2.2,.46],[32,2.2,.46],[36,2.2,.46],[42,2.2,.56],[54,2.2,.76],[72,2.2,.91],[95,2.2,.91],[138,2.6,1.2]]},
 {g:'Anamorphic primes',n:'Cooke Anamorphic/i FF 1.8x',ic:43.3,q:1.8,p:[[32,2.3,.9],[40,2.3,.9],[50,2.3,.85],[75,2.3,1],[85,2.8,.55],[100,2.3,1.2],[135,2.3,1.5],[180,2.9,2.1]]},
 {g:'Anamorphic primes',n:'Cooke AP3 1.5x',ic:43.3,q:1.5,p:[[35,2.4,0.5],[50,2.4,0.6],[85,2.4,0.9]]},
 {g:'Anamorphic primes',n:'Vantage Hawk V-Lite 2x',ic:30,q:2,p:[[28,2.2,.8,28.5],[35,2.2,1,30],[45,2.2,1,31.5],[55,2.2,1,32.5],[65,2.2,1,31.5],[80,2.2,1,34.5],[110,3,1,42],[140,3.5,1,42]]},
@@ -509,9 +412,9 @@ const LENS=[
 {g:'Super 35 zooms',n:'Canon Cine-Servo 17-120',ic:31.7,z:[17,120,2.95,.85,91,3.9]},
 {g:'Super 35 zooms',n:'Canon Cine-Servo 25-250',ic:31.7,z:[25,250,2.95,1.2,187,3.95]},
 {g:'Super 35 zooms',n:'Canon Cine-Servo 11-55',ic:29.6,z:[11,55,2.95,0.6,41,3.95]},
-{g:'Super 35 zooms',n:'Canon Cine-Servo 15-120',ic:31.1,z:[15,120,2.95,0.85,90,3.95]},
+{g:'Super 35 zooms',n:'Canon Cine-Servo 15-120',ic:'s35',z:[15,120,2.95,0.85,90,3.95]},
 {g:'Super 35 zooms',n:'Canon Cine-Servo 40-1200',ic:29.6,z:[40,1200,5,3.5,555,10.8]},
-{g:'Super 35 zooms',n:'Canon Cine-Servo 50-1000',ic:29.6,z:[50,1000,5,3.5,560,8.9]},
+{g:'Super 35 zooms',n:'Canon Cine-Servo 50-1000',ic:31.4,z:[50,1000,5,3.5,560,8.9]},
 {g:'Super 35 zooms',n:'ARRI Alura 15.5-45',ic:31.5,z:[15.5,45,2.8,.61]},
 {g:'Super 35 zooms',n:'ARRI Alura 18-80',ic:30,z:[18,80,2.6,.71]},
 {g:'Super 35 zooms',n:'ARRI Alura 30-80',ic:31.5,z:[30,80,2.8,.61]},
@@ -558,8 +461,8 @@ const LENS=[
 {g:'Super 35 zooms',n:'DZOFILM Tango 65-280',ic:31.5,z:[65,280,2.9,1.1,203,4]},
 {g:'Super 35 zooms',n:'DZOFILM Pictor 12-25',ic:31.5,z:[12,25,2.8,0.4]},
 {g:'Super 35 zooms',n:'Laowa Ranger S35 11-18',ic:31.5,z:[11,18,2.9,0.36]},
-{g:'Super 35 zooms',n:'Laowa Ranger S35 17-50',ic:31.5,z:[17,50,2.9,0.36]},
-{g:'Super 35 zooms',n:'Laowa Ranger S35 50-130',ic:31.5,z:[50,130,2.9,0.74]},
+{g:'Super 35 zooms',n:'Laowa Ranger S35 17-50',ic:31.5,z:[17,50,2.9,.35]},
+{g:'Super 35 zooms',n:'Laowa Ranger S35 50-130',ic:31.5,z:[50,130,2.9,.75]},
 {g:'Super 35 zooms',n:'Sigma High Speed Zoom 18-35',ic:28.4,z:[18,35,2,.28]},
 {g:'Super 35 zooms',n:'Sigma High Speed Zoom 50-100',ic:28.4,z:[50,100,2,.95]},
 {g:'Super 35 zooms',n:'Tokina ATX 50-135',ic:31.2,z:[50,135,2.9,1]},
@@ -626,7 +529,7 @@ const LENS=[
 {g:'Super 35 primes',n:'Panavision PVintage',ic:'s35',p:[[14,1.9,.61],[17,1.9,.61],[24,1.2,.61],[29,1.2,.71],[35,1.6,.61],[40,1.3,.61],[50,1,.61],[75,1.6,.61],[100,1.6,1.22]]},
 {g:'Super 35 primes',n:'Panavision Normal Speed MKII',ic:'s35',p:[[8,2.8,.31],[9.8,2.8,.61],[16,2.8,1.07],[20,3,.76],[24,2.8,.69],[28,2.8,.61],[32,2.8,.61],[35,2,.51],[40,2,.61],[50,2,.69],[75,2,.69],[100,2.4,1.02],[150,2.8,1.52],[400,4,4.57],[500,4,7.01]]},
 {g:'Anamorphic primes',n:'ARRI ALFA 2x',ic:43.3,q:2,p:[[32,2.5,.69],[40,2.5,.76],[47,2.5,.74],[60,2.5,.76],[72,2.5,.91],[90,2.5,.91],[108,2.5,.97],[145,2.5,1.19],[190,3,1.52]]},
-{g:'Anamorphic primes',n:'Laowa Nanomorph 1.5x',ic:30.2,q:1.5,p:[[20,2.2,.43,21.6],[27,2.8,.43],[35,2.4,.6],[50,2.4,.7],[60,2.9,.24,34],[65,2.4,.7,33.9],[80,2.4,.7,33.9]]},
+{g:'Anamorphic primes',n:'Laowa Nanomorph 1.5x',ic:30.2,q:1.5,p:[[20,2.2,.43,21.6],[27,2.8,.43],[35,2.4,.6],[50,2.4,.7],[60,2.9,.24,30.2],[65,2.4,.7,33.9],[80,2.4,.7,33.9]]},
 {g:'Anamorphic primes',n:'Laowa Nanomorph LF 1.5x',ic:44.7,q:1.5,p:[[32,2.9,.49],[42,2.9,.5],[55,2.9,.55],[85,2.9,1]]},
 {g:'Anamorphic primes',n:'SIRUI Venus 1.6x',ic:43.3,q:1.6,p:[[35,2.9,.9],[50,2.9,.75],[75,2.9,.85],[100,2.9,.9],[135,2.9,.9],[150,2.9,.58]]},
 {g:'Anamorphic primes',n:'Blazar Beetle 1.33x',ic:43.3,q:1.33,p:[[32,3.2,.46],[45,3.2,.46],[65,3.2,.46]]},
@@ -640,12 +543,12 @@ const LENS=[
 {g:'Anamorphic primes',n:'Vantage Hawk65 1.3x',ic:46,q:1.3,p:[[35,2.2,.8,46],[40,2.2,.99,48],[45,2.2,.99,50],[50,2.2,.79,51],[60,2.2,.99,52],[65,2.2,.55,51.5],[70,2.2,.99,51.5],[80,2.8,.79,53.5],[95,2.8,.99,54],[120,2.8,.99,58],[150,2.8,.99,60]]},
 {g:'Anamorphic primes',n:'Panavision G Series 2x',ic:'s35',q:2,p:[[25,2.6,.76],[30,2.6,.76],[35,2.6,.91],[40,2.6,.91],[50,2.6,.91],[60,2.6,.91],[75,2.6,.91],[100,3,.91]]},
 {g:'Anamorphic primes',n:'Panavision Ultra Panatar II 1.3x',ic:46,q:1.3,p:[[35,2.8,.61],[40,2.8,.61],[50,2.8,.61],[65,2.8,.61],[85,2.8,.91],[100,2.8,.76],[135,2.8,1.07],[180,2.8,.99]]},
-{g:'Anamorphic primes',n:'P+S Technik Technovision Classic 1.5x',ic:43.3,q:1.5,p:[[40,2.2,.66],[50,2.2,.66],[75,2.5,1],[100,2.5,1],[135,2.5,1.05],[150,2.5,1.1],[200,3.2,1.3]]},
+{g:'Anamorphic primes',n:'P+S Technik Technovision Classic 1.5x',ic:43.3,q:1.5,p:[[40,2.2,.66],[50,2.2,.66],[75,2.5,1],[100,2.5,1.05],[135,2.5,1.05],[150,2.5,1.05],[200,3.2,1.05]]},
 {g:'Anamorphic primes',n:'P+S Technik Evolution 2x',ic:31.1,q:2,p:[[32,2.4,.65],[40,2.4,.9],[50,2.4,.9],[75,2.5,.9],[100,3.2,1.5],[135,3.5,1.5]]},
 {g:'Anamorphic primes',n:'P+S Technik AproXima 1.5x',ic:43.3,q:1.5,p:[[40,2.2,.5],[50,2.2,.5],[75,2.5,.36],[100,2.5,.36]]},
 {g:'Anamorphic primes',n:'Servicevision Scorpiolens 2x',ic:31.14,q:2,p:[[20,2.8,.4],[25,2.2,.45],[30,2.2,.4],[35,2.2,.45],[40,2.2,.5],[50,2.2,.55],[60,2.8,.3],[75,2.2,.75],[100,2.2,1],[135,2.2,1],[150,2.8,1],[200,2.8,1.8],[250,2.8,1],[300,2.8,1]]},
 {g:'Anamorphic primes',n:'Servicevision Scorpiolens FFA 2x',ic:37.4,q:2,p:[[30,2.2,.41],[35,2.2,.46],[40,2.2,.51],[50,2.2,.56],[60,2.8,.31],[75,2.2,.76],[100,2.2,.99],[135,2.2,.99],[150,2.8,.99],[200,2.8,1],[250,2.8,.99],[300,2.8,.99]]},
-{g:'Anamorphic primes',n:'Servicevision Scorpiorama 70 1.65x',ic:48,q:1.65,p:[[25,2.8,.5],[32,2.2,.6],[40,2.2,.6],[50,2.2,.58],[60,2.8,.3],[75,2.2,.7],[100,2.2,.9],[135,2.2,1],[150,2.8,1],[180,2.8,1],[200,2.8,1]]},
+{g:'Anamorphic primes',n:'Servicevision Scorpiorama 70 1.65x',ic:48,q:1.65,p:[[25,2.8,.5],[32,2.2,.6],[40,2.2,.6],[50,2.3,.6],[60,2.8,.3],[75,2.2,.7],[100,2.2,.9],[135,2.2,1],[150,2.8,1],[180,2.8,1],[200,2.8,1]]},
 {g:'Anamorphic primes',n:'Xelmus Apollo 2x',ic:33.97,q:2,p:[[24,2,.23,33.97],[32,2,.38,36.4],[40,2,.37,48.83],[50,1.7,.39,49.58],[60,1.6,.41,53.15],[75,2,.51,67.27],[100,2.3,.44,81.39],[135,2.8,.75,84.22],[180,2.8,.91,99]]},
 {g:'Anamorphic primes',n:'Xelmus Aura 2x',ic:35,q:2,p:[[30,2.2,.65],[50,2.2,.65],[75,2.2,.85],[135,2.3,.95]]},
 {g:'Anamorphic primes',n:'Viltrox EPIC 1.33x',ic:46.3,q:1.33,p:[[25,2,.51],[35,2,.79],[50,2,.79],[65,2.8,.41],[75,2,.99],[100,2,.84],[135,2.4,1.02]]},
@@ -658,7 +561,7 @@ const LENS=[
 {g:'65 mm and large format zooms',n:'Angenieux Optimo Ultra 12x 65 46-556',ic:60,z:[46,556,5.6,1.29]},
 {g:'65 mm and large format zooms',n:'ARRI Zoom 65 50-110',ic:62,z:[50,110,3.5,.69,50,4.5]},
 {g:'65 mm and large format zooms',n:'ARRI Zoom 65 35-90',ic:62,z:[35,90,4,.61]},
-{g:'65 mm and large format zooms',n:'Fujinon GF 32-90',ic:54.5,z:[32,90,3.5,.81]},
+{g:'65 mm and large format zooms',n:'Fujinon GF 32-90',ic:54.5,z:[32,90,3.5,.8]},
 {g:'65 mm and large format zooms',n:'Viltrox LUNA 42-420',ic:60,z:[42,420,5.6,1.83]},
 {g:'Super 35 zooms',n:'Laowa OOOM 25-100',ic:33,z:[25,100,2.9,.6]},
 {g:'Super 35 zooms',n:'Laowa OOOM 20-85',ic:31.5,z:[20,85,4,.56]},
@@ -672,12 +575,12 @@ const LENS=[
 {g:'Super 35 zooms',n:'Cooke Cine Varotal 25-250',ic:28,z:[25,250,3.9,1.68]},
 {g:'Super 35 zooms',n:'Canon K35 25-120',ic:28.9,z:[25,120,2.8,1.22]},
 {g:'Super 35 zooms',n:'7artisans Sprite 24-96',ic:30,z:[24,96,2.9,1]},
-{g:'Super 35 zooms',n:'Panavision Primo PCZ 19-90',ic:30,z:[19,90,2.8,.7]},
-{g:'Super 35 zooms',n:'Panavision Primo PMZ Macro 14.5-50',ic:30,z:[14.5,50,2.2,.4]},
+{g:'Super 35 zooms',n:'Panavision Primo PCZ 19-90',ic:30,z:[19,90,2.8,.686]},
+{g:'Super 35 zooms',n:'Panavision Primo PMZ Macro 14.5-50',ic:30,z:[14.5,50,2.2,.381]},
 {g:'Super 35 zooms',n:'Panavision Primo PNZT 60-125',ic:31.5,z:[60,125,2.8,1.07]},
 {g:'Super 35 zooms',n:'Panavision PZM 25-75',ic:31.5,z:[25,75,2.6,.61]},
 {g:'Super 35 zooms',n:'Panavision Primo PZW 15-40',ic:31.5,z:[15,40,2.6,.61]},
-{g:'Super 35 zooms',n:'Panavision Primo SLZ 17.5-75',ic:30,z:[17.5,75,2.3,.75]},
+{g:'Super 35 zooms',n:'Panavision Primo SLZ 17.5-75',ic:30,z:[17.5,75,2.3,.762]},
 {g:'Super 35 zooms',n:'Panavision Primo SLZ11 24-275',ic:30,z:[24,275,2.8,1.22]},
 {g:'Anamorphic zooms',n:'Laowa Nanomorph 1.5x 28-55',ic:31.5,q:1.5,z:[28,55,2.9,.45]},
 {g:'Anamorphic zooms',n:'Laowa Nanomorph 1.5x 50-100',ic:31.5,q:1.5,z:[50,100,2.9,.8]},
@@ -719,7 +622,7 @@ const TVW=56.7/108,cocFor=(id,w)=>{const x=SCREENS.find(x=>x[0]===id)||SCREENS[1
 const S35D=31.1,BACK=24384; // BACK: the background sits 80 ft behind the subject in the preview
 
 /* ---------- state ---------- */
-const DEF={mb:'A',mst:'2',v:1,cam:'VENICE / VENICE 2 6K',mode:'6K 3:2',lens:'ARRI/ZEISS Ultra Prime',f:0,t:0,d:0,u:'ft',coc:'tv',fl:'1.7778',fr:'2.35',pic:'d',cocv:'0.025',cw:'24.89',ch:'14',cf:'50',cq:'1',rc:'',rf:'23.976',rm:'',rg:'1000',rb:'500',ex:'1',exv:'1.5',snd:true};
+const DEF={mb:'A',mst:'2',v:1,cam:'ALEXA 35',mode:'4.6K 3:2 Open Gate',lens:'ARRI/ZEISS Ultra Prime',f:0,t:0,d:0,u:'ft',coc:'tv',fl:'1.7778',fr:'2.35',pic:'d',cocv:'0.025',cw:'24.89',ch:'14',cf:'50',cq:'1',ex:'1',exv:'1.5',snd:true,fc:'ALEXA 35',fm:'',fz:'1',ga:'1.78',gb:'0.5625',gc:'1.33',fsd:'50',gam:'',zam:'',gax:'2.35',gbx:'2.35',gcx:'2.35',za:'100',zb:'100',zc:'100',pa:'c',pb:'c',pc:'c',fn:''};
 let S={...DEF};
 const cam=()=>CAMS.find(c=>c[1]===S.cam)||CAMS[0],mode=()=>{const c=cam();if(c[1]==='Custom sensor')return['Custom size',num(S.cw)||24.89,num(S.ch)||14];return c[2].find(m=>m[0]===S.mode)||c[2][0]};
 const lens=()=>LENS.find(l=>l.n===S.lens)||LENS[0];
@@ -797,7 +700,7 @@ function drawSide(r,D,fh){
     $('lnear').setAttribute('x',nx);$('lfar').setAttribute('x',fx)}
 }
 /* framelines: value, menu text (whole numbers, then decimal), short name drawn on the picture */
-const LINES=[['','Off'],['2.39','43:18 (2.39:1) Scope','2.39:1'],['2','2:1 (2.00:1)','2:1'],['1.8963','17:9 (1.90:1)','17:9'],['1.85','37:20 (1.85:1)','1.85:1'],['1.7778','16:9 (1.78:1)','16:9'],['1.66','5:3 (1.66:1)','1.66:1'],['1.3333','4:3 (1.33:1)','4:3'],['1','1:1 (1.00:1) Square','1:1'],['.8','4:5 (0.80:1) Vertical','4:5'],['.5625','9:16 (0.56:1) Vertical','9:16'],['c','Custom']];
+const LINES=[['','Off'],['2.39','43:18 (2.39:1)','2.39:1'],['2','2:1 (2.00:1)','2:1'],['1.8963','17:9 (1.90:1)','17:9'],['1.85','37:20 (1.85:1)','1.85:1'],['1.7778','16:9 (1.78:1)','16:9'],['1.66','5:3 (1.66:1)','1.66:1'],['1.3333','4:3 (1.33:1)','4:3'],['1','1:1 (1.00:1)','1:1'],['.8','4:5 (0.80:1)','4:5'],['.5625','9:16 (0.56:1)','9:16'],['c','Custom']];
 /* a typed ratio: 2.35, 2.35:1, 21:9 or 1998x1080. Returns [width, height] or null */
 const typedRatio=t=>{const m=String(t).trim().replace(/,/g,'.').match(/^(\d*\.?\d+)\s*(?:[:x×\/]\s*(\d*\.?\d+))?$/i);if(!m)return null;const a=+m[1],b=m[2]?+m[2]:1;return b>0&&a/b>=.2&&a/b<=5?[a,b]:null};
 const lineR=()=>{if(S.fl!=='c')return+S.fl||0;const t=typedRatio(S.fr);return t?t[0]/t[1]:0};
@@ -931,11 +834,10 @@ function paint(r,sp,N,m){
    listed (leaving each out in turn misses by 1.1 mm on average, 2.7 mm at worst). The path between the ends is
    even per doubling of focal length, and is not tuned to any one lens. No focus growth on zooms. */
 const GROW=.095;
-const zoomEnds=l=>l.zc||[l.ic,l.ic*(l.z[1]/l.z[0])**GROW];
+const NOMINAL={s35:S35D,ff:43.3,lf:59.9}; // the default circle when only the format is published
+const zoomEnds=l=>{const c=NOMINAL[l.ic]||l.ic;return l.zc||[c,c*(l.z[1]/l.z[0])**GROW]};
 const zoomCircle=(l,f)=>{const[w,t]=zoomEnds(l),x=Math.min(1,Math.max(0,Math.log(f/l.z[0])/Math.log(l.z[1]/l.z[0])));return w+(t-w)*x};
-const NOMINAL={s35:S35D,ff:43.3,lf:59.9};
-/* Super 35 sets with no published circle get the benefit of the doubt up to 34 mm, a common Super 35 open gate */
-const tooBig=(l,need,at)=>need>(l.ic==='s35'?34:at+.15);
+const tooBig=(l,need,at)=>need>at+.15;
 /* Useable: the circle falls short of the corners by no more than 2% of the diagonal. The dark corners are then each about 1 to 2% of
    the frame's width, and all four together roughly a thousandth of the picture. It is a rule of thumb, not an industry standard. */
 const NEAR=.02;
@@ -946,9 +848,9 @@ const cropPct=c=>Math.max(1,Math.ceil(c*100-1e-6));
    times the focal length (four is the limit in theory) means elements move inside instead, so its published circle is used at every distance.
    Vantage says the MiniHawks do not breathe, so the same goes for the whole set. */
 const grows=(l,f)=>{const x=l.p?.find(p=>p[0]===f);return!!x&&!l.tip&&l.n!=='Vantage MiniHawk'&&x[2]*1000>=5*f};
-function cov(){const l=lens(),m=mode(),sp=spec(),r=focusAt(sp,S.t,.02,S.d*1000);if(!l.ic)return null;
+function cov(fl=lineR()){const l=lens(),m=mode(),sp=spec(),r=focusAt(sp,S.t,.02,S.d*1000);if(!l.ic)return null;
   const x=l.p&&l.p.find(p=>p[0]===sp.mf),known=typeof l.ic==='number',inf=l.z?zoomCircle(l,sp.mf):known?x&&x[3]||l.ic:NOMINAL[l.ic],mag=r&&(l.custom?!l.z&&!l.tip:grows(l,sp.mf))?sp.mf/(r.u-sp.mf):0,at=inf,est=known?inf*(1+mag):inf,need=Math.hypot(m[1],m[2]);
-  const fl=lineR(),fw=fl?Math.min(m[1]*sp.q,m[2]*fl):0,box=fl?[fw/sp.q,fw/fl]:null,boxNeed=box?Math.hypot(...box):need;
+  const fw=fl?Math.min(m[1]*sp.q,m[2]*fl):0,box=fl?[fw/sp.q,fw/fl]:null,boxNeed=box?Math.hypot(...box):need;
   const k=sp.k,lineDark=tooBig(l,boxNeed/k,at),fit=box&&known&&lineDark?1-cropPct(crop(at*k,boxNeed))/100:0; // fit: how far the framelines shrink to sit inside the circle
   return{fit,l,m,sp,known,u:l.z||!r?0:r.u,inf:inf*k,at:at*k,est:est*k,need,box,boxNeed,dark:tooBig(l,need/k,at),lineDark}}
 /* ---------- matte boxes. MBT: results from ARRI's Matte Box Checker and its Enso document, by lens, then recording area in mm.
@@ -1117,7 +1019,7 @@ Samyang XEEN Meister|114|14:134
 Samyang V-AF|70
 SIRUI Jupiter Macro|95
 SIRUI Jupiter 28-85|114
-SIRUI Vision Prime|80
+SIRUI Vision Prime|80|24:72,35:72,50:72
 SIRUI Night Walker|79
 SIRUI IronStar 1.5x|95
 SIRUI Venus 1.6x|85
@@ -1188,7 +1090,7 @@ RED Pro Prime|110
 Sony CineAlta PL Prime MKII|114
 Lomo Illumina|95
 Atlas Orion 2x|114|18:136,21:136,25:136,28:136
-Atlas Mercury 1.5x|95
+Atlas Mercury 1.5x|95|24:114
 Kowa Anamorphic 2x|74
 Laowa Proteus 2x|114
 Laowa Proteus 2x *|80
@@ -1219,7 +1121,8 @@ Fujinon Cabrio 25-300|136
 Fujinon Premier *|136
 Fujinon Duvo *|114
 Fujinon Duvo 25-1000|220
-Fujinon MK *|82
+Fujinon MK *|85
+Panavision VA|113
 Fujinon GF 32-90|114
 DuLens APO *|80
 IB/E Raptor Macro|95
@@ -1255,7 +1158,7 @@ ARRI Prime 65 S|35:2,45:1.7,55:1.6,75:1.6,150:1.9
 ARRI Prime DNA|28:1.35,35:1.53,36:2.5,45:1.4,50:1.07,55:1.32,60:1.01,65:1.44,70:1.27,80:1.32,110:2,120:2.1,150:1.96,200:2.4
 ARRI Vintage 765|30:2.5,40:2.1,50:2.7,60:2,80:1.9,100:2,110:2.3,120:2.2,150:2.2,250:2.7,350:3.8
 ARRI ALFA 2x|32:2.5,40:2.5,47:2.6,72:2.7,90:2.7,108:3.3,190:3.3
-ARRI/ZEISS Master Prime|12:2.9,14:2.4,16:2.2,18:2.2,21:2.4,25:2.2,27:2.2,32:2.3,35:2.2,40:2.3,50:2.7,65:2.6,75:2.8,100:2.9,135:2.8,150:4
+ARRI/ZEISS Master Prime|12:2.9,14:2.4,16:2.2,18:2.2,21:2.4,25:2.6,27:2.2,32:2.3,35:2.2,40:2.3,50:2.7,65:2.6,75:2.8,100:2.9,135:2.8,150:4
 ARRI/ZEISS Ultra Prime|8:2,10:2.9,12:1.99,14:1.8,16:1.2,20:1.2,24:1,28:1,32:1.1,40:1,50:1,65:1.12,85:1.2,100:1.2,135:1.6,180:2.6
 ARRI/ZEISS Super Speed|18:1.27,25:.91,35:.82,50:.82,65:1,85:1
 ARRI/ZEISS Standard Speed|10:3,12:1.13,14:1.45,16:.54,20:.91,24:.45,28:1.02,32:.45,40:.45,50:.45,85:.68,100:.73,135:1.02,180:1.36
@@ -1287,13 +1190,13 @@ Cooke Anamorphic/i Zoom 2x 45-450|11.7
 Cooke CXX 15-40|3.58
 Canon CN-E / Sumire Prime|14:1.2,20:1.2,24:1.2,35:1.1,50:1.1,85:1.3,135:1.4
 Canon K35|18:1.72,24:1.27,35:1.68,55:1.13,85:1.5
-Sigma FF High Speed Prime|14:1.34,20:1.24,24:1.03,28:1.21,35:1.05,40:1.47,50:1.21,85:1.35,105:1.71,135:1.43
-Sigma FF Classic Prime|14:1.34,20:1.24,24:1.03,28:1.21,35:1.05,40:1.47,50:1.21,85:1.35,105:1.71,135:1.43
+Sigma FF High Speed Prime|14:1.34,20:1.24,24:1.03,28:1.21,35:1.05,40:1.47,50:1.21,65:1.5,85:1.35,105:1.71,135:1.43
+Sigma FF Classic Prime|14:1.34,20:1.24,24:1.03,28:1.21,35:1.05,40:1.47,50:1.21,65:1.6,85:1.35,105:1.71,135:1.43
 Sigma Aizu Prime|21:1.7,25:1.7,27:1.7,32:1.7,35:1.6,40:1.6,50:1.7,65:1.6,75:1.7,100:2.3,125:2.3
 DZOFILM Vespid Prime|12:.73,16:.93,21:.88,25:1.021,35:.962,40:.905,50:.857,75:.87,90:.8,100:.945,125:.981
 DZOFILM Arles|14:1.65,18:1.66,21:1.5,25:1.49,35:1.65,40:1.63,50:1.69,75:1.66,100:1.83,135:1.85,180:1.68
 DZOFILM Arles Lustre|14:1.65,21:1.5,25:1.49,35:1.65,40:1.63,50:1.69,75:1.66,100:1.83,135:1.85,180:1.68
-DZOFILM Vespid Retro|16:.93,25:.94,35:.83,50:.73,75:.87,100:.89,125:.92
+DZOFILM Vespid Retro|16:.93,25:1.021,35:.962,50:.857,75:.87,100:.945,125:.981
 DZOFILM Vespid Prime 2|18:.77,24:.78,35:.8,50:.84,85:.87,105:.83
 DZOFILM Vespid Cyber|35:1.15,50:1,75:1.15
 DZOFILM Gnosis Macro|24:1.27,32:1.46,65:1.45,90:1.28
@@ -1332,15 +1235,15 @@ NiSi F3|25:1.33,35:1.28,50:1.23,75:1.12,100:1.23
 NiSi 65 Prime|16:.85
 Gecko-Cam Genesis G35|14.5:1.1,16:1.2,20:1.2,25:1.2,35:1.3,50:1.1,85:1.2,135:1.4
 Gecko-Cam Ayana 65|25:1.5,30:1.6,35:1.9,40:2.2,45:2.5,60:1.45,70:1.6,80:1.8,90:1.9,140:2.9,180:2.9
-Schneider Xenon FF|18:1.39,25:1.23,35:1.16,50:1.19,75:1.18,100:1.19
+Schneider Xenon FF|18:1.53,25:1.23,35:1.16,50:1.19,75:1.18,100:1.19
 Schneider Cine-Xenar III|18:2.06,25:1.89,35:1.83,50:1.59,75:1.69,95:1.81
 Samyang XEEN|14:1.7,16:1.18,20:.97,24:1.18,35:1.36,50:1.16,85:1.25,135:1.38
 Samyang XEEN CF|16:.95,24:.95,35:.95,50:.95,85:.95,135:1.5
-Samyang XEEN Meister|14:1.5,24:2.2,35:1.9,50:2.3,85:1.9
+Samyang XEEN Meister|14:1.5,24:2,35:1.9,50:2.3,85:1.9
 Samyang V-AF|20:.3,24:.28,35:.28,45:.28,75:.28,100:.27
 SIRUI Vision Prime|15:.61,24:.61,35:.6,50:.61,75:.6,150:.72
 SIRUI Night Walker|16:.6,24:.5,35:.52,55:.58,75:.6
-Irix Cine|11:1.13,15:.96,21:1.1,30:1.14,45:1.19
+Irix Cine|11:1.13,15:.96,21:1.1,30:1.14,45:1.1
 Meike FF Prime|16:.85,24:1,35:1.11,50:1.1,85:1.11,105:1.02,135:1.1
 Meike S35 Prime|12:.88,18:.849,25:.91,35:.972,50:.972,75:.99,100:.946
 CHIOPT Aura|16:.85,24:.89,35:.81,50:.88,85:.83
@@ -1416,8 +1319,8 @@ Laowa Nanomorph 1.5x 28-55|1.51
 Laowa Nanomorph 1.5x 50-100|1.5
 Laowa Ranger 28-75|1.4
 Laowa Ranger 75-180|1.4
-Laowa Ranger S35 11-18|.75
-Laowa Ranger S35 17-50|.75
+Laowa Ranger S35 11-18|.745
+Laowa Ranger S35 17-50|.865
 Laowa Ranger S35 50-130|.76
 Blazar Remus 1.5x|33:.88,45:.72,50:.72
 Blazar Mantis 1.33x|25:.65,35:.79,50:.76,75:.79,100:.76,135:.8
@@ -1425,16 +1328,16 @@ Blazar Cato 2x|40:1.02,55:.9,85:.93,125:.94
 Blazar Beetle 1.33x|32:.29,45:.27,65:.29
 Blazar Apex 1.33x|35:.73,50:.72
 Xelmus Apollo 2x|32:1.78,40:1.76,50:1.79,60:1.8,75:1.96,100:2.07,135:2.49
-Servicevision Scorpiolens FFA 2x|35:2.2,40:2.2,50:2.2,60:2.6,75:2.2,100:2.2,135:2.5,150:2.5
+Servicevision Scorpiolens FFA 2x|35:2.05,40:2.1,50:2.05,60:2.6,75:2.15,100:2.2,135:2.5,150:2.4
 P+S Technik Technovision Classic 1.5x|40:2.8,50:3,75:4,100:4.2,135:5.5,150:5.6,200:5.3
-P+S Technik Evolution 2x|40:1.06,50:1.24,75:1.59,100:1.59,135:1.6
+P+S Technik Evolution 2x|32:1.8,40:1.06,50:1.24,75:1.59,100:1.59,135:1.6
 P+S Technik Technovision Classic 1.5x 35-70|2.95
-P+S Technik Technovision Classic 1.5x 40-70|3.65
-P+S Technik Technovision Classic 1.5x 70-200|6.1
+P+S Technik Technovision Classic 1.5x 40-70|3.95
+P+S Technik Technovision Classic 1.5x 70-200|5.5
 P+S Technik CinemaScope 1.5x 35-70|2.95
-ARRI Signature Zoom 16-32|3.8
-ARRI Signature Zoom 24-75|4.1
-ARRI Signature Zoom 45-135|3.75
+ARRI Signature Zoom 16-32|3.2
+ARRI Signature Zoom 24-75|3.7
+ARRI Signature Zoom 45-135|3.6
 ARRI Signature Zoom 65-300|8.1
 ARRI Zoom 65 50-110|4
 ARRI Zoom 65 35-90|4
@@ -1453,9 +1356,9 @@ Fujinon Cabrio 20-120|2.9
 Fujinon Cabrio 85-300|3.1
 Fujinon Cabrio 25-300|8.4
 Fujinon Premier 14.5-45|6.5
-Fujinon Premier 18-85|6.9
+Fujinon Premier 18-85|7
 Fujinon Premier 24-180|8.9
-Fujinon Premier 75-400|8.9
+Fujinon Premier 75-400|9.1
 Fujinon Duvo 14-100|2.54
 Fujinon Duvo 24-300|2.95
 Fujinon Duvo 25-1000|28
@@ -1524,7 +1427,26 @@ ZEISS Lightweight Zoom LWZ.3 21-100|2
 SIRUI Venus 1.6x|35:.95,50:1.05,75:1.39,100:1.49,135:1.3
 SIRUI Saturn 1.6x|35:.41
 SIRUI Jupiter Macro|24:1.247,35:1.154,50:1.066
-SIRUI Jupiter 28-85|2.52`.split('\n').map(x=>{const[n,v]=x.split('|');return[n,v.includes(':')?Object.fromEntries(v.split(',').map(y=>y.split(':').map(Number))):+v]}));
+SIRUI Jupiter 28-85|2.52
+Panavision VA|14:1.1,21:1.3,24:1.2,28:1.2,35:1.2,40:1.2,50:1.1,65:1.3,80:1.3,100:1.4,135:1.4
+Panavision Primo PMZ Macro 14.5-50|5.2
+Panavision Primo PZW 15-40|2.6
+Panavision Primo SLZ 17.5-75|4.7
+Panavision Primo PCZ 19-90|3.3
+Panavision Primo SLZ11 24-275|8.9
+Panavision PZM 25-75|2.6
+Panavision Primo PNZT 60-125|2.9
+Fujinon GF 32-90|2.15
+Sigma FF Zoom 24-35|1.5
+Sigma FF Zoom 28-45|1.2
+Sigma FF Zoom 28-105|1.3
+SIRUI IronStar 1.5x|35:1.024,45:1.02,60:1.045,75:1.178,100:1.109,135:1.135
+Canon Cine-Servo 11-55|3.01
+Servicevision Scorpiolens 2x|20:2.45,25:2.4
+Servicevision Scorpiorama 70 1.65x|40:2.55,50:2.4,75:2.4,100:2.5,135:3.8
+P+S Technik AproXima 1.5x|40:3,50:3.2,75:4,100:4.8
+Viltrox EPIC 1.33x|25:2.024,35:1.98,50:1.98,65:2,75:1.98,100:2.69,135:2.098
+Laowa Nanomorph 1.5x|60:1.07`.split('\n').map(x=>{const[n,v]=x.split('|');return[n,v.includes(':')?Object.fromEntries(v.split(',').map(y=>y.split(':').map(Number))):+v]}));
 const weight=(l,f)=>{const k=KG[l.n];return l.custom||!k?0:typeof k==='number'?k:k[f]||0};
 const frontRow=l=>FRONT[l.n]||FRONT[Object.keys(FRONT).filter(k=>k.endsWith(' *')&&l.n.startsWith(k.slice(0,-1))).sort((a,b)=>b.length-a.length)[0]];
 function front(l,f){const r=l.custom||l.tip?null:frontRow(l);return r?r[1][f]??r[0]:0}
@@ -1542,7 +1464,7 @@ function drawMatte(){const l=lens(),m=mode(),sp=spec(),fl=lineR();if(!BOXES[S.mb
   const a=l.tip?null:matte(m[1],m[2]),w=fl?Math.min(m[1]*sp.q,m[2]*fl):0,b=fl&&!l.tip?matte(w/sp.q,w/fl):null,say=(t,v)=>`${t}: <b class="${v[0]}">${v[1]}</b>`;
   $('mbm').innerHTML=a?say('Sensor Coverage',a):'';$('mbf').innerHTML=b?say('Frameline Coverage',b):'';$('mbf').hidden=!b;$('mbm').hidden=!a;
   const all=[a,b].filter(Boolean);
-  $('mbh').textContent=!a?'Matte boxes do not go on probe lenses.':all.every(v=>v[2])?"From ARRI's Matte Box Checker."+(all.some(v=>v[1]==='Possible')?' Slight vignetting is possible, so check the corners on the camera.':''):'';if(!l.tip&&!backs45(front(l,sp.mf)))$('mbh').textContent=`No 4x5.65 backing fits a ${front(l,sp.mf)} mm front.`}
+  $('mbh').textContent=!a?'Matte boxes do not go on probe lenses.':all.every(v=>v[2])&&all.some(v=>v[1]==='Possible')?'Slight vignetting is possible, so check the corners on the camera.':'';if(!l.tip&&!backs45(front(l,sp.mf)))$('mbh').textContent=`No 4x5.65 backing fits a ${front(l,sp.mf)} mm front.`}
 const mm1=x=>x.toFixed(1)+' mm';
 /* Width of the vignette edge as a share of the circle's radius. The edge is the shadow of the lens barrel, which sits far inside close
    focus, so it blurs like any near object: disc = aperture x focal length / distance to the rim. The rim distance is a typical value.
@@ -1554,7 +1476,17 @@ function edge({l,sp,at}){const b=sp.f*sp.f/S.t/(l.z?250:120)/(at/2),near=Math.mi
 const topOf={};
 function biggest(l){const key=[l.n,S.ex,S.exv].join();if(topOf[key])return topOf[key];
   const f=S.f;let top=0;for(const x of l.p?l.p.map(p=>p[0]):l.z||[f]){if(l.z&&x!==l.z[0]&&x!==l.z[1])continue;S.f=x;top=Math.max(top,cov()?.inf||0)}S.f=f;return topOf[key]=top}
-function drawCov(){
+/* The words under the picture change with focal length. Each line keeps the height of its longest text in the set, so the page never grows or shrinks while a ring turns. */
+const COVT=['covm','covf','mbm','mbf','mbh'];let covKey='';
+function holdCov(){
+  const l=lens(),key=[S.lens,S.ex,S.exv,S.fl,S.fr,S.mb,S.mst,mode().join(),innerWidth].join('|');if(key===covKey)return;covKey=key;
+  for(const i of COVT){$(i).style.minHeight='';$(i).style.display=''}
+  const f=S.f,z=l.z,all=l.custom?[]:l.p?l.p.map(p=>p[0]):z?[...Array(25)].map((_,i)=>z[0]*(z[1]/z[0])**(i/24)):[],top={};
+  for(const x of all){S.f=x;paintCov();for(const i of COVT)top[i]=Math.max(top[i]||0,$(i).getBoundingClientRect().height)}
+  S.f=f;for(const i of COVT)if(top[i]){$(i).style.minHeight=top[i]+'px';$(i).style.display='block'}
+}
+function drawCov(){holdCov();paintCov()}
+function paintCov(){
   const c=cov();$('covs').hidden=!c;drawMatte();if(!c)return;
   const{l,m,sp,known,at,est,need,box,boxNeed,fit}=c,W=$('covv').clientWidth||440,D=Math.round(.9*($('covs').clientWidth||480)),gap=(($('covs').clientWidth||480)-D)/2,H=D+2*gap-30,big=biggest(l)||at,k=Math.min(D/Math.max(big,m[2]),(W-12)/m[1]),X=W/2,Y=D/2+gap-16,w=m[1]*k,h=m[2]*k,R=at/2*k;
   let s=`<defs><clipPath id="cc"><circle cx="${X}" cy="${Y}" r="${R}"/></clipPath></defs><circle cx="${X}" cy="${Y}" r="${R}" fill="#5cc8ff" fill-opacity=".14" stroke="#5cc8ff" stroke-width="2"${known?'':' stroke-dasharray="6 5"'}/>`;
@@ -1562,19 +1494,19 @@ function drawCov(){
   s+=`<rect x="${X-w/2}" y="${Y-h/2}" width="${w}" height="${h}" fill="#d8452e"/><rect x="${X-w/2}" y="${Y-h/2}" width="${w}" height="${h}" fill="#3b3d33" clip-path="url(#cc)"/><rect x="${X-w/2}" y="${Y-h/2}" width="${w}" height="${h}" fill="none" stroke="#f5c400" stroke-width="2"/>`;
   if(box)s+=`<rect x="${X-box[0]*k/2+2}" y="${Y-box[1]*k/2+2}" width="${box[0]*k-4}" height="${box[1]*k-4}" fill="none" stroke="#fff" stroke-width="2"/>`; // just inside, so a shared edge shows both colours
   if(fit)s+=`<rect data-fit x="${X-box[0]*k*fit/2}" y="${Y-box[1]*k*fit/2}" width="${box[0]*k*fit}" height="${box[1]*k*fit}" fill="none" stroke="#6fdc8c" stroke-width="2" stroke-dasharray="7 5"/>`;
-  /* Sensor size in yellow and frameline size in white, in the middle, or just under the sensor when they would not fit inside. */
-  const tx=(y,c,t,id)=>s+=`<text class="dim" data-k="${id}" x="${X}" y="${y}" text-anchor="middle" font-size="16" font-weight="700" style="fill:${c}">${t}</text>`,bw=box?box[0]*k*(fit||1):w,bh=box?box[1]*k*(fit||1):h,edges=box?[h/2,box[1]*k/2,bh/2]:[h/2];
-  const under=(Math.min(h,bh)<(box?48:28)||Math.min(w,bw)<128)&&Y+h/2+(box?52:31)<H,y0=under?Y+h/2+20:Y+(box?-5:6);
-  tx(y0,'#f5c400',`${m[1].toFixed(1)} × ${mm1(m[2])}`,'s');if(box)tx(y0+21,'#fff',`${box[0].toFixed(1)} × ${mm1(box[1])}`,'f');
+  /* Sensor size in yellow, frameline size in white and scaled frameline size in green, in the middle, or just under the sensor when they would not fit inside. */
+  const tx=(y,c,t,id)=>s+=`<text class="dim" data-k="${id}" x="${X}" y="${y}" text-anchor="middle" font-size="${id!=='c'&&fit&&W<300?14:16}" font-weight="700" style="fill:${c}">${t}</text>`,gapY=fit&&W<300?17:21,bw=box?box[0]*k*(fit||1):w,bh=box?box[1]*k*(fit||1):h,edges=box?[h/2,box[1]*k/2,bh/2]:[h/2];
+  const under=(Math.min(h,bh)<(fit?70:box?48:28)||Math.min(w,bw)<128)&&Y+h/2+(fit?73:box?52:31)<H,y0=under?Y+h/2+20:Y+(fit?(W<300?-7:-16):box?-5:6);
+  tx(y0,'#f5c400',`${m[1].toFixed(1)} × ${mm1(m[2])}`,'s');if(box)tx(y0+gapY,'#fff',`${box[0].toFixed(1)} × ${mm1(box[1])}`,'f');if(fit)tx(y0+2*gapY,'#6fdc8c',`${(box[0]*fit).toFixed(1)} × ${mm1(box[1]*fit)}`,'g'); // the scaled frame that does fit the circle
   /* Circle diameter, just above the circle, lifted clear of any frame edge that would run through it. */
-  if(known){let t=R+6;for(const e of edges.slice().sort((a,b)=>a-b))if(e>t-5&&e<t+17)t=e+6;let y=Y-t;if(y<(fit?11.5:14)){y=Math.max(18,Y-R+22);for(const e of edges.map(e=>Y-e).sort((a,b)=>a-b))if(e>y-17&&e<y+6)y=e+19}tx(y,'#5cc8ff','Ø '+mm1(at),'c')}
+  {let t=R+6;for(const e of edges.slice().sort((a,b)=>a-b))if(e>t-5&&e<t+17)t=e+6;let y=Y-t;if(y<(fit?11.5:14)){y=Math.max(18,Y-R+22);for(const e of edges.map(e=>Y-e).sort((a,b)=>a-b))if(e>y-17&&e<y+6)y=e+19;if(!under&&y>y0-17)y=y0-17}tx(y,'#5cc8ff',(known?'Ø ':'Default Ø ')+mm1(at),'c')}
   if(known&&est-at>.4)s+=`<text class="dim" data-k="e" x="2" y="12" font-size="13" font-weight="700" style="fill:#5cc8ff;opacity:.75">${W<380?'Est. '+est.toFixed(1):`Est. At Focus<tspan x="2" dy="16">Ø ${mm1(est)}</tspan>`}</text>`;
   $('covv').setAttribute('height',H);$('covv').setAttribute('viewBox',`0 0 ${W} ${H}`);$('covv').innerHTML=s;
-  const say=(id,t,big,n)=>{const v=verdict(big,at,n,known);$(id).innerHTML=`${t}: <b class="${v}">${{yes:'Yes',near:'Useable',no:'No'}[v]}</b>${v!=='yes'&&known?` <span class="crop">Safe Area ${100-cropPct(crop(at,n))}%</span>`:''}`};
+  const say=(id,t,big,n)=>{const v=verdict(big,at,n,known);$(id).innerHTML=`${t}: <b class="${v}">${(known?{yes:'Yes',near:'Useable',no:'No'}:{yes:'Likely',no:'Unlikely'})[v]}</b>${v!=='yes'&&known?` <span class="crop">Safe Area ${100-cropPct(crop(at,n))}%</span>`:''}`};
   say('covm','Sensor Coverage',c.dark,need);say('covf','Frameline Coverage',c.lineDark,boxNeed);$('covf').hidden=!box;if(fit)$('covf').querySelector('.crop').classList.add('scaled');
   const list=l.p||[];
 
-  $('covh').textContent=(!known?`No exact image circle is published. This goes by the lens being built for ${{ff:'full frame',lf:'65 mm',s35:'Super 35'}[l.ic]}.`:l.n==='Canon Cine-Servo 15-120'?'No image circle is published, so this starts from a standard Super 35 frame and is a rough estimate.':'');
+  $('covh').textContent=known?'':`This is a default image circle, not a published one. No exact size could be found, so it uses a standard ${{ff:'full frame',lf:'65 mm',s35:'Super 35'}[l.ic]} circle. Please test to verify.`;
   /* a circle bigger than the still is cut off by the still's own edges, behind the words */
   const v=$('covv').getBoundingClientRect(),q=$('covs').getBoundingClientRect();$('covv').style.clipPath=`inset(${q.top-v.top}px ${v.right-q.right}px ${v.bottom-q.bottom}px ${q.left-v.left}px round 6px)`;
 }
@@ -1587,55 +1519,11 @@ const ICON={iris:'<circle cx="14" cy="14" r="11"/><path d="M25.0 14.0L12.5 18.4M
   front:'<g stroke-width="2.2"><circle cx="14" cy="14" r="12.3"/><path d="M8.7 19.3L19.3 8.7M8.7 14.3v5h5M14.3 8.7h5v5"/></g>', // across the front
   kg:'<g stroke-width="2.4"><circle cx="14" cy="6" r="3.200"/><path d="M8.500 9.500h11l4 15.500h-19z"/></g>'}; // a scale weight
 let last={};
-/* recording time on one card */
-function recMode(){const i=CAMS.find(c=>c[1]===S.cam)[2].findIndex(x=>x[0]===mode()[0]),m=mode(),p=PITCH[S.cam];return PIX[S.cam]?PIX[S.cam][Math.max(i,0)]:p?[m[1]/p,m[2]/p]:null}
-function rateOf(c,fps){ // Mb/s
-  const x=c[2]||{};if(typeof c[1]==='object'){const k=Object.keys(c[1]).map(Number).sort((a,b)=>a-b),top=k[k.length-1],n=k.find(v=>v>=fps-.001);return n?c[1][n]:c[1][top]*fps/top}
-  let[w,h]=x.px||(x.full&&x.full.test(mode()[0])?[3424,2202]:recMode());if(x.max&&w>x.max){h*=x.max/w;w=x.max} // scaled down to 4K
-  return c[1]*w*h*fps/1e6}
-const recCodecs=()=>[...REC[S.cam].c.filter(c=>{const x=c[2]||{},n=mode()[0];return!(x.not&&x.not.test(n))&&!(x.only&&!x.only.test(n))}),...(REC[S.cam].film?[]:[['Set My Own Data Rate',null]])].filter(c=>c[1]===null||capOf(c)>=MINF());
-const cardName=x=>REC[S.cam].film?x[1]+"'":x[1]<20?x[1]+' TB':x[1]+' GB',cardId=x=>x[0]+' '+x[1];
-const size=g=>g>=1000?(g/1000).toFixed(2)+' TB':g>=10?Math.round(g)+' GB':g.toFixed(1)+' GB';
-const recCodecsAll=()=>REC[S.cam].c;
-function capOf(c,k,g){ // top fps for a codec on a card, or on any card when k is empty
-  const m=mode()[0],i=Math.max(CAMS.find(x=>x[1]===S.cam)[2].findIndex(x=>x[0]===m),0),R=REC[S.cam];
-  if(R.film)return 150;if(!TOP[S.cam])return 660;
-  if(c[1]===null)return Math.max(...recCodecs().filter(x=>x[1]!==null).map(x=>capOf(x)));
-  if(!k)return Math.max(...R.m.map(x=>capOf(c,x[0],x[1])));
-  let t=S.cam==='ALEXA 35 Xtreme'&&/Overdrive/.test(c[0])?660:TOP[S.cam][i];
-  if(LIM[S.cam])t=Math.min(t,LIM[S.cam](c[0],k,g,i,m));
-  const b=BUS[S.cam]?BUS[S.cam](k,g):R.clip?0:PORT[k];
-  if(b&&t)for(const f of[...FPS,t].filter(f=>f<=t).sort((a,b)=>b-a)){if(rateOf(c,f)/8<=b*1.001){t=f;break}if(f===FPS[0])t=0}
-  return t}
-const MINF=()=>S.cam==='SCARLET MX 5K'?12:23.976;
-const ratesFor=t=>{const a=FPS.filter(f=>f<=t+.001&&f>=MINF());if(!a.some(f=>Math.abs(f-t)<.07))a.push(t);return a};
-function recTime(){const R=REC[S.cam],c=recCodecs().find(x=>x[0]===S.rc),fps=+S.rf,own=S.rm==='own',k=own?null:R.m.find(x=>cardId(x)===S.rm);
-  if(R.film)return{sec:k[2]*c[1]/fps,ft:fps*60/c[1]};
-  const mb=c[1]===null?+S.rb:Math.min(rateOf(c,fps),R.clip||1e9);return{mb,sec:(own?+S.rg*.95:k[2])*8000/(mb*(c[2]&&c[2].o||1))}}
-function drawRec(){
-  const R=REC[S.cam],cs=recCodecs(),film=!!R.film;
-  if(!cs.some(c=>c[0]===S.rc))S.rc=cs[0][0];
-  const cc=cs.find(c=>c[0]===S.rc),okC=x=>film||cc[1]===null||capOf(cc,x[0],x[1])>=MINF(),good=R.m.filter(okC);
-  if((film||S.rm!=='own')&&!good.some(x=>cardId(x)===S.rm))S.rm=cardId(good.find(x=>x[1]===1)||good[Math.min(1,good.length-1)]);
-  const card=R.m.find(x=>cardId(x)===S.rm),top=cc[1]===null||!card?capOf(cc):capOf(cc,card[0],card[1]),rates=ratesFor(top);
-  if(!rates.includes(+S.rf))S.rf=String(+S.rf>top?rates[rates.length-1]:rates[0]);
-  $('rcap').textContent=film?'Per Magazine':'Per Card';$('rcl').textContent=film?'Perforations':'Codec';$('rml').textContent=film?'Magazine Size (Feet)':'Card Size';
-  $('rc').innerHTML=cs.map(c=>`<option${c[0]===S.rc?' selected':''}>${esc(c[0])}</option>`).join('');
-  $('rf').innerHTML=rates.map(f=>`<option value="${f}"${f===+S.rf?' selected':''}>${f} fps</option>`).join('');
-  $('rm').innerHTML=R.m.map(x=>[cardId(x),cardName(x),x[0],!okC(x)]).concat(film?[]:[['own','Custom','Any Size']]).map(([i,a,b,no])=>`<button type="button" data-c="${i}"${no?' disabled':''}${i===S.rm?' class="on" aria-current="true"':''}><b>${a}</b><span>${b}</span></button>`).join('');
-  $('rbw').hidden=S.rc!=='Set My Own Data Rate';$('rgw').hidden=S.rm!=='own';setV('rb',S.rb);setV('rg',S.rg);
-  const t=recTime(),s=Math.floor(t.sec+1e-6),h=Math.floor(s/3600),mi=Math.floor(s/60)%60;
-  $('rbig').textContent=h?`${h} hr ${mi} min`:s<1200?`${mi} min ${s%60} sec`:`${mi} min`;
-  const row=(a,b)=>`<div><dt>${a}</dt><dd>${b}</dd></div>`;
-  $('rn').innerHTML=film?row('Film Speed',`${+t.ft.toFixed(1)}' per min`)+row('Film Per Hour',`${Math.round(t.ft*60).toLocaleString('en-US')}'`):row('Data Rate',`${Math.round(t.mb).toLocaleString('en-US')} Mb/s`)+row('Per Minute',size(t.mb*60/8000))+row('Per Hour',size(t.mb*3600/8000));
-  const shut=good.length<R.m.length;
-  $('rh').textContent=film?'Allow a little less for loading and run-out.':shut&&cc[1]!==null?'Greyed-out cards can\u2019t record this codec.':'';$('rh').hidden=!$('rh').textContent;
-}
 function sync(){ // rebuild the menus that depend on other choices
   const c=cam(),l=lens();S.cam=c[1];S.lens=l.n;S.mode=mode()[0];
   $('cam').innerHTML=groups(CAMS,S.cam);const br=brand(l);$('brand').innerHTML=opts(BRANDS.map(x=>[x,x]),br);$('lensw').hidden=!!l.custom;
   $('lens').innerHTML=groups(LENS.filter(x=>brand(x)===br).map(x=>[x.g,x.n]),S.lens,x=>l.custom?x:x.slice(br.length+1));
-  $('mode').innerHTML=$('mode2').innerHTML=c[2].map(m=>`<option value="${esc(m[0])}"${m[0]===S.mode?' selected':''}>${esc(tc(m[0]))}</option>`).join('');
+  $('mode').innerHTML=c[2].map(m=>`<option value="${esc(m[0])}"${m[0]===S.mode?' selected':''}>${esc(tc(m[0]))}</option>`).join('');
   $('custS').hidden=c[1]!=='Custom sensor';$('custL').hidden=$('cfw').hidden=!l.custom;$('rgf').hidden=$('rgf2').hidden=!!l.custom;
   if(!l.custom)S.f=spec().mf;
   if(l.z)S.f=spec().mf;
@@ -1667,9 +1555,9 @@ function update(){
   $('znote').hidden=!l.z;
   const fh=m[2]*(r?r.g:D-f)/f;
   last={m,sp,r,N,D,c};feedRings(l,sp,T);
-  last.fh=fh;drawSide(r,D,fh);drawCov();drawRec();drawView(r,sp,N,m);save();
+  last.fh=fh;drawSide(r,D,fh);drawCov();drawView(r,sp,N,m);updateFl();save();
 }
-function save(){try{localStorage.setItem('cine-dof-v1',JSON.stringify(S))}catch(e){}}
+function save(){try{localStorage.setItem('cine-dof-v2',JSON.stringify(S))}catch(e){}}
 
 /* ---------- geared rings: a lens seen from the side, turned by dragging ----------
    Each ring has a list of clicks [value, engraved label or ''], evenly spaced around it. at is the click under the pointer line and may sit
@@ -1718,7 +1606,8 @@ function ring(id,tag,gap,set,nudge){
     else{const a=trail[0],b=trail[trail.length-1],v=e.timeStamp-b[0]<60&&b[0]>a[0]?(b[1]-a[1])/(b[0]-a[0]):0;to=lim(markAt(o,turned(o,o.raw)-(Math.abs(v)>.25?v*170/o.gap:0)));to=o.free?spot(o.list,whole(to)):Math.round(to)}
     trail=[];o.go(to,moved?Math.min(520,140+Math.abs(to-o.at)*45):260,e.type==='pointercancel')};
   el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
-  let idle=0;el.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();if(!idle){stop();o.raw=o.at}o.busy=true;o.raw=lim(markAt(o,turned(o,o.raw)+e.deltaX/o.gap));pull(o.raw);clearTimeout(idle);idle=setTimeout(()=>{idle=0;o.go(o.free?spot(o.list,o.val):o.sel,140)},130)},{passive:false});
+  let idle=0;/* once a sideways swipe has started turning the ring, its up and down drift must not scroll the page; a clear vertical scroll still does */
+  el.addEventListener('wheel',e=>{const ax=Math.abs(e.deltaX),ay=Math.abs(e.deltaY);if(idle?ay>30&&ay>2*ax:ax<=ay)return;e.preventDefault();if(!idle){stop();o.raw=o.at}o.busy=true;o.raw=lim(markAt(o,turned(o,o.raw)+e.deltaX/o.gap));pull(o.raw);clearTimeout(idle);idle=setTimeout(()=>{idle=0;o.go(o.free?spot(o.list,o.val):o.sel,140)},130)},{passive:false});
   el.addEventListener('keydown',e=>{const k={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key],big={PageUp:4,PageDown:-4}[e.key];
     if(k&&nudge){const v=o.val;nudge(k);if(o.val!==v)tick()}else if(k||big)o.go(lim(Math.round(o.at)+(k||big)),160);else if(e.key==='Home')o.go(0,300);else if(e.key==='End')o.go(last(),300);else return;e.preventDefault()});
 }
@@ -1744,12 +1633,15 @@ function feedRings(l,sp,T){
   const at=t=>{const i=TS.findIndex(x=>x[0]===t);return i<0?2*Math.log2(t):Math.floor(i/4)-1+[0,1/3,1/2,2/3][i%4]};
   feed('rgt',T.map((t,i)=>{const k=TS.findIndex(x=>x[0]===t),full=!i||k%4===0;return[t,full?tname(t).slice(1):'',+((at(t)-at(T[0]))*4).toFixed(4),full?9:k%4===2?6.5:3.5]}),S.t,tname(S.t));
   const a=1000*minD(sp),ft=S.u==='ft',u=ft?FT:1000;let b=ft?FTS:MS;if(sp.tip){const m=(a+300)/u,s=ft?1/48:.01;b=[[Math.ceil(m/s)*s,s,ft?.25:.1],...b.filter(x=>x[0]>m)]}
-  const m=clicks(a,FAR*1000,b,u).map(x=>[x[0]/1000,x[1]]);m[m.length-1][1]='∞';
+  const m=clicks(a,FAR*1000,b,u).map(x=>[x[0]/1000,x[1]&&ft?ringName(RINGS.rgd,x[0]/1000):x[1]]);m[m.length-1][1]='∞';
   /* the sharp zone, as distances along the ring either side of the pointer. In front of the first mark it carries on at the same rate. */
   const q=last.r,place=v=>v<m[0][0]&&m[1]?Math.log(v/m[0][0])/Math.log(m[1][0]/m[0][0]):spot(m,Math.min(v,FAR)),mid=spot(m,S.d);
   RINGS.rgd.band=q?[place(q.near/1000)-mid,place(q.far/1000)-mid]:null;
   both('rgd',m,S.d,S.d<FAR?fd(S.d*1000):'Infinity');drawRing(RINGS.rgd);
 }
+/* Numbers on the barrels use a plain engraver's face, like road-sign lettering, instead of the page's handwriting. */
+const ENG='Barlow,Arial,sans-serif',LENS_FONT=px=>`500 ${px}px ${ENG}`;
+document.fonts?.load(LENS_FONT(15)).then(()=>Object.values(RINGS).forEach(drawRing),()=>{}); // a canvas does not ask for its font by itself
 function drawRing(o){
   let nx=o.el.nextElementSibling;while(nx&&nx.hidden)nx=nx.nextElementSibling;
   const top=o.el.previousElementSibling?0:13,end=nx?0:18,w=o.el.clientWidth,H=90+top+end,k=Math.min(3,devicePixelRatio||1),c=o.cv;if(!w)return;
@@ -1758,42 +1650,165 @@ function drawRing(o){
   const box=(x,y,W,h,f)=>{g.fillStyle=f;g.fillRect(x,y,W,h)};
   /* a smooth round barrel: lit in the middle, falling away to dark at both sides */
   const round=(r,mid,side)=>{const G=g.createLinearGradient(m-r,0,m+r,0);for(let i=0;i<=16;i++){const x=i/8-1,l=Math.sqrt(1-x*x)**1.3;G.addColorStop(i/16,`rgb(${mid.map((v,j)=>Math.round(side[j]+(v-side[j])*l))})`)}return G};
-  const body=round(R,[45,48,53],[15,16,18]),edge=round(R,[104,110,119],[34,36,40]);
-  if(top){const L=m-1;box(m-L,-13,2*L,10,round(L,[58,62,68],[20,21,24]));box(m-L,-13,2*L,2,round(L,[136,143,153],[44,47,52]));box(m-R+3,-3,2*R-6,3,'#0b0c0d')} // the front lip
-  box(m-R,0,2*R,90+(end?3:0),body);box(m-R,0,2*R,1.5,'#0b0c0d');box(m-R,1.5,2*R,1.5,edge);
-  if(end){const r=R-9;box(m-R,90,2*R,1.5,'#0b0c0d');box(m-R,91.5,2*R,1.5,edge);g.fillStyle=body;g.beginPath();g.moveTo(m-R,93);g.lineTo(m+R,93);g.lineTo(m+r,98);g.lineTo(m-r,98);g.fill();box(m-r,98,2*r,9,round(r,[120,126,135],[38,41,46]));box(m-r,98,2*r,1.5,'#0b0c0d')} // the same groove that closes the other rings, then a taper to the mount
+  const body=round(R,[43,46,57],[22,24,31]),edge=round(R,[86,92,109],[38,41,51]);
+  /* two soft panels of light down the barrel, as from a pair of windows. They stay put while it turns. */
+  const shine=(y,h)=>{for(const x of[-.74,.38])box(m+x*R,y,.36*R,h,'rgba(150,165,200,.07)')};
+  if(top){const L=m-1;box(m-L,-13,2*L,10,round(L,[50,54,66],[26,28,36]));box(m-L,-13,2*L,3,round(L,[82,88,105],[44,47,58]));box(m-R+3,-3,2*R-6,3,'#0b0c0d')} // the front lip
+  box(m-R,0,2*R,90+(end?3:0),body);box(m-R,0,2*R,1.5,'#0b0c0d');box(m-R,1.5,2*R,1.5,edge);shine(3,87);
+  if(end){const r=R-9;box(m-R,90,2*R,1.5,'#0b0c0d');box(m-R,91.5,2*R,1.5,edge);g.fillStyle=body;g.beginPath();g.moveTo(m-R,93);g.lineTo(m+R,93);g.lineTo(m+r,98);g.lineTo(m-r,98);g.fill();box(m-r,98,2*r,9,round(r,[96,102,120],[38,41,50]));box(m-r,98,2*r,1.5,'#0b0c0d')} // the same groove that closes the other rings, then a taper to the mount
   box(m-R,62,2*R,1.5,'#0b0c0d');
-  /* gear: teeth stand a little proud of the barrel */
-  const G=m-1;box(m-G,12,2*G,17,'#0b0c0d');
-  const tooth=round(G,[94,100,109],[26,28,31]),lip=round(G,[136,143,153],[40,43,48]),here=turned(o,o.at),first=((here*a0)%TURN+TURN)%TURN;
-  for(let i=-37;i<=37;i++){const t=i*TURN-first,l=t-TURN*.27,r=t+TURN*.27;if(r<-1.57||l>1.57)continue;const x=m+G*Math.sin(Math.max(-1.57,l)),x2=m+G*Math.sin(Math.min(1.57,r));
-    box(x,12,x2-x,17,tooth);box(x,12,x2-x,3,lip)}
+  /* gear: teeth stand proud of the barrel, with their top and bottom edges cut back to it at a slant */
+  const G=m-1,ya=8,yb=13,yc=25,yd=29,wedge=(a,b,u,v,p,q,f)=>{g.fillStyle=f;g.beginPath();g.moveTo(m+u*Math.sin(a),p);g.lineTo(m+u*Math.sin(b),p);g.lineTo(m+v*Math.sin(b),q);g.lineTo(m+v*Math.sin(a),q);g.fill()};
+  const face=round(G,[62,67,81],[33,35,44]),top1=round(G,[98,105,124],[52,56,68]),low=round(G,[34,37,46],[20,22,28]),here=turned(o,o.at),first=((here*a0)%TURN+TURN)%TURN,E=Math.PI/2;
+  wedge(-E,E,R,G,ya,yb,'#171920');box(m-G,yb,2*G,yc-yb,'#0d0e12');wedge(-E,E,G,R,yc,yd,'#0b0c10');
+  for(let i=-37;i<=37;i++){const t=i*TURN-first,l=Math.max(-E,t-TURN*.29),r=Math.min(E,t+TURN*.29);if(r<=-E||l>=E)continue;
+    wedge(l,r,R,G,ya,yb,top1);wedge(l,r,G,G,yb,yc,face);wedge(l,r,G,R,yc,yd,low)}
   /* depth of field: a green glaze over the numbers and marks, between the gear and the pointer, from the near limit to the far one, never thinner than a hairline */
   if(o.band){const at=v=>m+R*Math.sin(Math.max(-1.57,Math.min(1.57,v*a0))),l=Math.min(m-1.5,at(o.band[0])),r=Math.max(m+1.5,at(o.band[1]));
     box(l,29,r-l,33,'rgba(111,220,140,.3)');box(l,29,1.25,33,'rgba(111,220,140,.85)');box(r-1.25,29,1.25,33,'rgba(111,220,140,.85)')}
   /* engraved marks, nearest the middle first so their numbers win the space */
-  g.textAlign='center';g.textBaseline='alphabetic';const used=[],n=Math.round(o.at),span=Math.ceil(2.3/a0);
-  if(o.sel<0){const s=ringName(o,o.val);g.font='700 18px Kalam,cursive';g.fillStyle='#f5c400';g.fillText(s,m,50);used.push([m,g.measureText(s).width/2+2])} // between marks
+  g.textAlign='center';g.textBaseline='alphabetic';const used=[],pre=o===RINGS.rgt?'T':'',post=o.tag==='Zoom'?'mm':o.tag==='Focus'&&S.u==='m'?'m':'',n=Math.round(o.at),span=Math.ceil(2.3/a0);
+  /* The picked number carries its unit, T before or mm after. The digits stay centred on the mark and the unit hangs off them. */
+  const picked=(s,x,cs)=>{g.font=LENS_FONT(17);const w=g.measureText(s).width/2,l=pre?g.measureText(pre).width+.5:0;let e=0;g.fillStyle='#f5c400';g.save();g.translate(x,50);g.scale(cs,1);g.fillText(pre+s,-l/2,0);
+    if(post&&s!=='∞'){g.font=LENS_FONT(13);g.textAlign='left';g.fillText(post,w+1.5,0);e=g.measureText(post).width+1.5}g.restore();used.push([x-(w+l+3)*cs,x+(w+e+3)*cs])};
+  if(o.sel<0)picked(ringName(o,o.val),m,1); // between marks
   for(let j=0;j<=2*span;j++){const i=n+(j&1?1:-1)*((j+1)>>1),q=o.list[i];if(!q)continue;const t=(turned(o,i)-here)*a0;if(Math.abs(t)>1.42)continue;
     const x=m+R*Math.sin(t),cs=Math.cos(t),on=i===o.sel,s=on&&!q[1]?ringName(o,q[0]):q[1];g.globalAlpha=on?1:.35+.6*cs;
-    const h=q[3]||(q[1]?8:5);box(x-.9*Math.max(.5,cs),62-h,1.8*Math.max(.5,cs),h,on?'#f5c400':'#b4b8bd');
-    if(s){g.font=`700 ${on?18:15.5}px Kalam,cursive`;const W=(g.measureText(s).width/2+2)*cs;if(!used.some(u=>Math.abs(u[0]-x)<u[1]+W)){used.push([x,W]);g.fillStyle=on?'#f5c400':'#ececea';g.save();g.translate(x,50);g.scale(cs,1);g.fillText(s,0,0);g.restore()}}}
-  /* The pointer and the ring's name sit in the middle of the plain section below the marks (63.5 to 90), and stay put as the barrel turns. */
-  const mid=76.75;g.globalAlpha=1;box(m-1.5,62,3,mid-62,'#f5c400');g.fillStyle='#f5c400';g.beginPath();g.moveTo(m,mid-6.5);g.lineTo(m+7.5,mid+6.5);g.lineTo(m-7.5,mid+6.5);g.fill();
-  g.font='700 18px Kalam,cursive';g.textAlign='right';g.fillText(o.tag,m-15,mid+g.measureText('F').actualBoundingBoxAscent/2);g.textAlign='center';
+    const h=q[3]||(q[1]?9:5.5);box(x-.9*Math.max(.5,cs),62-h,1.8*Math.max(.5,cs),h,on?'#f5c400':'#a3aabb');
+    if(s&&on)picked(s,x,cs);else if(s){g.font=LENS_FONT(15.5);const W=(g.measureText(s).width/2+2)*cs;if(!used.some(u=>u[0]<x+W&&u[1]>x-W)){used.push([x-W,x+W]);g.fillStyle='#c3c9d6';g.save();g.translate(x,50);g.scale(cs,1);g.fillText(s,0,0);g.restore()}}}
+  /* The pointer sits in the middle of the plain section below the marks (63.5 to 90), and stay put as the barrel turns. */
+  const mid=76.75;g.globalAlpha=1;box(m-1.75,62,3.5,mid-62,'#f5c400');g.fillStyle='#f5c400';g.beginPath();g.moveTo(m,mid-6.5);g.lineTo(m+7.5,mid+6.5);g.lineTo(m-7.5,mid+6.5);g.fill();
 }
-const ringName=(o,v)=>o===RINGS.rgt?tname(v).slice(1):o.tag==='Zoom'?String(v):fd(v*1000).replace(/ m$/,'');
+const ringName=(o,v)=>o===RINGS.rgt?tname(v).slice(1):o.tag==='Zoom'?String(v):fd(v*1000).replace(/ m$/,'').replace("' ","'").replace(/'0"$/,"'");
+
+/* ---------- ARRI framelines ----------
+   Everything here follows ARRI's own Frame Line & Lens Illumination Tool, version 5.3.7 (tools.arri.com/flt, read December 2026).
+   FLC: [name here, name in ARRI's file, family, [[mode, recorded w, h, sensor w, h, mm w, h, aspect, sensor, squeezes (row of FLZ), 1 = the camera desqueezes the recording]…]]
+   Family: 35 reads the newer file; every other camera reads the older one, with its own shading and colours. The family also sets the folder and the longest file name. */
+const FLZ=[[1,1.25,1.3,1.33,1.5,1.65,1.8,1.85,2],[1],[2],[1,1.25,1.3,1.33],[1,1.25,1.3,1.5,1.65,1.8,2],[1,1.3,2],[1,1.3]];
+const FLC=[
+['ALEXA 35','ALEXA 35 ≥ SUP 1.2','35',[['4.6K 3:2 Open Gate (4608 x 3164)',4608,3164,4608,3164,27.99,19.22,'1.46','',0,0],['4.6K 16:9 (4096 x 2304, ProRes)',4096,2304,4608,2592,27.99,15.75,'1.78','',0,0],['4.6K 16:9 (4608 x 2592, ARRIRAW)',4608,2592,4608,2592,27.99,15.75,'1.78','',0,0],['4K 16:9 (4096 x 2304)',4096,2304,4096,2304,24.88,14,'1.78','',1,0],['4K 16:9 (3840 x 2160, ProRes)',3840,2160,4096,2304,24.88,14,'1.78','',1,0],['4K 16:9 (2048 x 1152, ProRes)',2048,1152,4096,2304,24.88,14,'1.78','',1,0],['4K 16:9 (1920 x 1080, ProRes)',1920,1080,4096,2304,24.88,14,'1.78','',1,0],['4K 2:1 (4096 x 2048)',4096,2048,4096,2048,24.88,12.44,'2.00','',1,0],['3.8K 16:9 (3840 x 2160)',3840,2160,3840,2160,23.33,13.12,'1.78','',1,0],['3.3K 6:5 (3328 x 2790)',3328,2790,3328,2790,20.22,16.95,'1.19','',0,0],['3.3K 6:5 Anamorphic (4096 x 1716, ProRes)',4096,1716,3328,2790,20.22,16.95,'2.39','',2,1],['3K 1:1 (3072 x 3072)',3072,3072,3072,3072,18.66,18.66,'1.00','',0,0],['3K 1:1 Anamorphic (3840 x 1920, ProRes)',3840,1920,3072,3072,18.66,18.66,'2.00','',2,1],['2.7K 8:9 Anamorphic (3840 x 2160)',3840,2160,2743,3087,16.66,18.75,'1.78','',2,1],['2K 16:9 S16 (2048 x 1152)',2048,1152,2048,1152,12.44,7,'1.78','',1,0]]],
+['ALEXA 35 Xtreme','ALEXA 35 Xtreme','35',[['4.6K 3:2 Open Gate (4608 x 3164)',4608,3164,4608,3164,27.99,19.22,'1.46','',0,0],['4.6K 16:9 (4608 x 2592)',4608,2592,4608,2592,27.99,15.75,'1.78','',3,0],['4K 16:9 (4096 x 2304)',4096,2304,4096,2304,24.88,14,'1.78','',3,0],['4K 16:9 (3840 x 2160, ProRes)',3840,2160,4096,2304,24.88,14,'1.78','',1,0],['4K 16:9 (2048 x 1152, ProRes)',2048,1152,4096,2304,24.88,14,'1.78','',1,0],['4K 16:9 (1920 x 1080, ProRes)',1920,1080,4096,2304,24.88,14,'1.78','',1,0],['3.8K 16:9 (3840 x 2160)',3840,2160,3840,2160,23.33,13.12,'1.78','',3,0],['3.8K 2.39:1 (3840 x 1608)',3840,1608,3840,1608,23.33,9.77,'2.39','',1,0],['3.3K 6:5 (3328 x 2790)',3328,2790,3328,2790,20.22,16.95,'1.19','',0,0],['3.3K 6:5 Anamorphic (3840 x 1608, ProRes)',3840,1608,3328,2790,20.22,16.95,'2.39','',2,1],['2K 16:9 (2048 x 1152)',2048,1152,2048,1152,12.44,7,'1.78','',3,0],['HD 16:9 (1920 x 1080)',1920,1080,1920,1080,11.67,6.56,'1.78','',3,0]]],
+['ALEXA 265','ALEXA 265','35',[['Open Gate (6560 x 3100)',6560,3100,6560,3100,54.12,25.58,'2.12','6.5K',0,0],['5.1K (5120 x 3100)',5120,3100,5120,3100,42.24,25.58,'1.65','5K',0,0],['4.5K (4448 x 3096)',4448,3096,4448,3096,36.7,25.54,'1.44','4.5K',0,0]]],
+['ALEXA 65','ALEXA 65','sd',[['Open Gate (6560 x 3100)',6560,3100,6560,3100,54.12,25.58,'2.11','6.5K',0,0],['5.1K (5120 x 2880)',5120,2880,5120,2880,42.24,23.76,'1.78','5K',0,0],['4.3K (4320 x 2880)',4320,2880,4320,2880,35.64,23.76,'1.50','4K',0,0],['4K UHD (3840 x 2160)',3840,2160,3840,2160,31.68,17.82,'1.78','4K',0,0],['LF Open Gate (4448 x 3096)',4448,3096,4448,3096,36.7,25.54,'1.44','4.5K',0,0]]],
+['ALEXA Mini LF','ALEXA Mini LF','mlf',[['4.5K LF 3:2 Open Gate (4448 x 3096)',4448,3096,4448,3096,36.7,25.54,'1.44','4.5K',4,0],['4.5K LF 2.39:1 (4448 x 1856)',4448,1856,4448,1856,36.7,15.31,'2.39','4.5K',4,0],['4.3K LF 16:9 (3840 x 2160, ProRes)',3840,2160,4320,2430,35.64,20.05,'1.78','4.5K',4,0],['4.3K LF 16:9 (1920 x 1080, ProRes)',1920,1080,4320,2430,35.64,20.05,'1.78','4.5K',4,0],['3.8K LF 16:9 (3840 x 2160)',3840,2160,3840,2160,31.68,17.82,'1.78','4K',4,0],['3.8K LF 16:9 (2048 x 1152, ProRes)',2048,1152,3840,2160,31.68,17.82,'1.78','4K',4,0],['3.8K LF 16:9 (1920 x 1080, ProRes)',1920,1080,3840,2160,31.68,17.82,'1.78','4K',4,0],['2.8K LF 1:1 (2880 x 2880)',2880,2880,2880,2880,23.76,23.76,'1.00','3K',4,0],['3.2K S35 16:9 (3200 x 1800, ProRes)',3200,1800,3200,1800,26.4,14.85,'1.78','3K',4,0],['2.8K S35 4:3 (2880 x 2160, ProRes)',2880,2160,2880,2160,23.76,17.82,'1.33','3K',4,0],['2.8K S35 16:9 (1920 x 1080, ProRes)',1920,1080,2880,1620,23.76,13.37,'1.78','3K',4,0],['3.4K S35 3:2 (3424 x 2202, ARRIRAW)',3424,2202,3424,2202,28.25,18.17,'1.55','3.4K',4,0]]],
+['ALEXA LF','ALEXA LF','sd',[['LF 16:9 (1920 x 1080, ProRes)',1920,1080,3840,2160,31.68,17.82,'1.78','4K',4,0],['LF 16:9 (2048 x 1152, ProRes)',2048,1152,3840,2160,31.68,17.82,'1.78','4K',4,0],['LF 16:9 (3840 x 2160)',3840,2160,3840,2160,31.68,17.82,'1.78','4K',4,0],['LF 2.39:1 (4448 x 1856)',4448,1856,4448,1856,36.7,15.31,'2.39','4.5K',4,0],['LF Open Gate (4448 x 3096)',4448,3096,4448,3096,36.7,25.54,'1.44','4.5K',4,0]]],
+['ALEXA Mini','ALEXA Mini','mini',[['S16 HD (1920 x 1080, ProRes)',1920,1080,1600,900,13.2,7.425,'1.78','3K',5,0],['HD (1920 x 1080, ProRes)',1920,1080,2880,1620,23.76,13.37,'1.78','3K',5,0],['HD Anamorphic (1920 x 1080)',1920,1080,1920,2160,15.84,17.82,'0.88','3K',5,1],['2K (2048 x 1152, ProRes)',2048,1152,2868,1612,23.66,13.3,'1.78','3K',5,0],['2.39:1 2K Anamorphic (2048 x 858, ProRes)',2048,858,2560,2145,21.12,17.7,'1.195','3K',5,1],['3.2K (3200 x 1800, ProRes)',3200,1800,3200,1800,26.4,14.85,'1.78','3K',5,0],['4K UHD (3840 x 2160, ProRes)',3840,2160,3200,1800,26.4,14.85,'1.78','3K',5,0],['4:3 2.8K (2880 x 2160)',2880,2160,2880,2160,23.76,17.82,'1.33','3K',5,0],['2.8K (2880 x 1620, ARRIRAW)',2880,1620,2880,1620,23.76,13.37,'1.78','3K',6,0],['Open Gate 3.4K (3424 x 2202, ARRIRAW)',3424,2202,3424,2202,28.25,18.17,'1.55','3.4K',5,0],['2.39:1 2K Anamorphic (2560 x 1072, ARRIRAW)',2560,1072,2560,2145,21.12,17.7,'1.195','3K',5,1]]],
+['AMIRA','AMIRA','ami',[['S16 HD (1920 x 1080, ProRes)',1920,1080,1600,900,13.2,7.425,'1.78','3K',5,0],['HD (1920 x 1080, ProRes)',1920,1080,2880,1620,23.76,13.37,'1.78','3K',5,0],['2K (2048 x 1152, ProRes)',2048,1152,2868,1612,23.66,13.3,'1.78','3K',5,0],['3.2K (3200 x 1800, ProRes)',3200,1800,3200,1800,26.4,14.85,'1.78','3K',5,0],['4K UHD (3840 x 2160, ProRes)',3840,2160,3200,1800,26.4,14.85,'1.78','3K',5,0],['2.8K (2880 x 1620, ARRIRAW)',2880,1620,2880,1620,23.76,13.37,'1.78','3K',6,0]]],
+['ALEXA SXT','ALEXA SXT','sd',[['16:9 (1920 x 1080, ProRes)',1920,1080,2880,1620,23.76,13.37,'1.78','3K',5,0],['16:9 (2048 x 1152, ProRes)',2048,1152,2880,1620,23.76,13.37,'1.78','3K',5,0],['16:9 (3200 x 1800, ProRes)',3200,1800,3200,1800,26.4,14.85,'1.78','3K',5,0],['16:9 (3840 x 2160, ProRes)',3840,2160,3200,1800,26.4,14.85,'1.78','3K',5,0],['16:9 (2880 x 1620, ARRIRAW)',2880,1620,2880,1620,23.76,13.37,'1.78','3K',5,0],['16:9 (3168 x 1782, ARRIRAW)',3168,1782,3168,1782,26.14,14.7,'1.78','3K',5,0],['6:5 Anamorphic (2048 x 858, ProRes)',2048,858,2560,2146,21.12,17.7,'1.195','3K',5,1],['6:5 Anamorphic (4096 x 1716, ProRes)',4096,1716,2560,2146,21.12,17.7,'1.195','3K',5,1],['6:5 (2578 x 2160, ARRIRAW)',2578,2160,2592,2160,21.38,17.82,'1.195','3K',5,0],['4:3 (2880 x 2160)',2880,2160,2880,2160,23.76,17.82,'1.33','3K',5,0],['Open Gate (3424 x 2202)',3424,2202,3424,2202,28.25,18.17,'1.55','3.4K',5,0],['Open Gate (4096 x 2636, ProRes)',4096,2636,3414,2198,28.17,18.13,'1.55','3.4K',5,0]]],
+['ALEXA XT / Classic','ALEXA XT','sd',[['16:9 (1920 x 1080, ProRes)',1920,1080,2880,1620,23.76,13.37,'1.78','3K',5,0],['16:9 (2048 x 1152, ProRes)',2048,1152,2868,1614,23.66,13.32,'1.78','3K',5,0],['16:9 (3164 x 1778, ProRes)',3164,1778,3168,1782,26.14,14.7,'1.78','3K',5,0],['16:9 (2880 x 1620, ARRIRAW)',2880,1620,2880,1620,23.76,13.37,'1.78','3K',5,0],['4:3 (2048 x 1536, ProRes)',2048,1536,2868,2152,23.66,17.75,'1.33','3K',5,0],['4:3 (2880 x 2160, ARRIRAW)',2880,2160,2880,2160,23.76,17.82,'1.33','3K',5,0],['6:5 (4:3 Cropped) (2578 x 2160)',2578,2160,2578,2160,21.27,17.82,'1.195','3K',5,0],['Open Gate (3414 x 2198)',3414,2198,3424,2202,28.25,18.17,'1.55','3.4K',5,0]]]];
+/* Sony's VENICE 2 Frame Line Tool 1.10 (sony-cinematography.com, read December 2026): model code, then [mode, pixels, mm, squeezes] */
+const SNY={'VENICE 2 8K':['MPC-3628',[['8.6K 3:2',8640,5760,35.94,23.96,[1,1.25,1.3,1.5,1.65,1.8,2]],['8.6K 17:9',8640,4556,35.94,18.95,[1,1.25,1.3,1.65,1.8,2]],['8.2K 17:9',8192,4320,34.08,17.97,[1,1.25,1.3,1.65,1.8,2]],['8.2K 2.39:1',8192,3432,34.08,14.28,[1]],['8.1K 16:9',8100,4556,33.7,18.95,[1]],['7.6K 16:9',7680,4320,31.95,17.97,[1]],['5.8K 6:5',5792,4854,24.09,20.19,[1,2]],['5.8K 4:3',5792,4276,24.09,17.79,[1,1.3,1.65,1.8,2]],['5.8K 17:9',5792,3056,24.09,12.71,[1,1.25,1.3,1.65,1.8,2]],['5.5K 2.39:1',5480,2296,22.8,9.55,[1]],['5.4K 16:9',5434,3056,22.61,12.71,[1]]]],
+ 'VENICE 2 6K':['MPC-3626',[['6K 3:2',6048,4032,35.93,23.95,[1,1.25,1.3,1.5,1.65,1.8,2]],['6K 1.85:1',6054,3272,35.96,19.44,[1]],['6K 17:9',6054,3192,35.96,18.96,[1,1.25,1.3,1.65,1.8,2]],['6K 2.39:1',6048,2534,35.93,15.05,[1]],['5.7K 16:9',5674,3192,33.7,18.96,[1]],['4K 6:5',4096,3432,24.33,20.39,[1,2]],['4K 4:3',4096,3024,24.33,17.96,[1,1.3,1.65,1.8,2]],['4K 17:9',4096,2160,24.33,12.83,[1,1.25,1.3,1.65,1.8,2]],['4K 2.39:1',4096,1716,24.33,10.19,[1]],['3.8K 16:9',3840,2160,22.81,12.83,[1]]]]};
+const FLR=[['','Off'],['2.39','43:18 (2.39:1)',2048/858],['2.2','11:5 (2.20:1)',4096/1860],['2','2:1 (2.00:1)',2],['1.9','17:9 (1.90:1)',4096/2160],['1.85','37:20 (1.85:1)',2048/1107],['1.78','16:9 (1.78:1)',16/9],['1.66','5:3 (1.66:1)',2048/1234],['1.43','10:7 (1.43:1)',4096/2864],['1.33','4:3 (1.33:1)',4/3],['1','1:1 (1.00:1)',1],['0.8','4:5 (0.80:1)',.8],['0.5625','9:16 (0.56:1)',.5625],['c','Custom']];
+const FLP={c:'Centre',t:'Top',b:'Bottom',l:'Left',r:'Right'},FLCOL={a:'#ff6f5e',b:'#6cc3ff',c:'#f5c400'};
+const FLD={'35':['ARRI/ALEXA35/FRAMELINES','USB-C drive',62],mlf:['ARRI/A-MINI-LF/FRAMELINES','USB stick',32],mini:['ARRI/A-MINI/FRAMELINES','USB stick',32],ami:['AMIRA/FRAMELINES','USB stick',32],sd:['ARRI/ALEXA/FRAMELINES','SD card (4 GB or smaller)',67]};
+const RECT4=['ALEXA 65','ALEXA LF','ALEXA SXT','ALEXA XT']; // user rectangles set by their four edges, not by size and offset
+/* Only these cameras read a frameline file: the ARRI bodies and the VENICE 2. Sony's tool makes none for the first VENICE, whose user frame lines are set in its menus. No other maker on the page publishes one (checked December 2026), so the section hides for them. */
+/* The older ARRI cameras take the shading outside frame A from the file. The ALEXA 35 family, the 265 and the VENICE 2 set it in the camera. */
+const flBakes=()=>!!flA()&&flA()[2]!=='35';
+const flA=()=>FLC.find(c=>c[0]===S.fc),flKind=()=>flA()?'arri':SNY[S.fc]?'venice':'';
+/* every camera's modes in one shape: [name, recorded w, h, sensor w, h, mm w, h, ARRI aspect, ARRI sensor, squeezes, camera desqueezes] */
+const flModes=()=>flA()?flA()[3].map(m=>[...m.slice(0,9),m[10]?[2]:FLZ[m[9]],m[10]]):(SNY[S.fc]?.[1]||[]).map(([n,w,h,x,y,z])=>[`${n} (${w} x ${h})`,w,h,w,h,x,y,'','',z,0]);
+const flMode=()=>{const m=flModes();return m.find(x=>x[0]===S.fm)||m[0]};
+const flSq=()=>+S.fz||1; // the squeeze of the lens in use
+/* the camera's own squeeze setting for this lens, or 0 when it has none in this mode */
+const flSet=()=>flMode()[9].reduce((a,b)=>Math.abs(b-flSq())<Math.abs(a-flSq())&&Math.abs(b-flSq())<.06?b:a,0);
+const flRatio=k=>{const v=S['g'+k];if(v!=='c')return FLR.find(x=>x[0]===v)?.[2]||0;const t=typedRatio(S['g'+k+'x']);return t?t[0]/t[1]:0};
+const even=x=>x%2?2*Math.round(x/2):x; // ARRI rounds frames to the nearest even pixel
+/* a ratio's size in a W by H recording: as large as fits, then scaled */
+function flSize(q,W,H,scale){const c=x=>Math.round(x*100);let w=W,h=H;if(c(W/H)!==c(q)){w=H*q;if(w>W){w=W;h=W/q}}return[Math.min(W,even(w*scale/100)),Math.min(H,even(h*scale/100))]}
+/* The newer cameras undo the squeeze themselves, so their file holds the frame as if the lens were spherical. A frame moved off centre keeps its middle. */
+function flUnsqueeze(r,sq,ratio,scale,W,H,done){const full=flSize(ratio,W,H,100),[w,h]=full.map(x=>even(x*scale/100)),p={w,h,l:(W-w)/2,t:(H-h)/2},k=Math.min(sq,(H/2)/(h/2/(scale/100))),x=w*k/sq,y=h*k;
+  if(done)return S['p'+r.id]==='c'?p:r;const near=(a,b)=>Math.abs(a-b)<=1.5;
+  if(near((W-x)/2,r.l)&&near((H-y)/2,r.t)&&near((W+x)/2,r.l+r.w)&&near((H+y)/2,r.t+r.h))return p;
+  return{w:r.w,h:r.h/sq,l:r.l,t:r.t+(r.h-r.h/sq)/2}}
+/* Sony's tool rounds down, then up to an even number, and takes 2.39 as 2.387 and the other named ratios as written. Its position is measured before the rounding up. */
+function sonySize(q,sq,W,H,scale){let w=W,h=H;q=+(([[2048/858,2.387],[2048/1107,1.85],[2048/1234,1.66],[4096/1860,2.2],[4096/2864,1.43]].find(x=>x[0]===q)?.[1]||q)/sq).toFixed(16);if(h*q<w)w=Math.floor(h*q+1e-6);else h=Math.floor(w/q+1e-6);w=Math.floor(w*scale/100);h=Math.floor(h*scale/100);return[w+w%2,h+h%2,Math.floor((W-w)/2),Math.floor((H-h)/2)]}
+function flFrames(){const m=flMode(),[,W,H]=m,sq=flSq(),k=m[10]?1:sq,out=[],ven=flKind()==='venice';
+  for(const id of'abc'){const ratio=flRatio(id);if(!ratio)continue;const sc=Math.min(100,Math.max(10,num(S['z'+id])||100)),[w,h,cl=(W-w)/2,ct=(H-h)/2]=ven?sonySize(ratio,k,W,H,Math.floor(sc)):flSize(ratio/k,W,H,sc),P=S['p'+id];
+    const l=P==='l'?0:P==='r'?W-w:cl,t=P==='t'?0:P==='b'?H-h:ct;
+    out.push({id,L:'ABC'[out.length],ratio,sc,w,h,l,t,name:`AspectRatio:${ratio.toFixed(2)}:1_Scal${sc===Math.floor(sc)?sc:sc.toFixed(2)}`})}
+  return out}
+function flXml(){
+  const c=flA(),m=flMode(),neu=c[2]==='35',[,W,H,aw,ah,mw,mh,asp,sen]=m,sq=flSq(),F=flFrames();
+  const info=['Generated by Cinema Camera Tools, in the format of the ARRI Frame Line Tool','camera model: '+c[1],'sensor mode: '+m[0],`recording: ${W} x ${H}`,`sensor area: ${aw} x ${ah} photosites, ${mw} x ${mh} mm`,`lens squeeze factor: ${sq.toFixed(2)}x`,...F.map(f=>`format${f.L}: ${f.name}, ${f.w} x ${f.h} px, offset left ${f.l} px, offset top ${f.t} px`)];
+  let x='<?xml version="1.0" encoding="UTF-8"?>\n\n'+(neu?`<!-- \n${info.join('\n')}\n-->\n`:info.map(i=>`<!-- ${i} -->\n`).join(''))+'\n\n';
+  x+=neu?`<framelines version='2.2'>\n`:'<framelines>\n';
+  x+='\t<camera>\n'+(neu?`\t\t<aspect>${(W/H).toFixed(2)}</aspect>\n`:`\t\t<type>${c[1]}</type>\n\t\t<sensor>${sen}</sensor>\n\t\t<aspect>${asp}</aspect>\n\t\t<hres>${aw}</hres>\n\t\t<vres>${ah}</vres>\n`)+'\t</camera>\n';
+  if(!neu)x+='\t<!-- surround view opacity -->\n\t<surround>\n\t\t<opacity>0</opacity>\n\t</surround>\n';
+  const E=F.map(f=>{const r=neu&&sq!==1&&flSet()>1?flUnsqueeze(f,sq,f.ratio,f.sc,W,H,m[10]):f;return{f,T:r.t/H,B:(H-r.h-r.t)/H,L:r.l/W,R:(W-r.w-r.l)/W}});
+  if(!neu&&E.length&&+S.fsd){const e=E[0],dim=(n,t,b,l,r)=>`\t<!-- formatA ${n} dimming -->\n\t<rect>\n\t\t<top>${t}</top>\n\t\t<bottom>${b}</bottom>\n\t\t<left>${l}</left>\n\t\t<right>${r}</right>\n\t\t<border>\n\t\t\t<width>0</width>\n\t\t\t<color>black</color>\n\t\t</border>\n\t\t<fill>\n\t\t\t<color>black</color>\n\t\t\t<opacity>${(S.fsd/100).toFixed(2)}</opacity>\n\t\t</fill>\n\t</rect>\n`;
+    x+='\t<!-- Shading formatA -->\n'+dim('top',0,1-e.T,0,0)+dim('bottom',1-e.B,0,0,0)+dim('left',e.T,e.B,0,1-e.L)+dim('right',e.T,e.B,1-e.R,0)}
+  for(const e of E){const id='format'+e.f.L,s=e.f.sc.toFixed(15),line=(n,o)=>`\t\t<!-- ${n} Line -->\n\t\t<line framelineRect="${id}">\n${Object.entries(o).map(([k,v])=>`\t\t\t<${k}>${v}</${k}>\n`).join('')}\t\t\t<width>4</width>\n${neu?'':'\t\t\t<color>user</color>\n'}\t\t</line>\n`;
+    x+=`\t<!-- Frame Line ${id}-->\n\t<framelineName framelineRect="${id}">${e.f.name}</framelineName>\n`;
+    if(neu){const t=`<framelineScaling framelineRect="${id}">${s}</framelineScaling>`;x+=`\t<!-- Frame Line Scaling ${id}-->\n\t${t}\n`}
+    x+=line('Top',{top:e.T,left:e.L,right:e.R})+line('Bottom',{bottom:e.B,left:e.L,right:e.R})+line('Left',{top:e.T,bottom:e.B,left:e.L})+line('Right',{top:e.T,bottom:e.B,right:e.R})}
+  if(neu)x+=`\t<!-- Center Marker -->\n\t<centerMarker>\n\t\t<left>${F[0].w/W/2+F[0].l/W}</left>\n\t\t<top>${F[0].h/H/2+F[0].t/H}</top>\n\t\t<width>4</width>\n\t</centerMarker>\n`; // no marker is drawn, but ARRI still notes the middle of frame A
+  return x+'</framelines>'}
+/* VENICE 2: one file for each frame */
+function sonyXml(f){const m=flMode(),[,W,H,,,mw,mh]=m,n=x=>parseFloat(x.toFixed(15)),T=n(f.t/H),B=n((f.t+f.h)/H),L=n(f.l/W),R=n((f.l+f.w)/W),mode=m[0].replace(/ \(.*/,''),it=(k,t,l)=>`        <!-- ${k} -->\n        <Item id="0x0100${{'Top Left':2,'Top Right':3,'Bottom Left':4,'Bottom Right':5}[k]}000" label="FileTransfer.FrameLineSettings.${k.replace(' ','')}">\n            <Top>${t}</Top>\n            <Left>${l}</Left>\n        </Item>\n`;
+  const info=['Generated by Cinema Camera Tools, in the format of the Sony Frame Line Tool','Lens: '+flSq()+'x',`Active Sensor: ${W} x ${H} px, ${mw} x ${mh} mm`,`Aspect Ratio: ${f.ratio.toFixed(2)}:1`,`Scaling: ${f.sc} %`,`Width: ${f.w}, Height: ${f.h}, H Position: ${f.l}, V Position: ${f.t}`];
+  return'<?xml version="1.0" encoding="UTF-8"?>\n\n'+info.map(i=>`<!-- ${i} -->\n`).join('')+`\n<FrameLineSetting>\n    <FileFormatVersion version="1"/>\n    <!-- Checking Camera Settings-->\n    <Group>\n        <Item id="0x01001000" label="FileTransfer.CheckingCameraSettings">\n            <CameraModel>${SNY[S.fc][0]}</CameraModel>\n            <ImagerMode>${mode}</ImagerMode>\n        </Item>\n    </Group>\n    <!-- Frame Line Setting-->\n    <Group>\n${it('Top Left',T,L)+it('Top Right',T,R)+it('Bottom Left',B,L)+it('Bottom Right',B,R)}    </Group>\n    <!-- Frame Line Type -->\n    <Item id="0x01006000" label="FileTransfer.FrameLineSettings.Type">\n        <color>${{a:'Red',b:'Cyan',c:'Yellow'}[f.id]}</color>\n    </Item>\n</FrameLineSetting>\n`}
+/* What to type into the camera's own user rectangles: thousandths of the image, its width across and its height down. */
+const flRect=f=>{const[,W,H]=flMode(),t=(a,b)=>Math.round(a/b*1000);return RECT4.includes(flA()[1])?[t(f.t,H),t(H-f.t-f.h,H),t(f.l,W),t(W-f.l-f.w,W)]:[Math.min(999,t(f.w,W)),Math.min(999,t(f.h,H)),t(f.l,W),t(f.t,H)]};
+const flFile=auto=>{const a=flA(),m=flMode(),max=a?FLD[a[2]][2]-4:52,tidy=t=>t.normalize('NFKD').replace(/[^\w.-]+/g,'_').replace(/^[_.]+|[_.]+$/g,'');
+  const code=a?{'ALEXA 35 ≥ SUP 1.2':'A35','ALEXA 35 Xtreme':'A35X','ALEXA 265':'A265','ALEXA 65':'A65','ALEXA Mini LF':'MLF','ALEXA LF':'ALF','ALEXA Mini':'Mini',AMIRA:'AMIRA','ALEXA SXT':'SXT','ALEXA XT':'XT'}[a[1]]:SNY[S.fc][0].replace('MPC-3628','V2-8K').replace('MPC-3626','V2-6K');
+  const mine=auto?'':tidy(S.fn.replace(/\.(xml|png|zip)$/i,'')).slice(0,max);return mine||[code,`${m[1]}x${m[2]}`,...flFrames().map(f=>Math.round(f.ratio*100))].join('_').slice(0,max).replace(/_+$/,'')};
+/* the files for this camera, [name, text]: ARRI holds all frames in one, Sony one frame in each */
+const flFiles=()=>{const n=flFile();return flKind()==='arri'?[[n+'.xml',flXml()]]:flFrames().map(f=>[`${n}_${f.id.toUpperCase()}.xml`,sonyXml(f)])};
+/* A page can only hand over certain kinds of file, and XML is not one of them, so the file travels inside a plain zip. */
+function zipFiles(files){const e=new TextEncoder,now=new Date,T=now.getHours()<<11|now.getMinutes()<<5|now.getSeconds()>>1,D=now.getFullYear()-1980<<9|now.getMonth()+1<<5|now.getDate(),out=[],dir=[];let at=0;
+  const rec=n=>{const u=new Uint8Array(n);return[u,new DataView(u.buffer)]};
+  for(const[name,text]of files){const n=e.encode(name),d=e.encode(text);let c=~0;for(const b of d){c^=b;for(let i=8;i--;)c=c>>>1^(c&1?0xEDB88320:0)}c=~c>>>0;
+    const same=(v,o)=>{v.setUint16(o,20,true);v.setUint16(o+6,T,true);v.setUint16(o+8,D,true);v.setUint32(o+10,c,true);v.setUint32(o+14,d.length,true);v.setUint32(o+18,d.length,true);v.setUint16(o+22,n.length,true)};
+    const[l,lv]=rec(30);lv.setUint32(0,0x04034b50,true);same(lv,4);const[h,hv]=rec(46);hv.setUint32(0,0x02014b50,true);hv.setUint16(4,20,true);same(hv,6);hv.setUint32(42,at,true);
+    out.push(l,n,d);dir.push(h,n);at+=30+n.length+d.length}
+  const size=dir.reduce((a,b)=>a+b.length,0),[z,zv]=rec(22);zv.setUint32(0,0x06054b50,true);zv.setUint16(8,files.length,true);zv.setUint16(10,files.length,true);zv.setUint32(12,size,true);zv.setUint32(16,at,true);
+  return new Blob([...out,...dir,z])}
+/* the frames alone on a clear picture the size of the recording, for monitors and editing software */
+function overlay(){const[,W,H]=flMode(),c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),t=Math.max(2,Math.round(H/540));for(const f of flFrames()){g.strokeStyle=FLCOL[f.id];g.lineWidth=t;g.strokeRect(f.l+t/2,f.t+t/2,f.w-t,f.h-t)}return new Promise(k=>c.toBlob(k))}
+function drawFlp(F){const[,W,H]=flMode(),px=$('flp').clientWidth;if(!px)return;const k=W/px,a=F[0],r=f=>`x="${f.l}" y="${f.t}" width="${f.w}" height="${f.h}"`;
+  let g=`<rect width="${W}" height="${H}" fill="#565a60"/>`;if(a)g+=`<path d="M0 0H${W}V${H}H0ZM${a.l} ${a.t}V${a.t+a.h}H${a.l+a.w}V${a.t}Z" fill="#16171a" fill-opacity="${flBakes()?S.fsd/100:.5}"/>`;
+  F.forEach((f,i)=>{g+=`<rect ${r({l:f.l+k,t:f.t+k,w:f.w-2*k,h:f.h-2*k})} fill="none" stroke="${FLCOL[f.id]}" stroke-width="${2*k}"/>`;
+    const at=[[f.l+9*k,f.t+23*k,'start'],[f.l+f.w/2,f.t+f.h-11*k,'middle'],[f.l+f.w-9*k,f.t+23*k,'end']][i];
+    g+=`<text x="${at[0]}" y="${at[1]}" text-anchor="${at[2]}" font-size="${17*k}" font-weight="700" style="fill:${FLCOL[f.id]}" stroke="#25272a" stroke-width="${4*k}" stroke-linejoin="round" paint-order="stroke">${f.id.toUpperCase()}</text>`});
+  $('flp').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${F.map(f=>`Frame ${f.id.toUpperCase()}, ${f.w} x ${f.h} pixels`).join('. ')}">${g}</svg>`}
+const nearR=(a,b)=>+a>0&&Math.abs(a-b)<.006; // the two ratio lists round a few shapes differently
+/* The framelines follow the page: the camera, its recording mode, the lens's squeeze, and for frame A the framelines and safe scale of Lens Coverage until either is edited. */
+function followPage(){const m=mode(),far=x=>Math.hypot(x[5]-m[1],x[6]-m[2]);S.fc=S.cam;S.fz=String(spec().q);
+  const near=flModes().filter(x=>!x[10]&&far(x)<.3).sort((a,b)=>(b[1]===b[3])-(a[1]===a[3])||far(a)-far(b)); // recordings straight off the sensor first
+  S.fm=near[0]?.[0]||'';
+  if(!S.gam){S.ga=S.fl==='c'?'c':FLR.find(x=>nearR(S.fl,x[2]))?.[0]||'';S.gax=S.fr}if(!S.zam)S.za=String(Math.round((cov(S.gam?flRatio('a'):lineR())?.fit||1)*100)); // gam, zam: frame A's ratio or scale was set by hand
+  return!!near[0]}
+let flWas='';
+function updateFl(){
+  const ok=followPage();$('fls').hidden=!ok;
+  if(!ok)return;
+  const now=[S.fc,S.fm].join();if(now!==flWas){flWas=now;$('fmsg').textContent=''}
+  const a=flA(),kind=flKind(),m=flMode(),sq=flSq(),[,W,H,,,mw,mh]=m;
+  $('ffor').textContent=`${S.fc}, ${tc(mode()[0])}, ${sq===1?'Spherical':sq+'x Squeeze'}`;
+  if(!$('flrows').firstChild)$('flrows').innerHTML=[...'abc'].map(k=>`<div class="flr"><b style="color:${FLCOL[k]}">${k.toUpperCase()}</b><select id="g${k}" aria-label="Frame ${k.toUpperCase()} Ratio">${opts(FLR,'')}</select><input id="z${k}" inputmode="decimal" autocomplete="off" aria-label="Frame ${k.toUpperCase()} Scale in Percent"><select id="p${k}" aria-label="Frame ${k.toUpperCase()} Position">${opts(Object.entries(FLP),'')}</select><input class="cus" id="g${k}x" inputmode="decimal" autocomplete="off" aria-label="Frame ${k.toUpperCase()} Custom Ratio" placeholder="2.35, 21:9 or 1998x1080" hidden></div>`).join('');
+  for(const k of'abc'){$('g'+k).value=S['g'+k];$('p'+k).value=S['p'+k];setV('z'+k,S['z'+k]);setV('g'+k+'x',S['g'+k+'x']);$('g'+k+'x').hidden=S['g'+k]!=='c';$('z'+k).disabled=$('p'+k).disabled=!S['g'+k]}
+  {const own=S.gam||S.zam;$('fan').textContent=own?'Frame A is set by hand.':'Frame A follows the framelines and safe scale in Lens Coverage.';$('far').hidden=!own}
+  const F=flFrames(),four=!!a&&RECT4.includes(a[1]),row=(f,v)=>`<tr><td style="color:${FLCOL[f.id]}">${f.id.toUpperCase()}</td>${v.map(x=>`<td>${x}</td>`).join('')}</tr>`,head=v=>`<tr><th></th>${v.map(x=>`<th scope="col">${x}</th>`).join('')}</tr>`;
+  drawFlp(F);
+  $('fsh').innerHTML=head(['Size (mm)','Diagonal','Pixels']);$('fsb').innerHTML=F.map(f=>{const x=f.w/W*mw,y=f.h/H*mh;return row(f,[`${x.toFixed(2)} x ${y.toFixed(2)}`,Math.hypot(x,y).toFixed(2),`${f.w} x ${f.h}`])}).join('');
+  $('fsw').hidden=!flBakes();$('fsd').value=S.fsd;
+  $('flu').hidden=!a||!F.length;$('flx').hidden=!F.length;
+  if(a){$('urh').innerHTML=head(four?['Top','Bottom','Left','Right']:['Width','Height','Offset Left','Offset Top']);$('urb').innerHTML=F.map(f=>row(f,flRect(f))).join('');}
+  $('fdl').hidden=!dl;$('fcp').hidden=!a;$('fpn').hidden=!dl;$('fn').placeholder=flFile(true);$('fn').maxLength=a?FLD[a[2]][2]:56;setV('fn',S.fn);
+  const many=F.length>1,set=a?.[2]==='35'&&sq!==1?flSet()>1?` Set the camera’s lens squeeze to ${flSet()}x.`:' The camera has no squeeze setting for this lens in this mode, so the frames are drawn for a squeezed picture.':'',twin=sq===2&&flModes().some(x=>x[10]&&Math.hypot(x[5]-m[5],x[6]-m[6])<.3)?' This file is not for ProRes that the camera desqueezes.':'';
+  $('fhelp').textContent=a?`${flBakes()?'':'Shading is set in the camera. '}Copy the file to ${FLD[a[2]][0]} on the ${FLD[a[2]][1]}, then add it in MENU > Monitoring > Frame Lines > Frame Line. The camera must be in the same sensor mode.${S.fc==='ALEXA 35'?' It needs software SUP 1.2 or later.':a[1]==='ALEXA XT'?' It is made for the ALEXA XT, so test it on a Classic.':''}${set}${twin}`
+    :`${many?'Each frame is its own file, and the camera holds two. ':''}Copy ${many?'them':'it'} to PRIVATE/SONY/PRO/CAMERA/${SNY[S.fc][0].replace('-','')} on an SD card formatted in the camera. The camera must be in the same imager mode. Sony made this file for the VENICE 2, version 4.0 or later.`}
 
 /* ---------- events ---------- */
 const on=(i,e,f)=>$(i).addEventListener(e,f);
-on('cam','change',e=>{if(S.cam==='Custom sensor')S.rc='';S.cam=e.target.value;S.mode='';sync()});
-for(const k of['mode','mode2'])on(k,'change',e=>{S.mode=$('mode').value=$('mode2').value=e.target.value;update()}); // same setting in two places
+on('cam','change',e=>{S.cam=e.target.value;S.mode='';sync()});
+on('mode','change',e=>{S.mode=e.target.value;update()});
 on('lens','change',e=>{const o=spec().mf;S.lens=e.target.value;S.f=o;sync()});
 on('brand','change',e=>{const o=spec().mf;S.lens=LENS.find(l=>brand(l)===e.target.value).n;S.f=o;sync()});
-on('rc','change',e=>{S.rc=e.target.value;update()});on('rf','change',e=>{S.rf=e.target.value;update()});
-on('rm','click',e=>{const b=e.target.closest('[data-c]');if(b){S.rm=b.dataset.c;update();$('rm').querySelector('.on')?.focus()}});
-for(const k of['rb','rg'])on(k,'input',e=>{const v=parseFloat(e.target.value.replace(/,/g,''));if(v>0&&v<1e7){S[k]=String(v);update()}});
-on('mb','change',e=>{[S.mb,S.mst]=e.target.value;drawMatte();save()});
+on('mb','change',e=>{[S.mb,S.mst]=e.target.value;drawCov();save()});
 for(const i of['u_ft','u_m'])on(i,'change',e=>{S.u=e.target.value;update()});
 const fine=v=>{const sp=spec();return sp.tip&&v<sp.mod*1000+300?(S.u==='ft'?6.35:10):0}; // small steps where a probe does its work
 const stepD=k=>{const s=fine(S.d*1000-1)/1000||(S.u==='ft'?(S.d<3.05?.0254:.3048):(S.d<3?.05:.25));const top=S.u==='ft'?152.4:150,v=S.d>=FAR?(k<0?top:FAR):Math.max(.1,(Math.round(S.d/s)+k)*s);S.d=v>top+.01&&k>0?FAR:v;update()};
@@ -1804,16 +1819,30 @@ document.fonts?.ready.then(()=>Object.values(RINGS).forEach(drawRing));
 on('fl','change',e=>{S.fl=e.target.value;update()});
 on('pic','change',e=>{S.pic=e.target.value;update()});
 on('coc','change',e=>{S.coc=e.target.value;update()});
+on('flg','input',e=>{const i=e.target.id;if(!(i in S))return;if(i==='ga'||i==='gax')S.gam='1';if(i==='za')S.zam='1';
+  S[i]=e.target.value;
+  if(!S.gb&&S.gc){for(const k of['g*','g*x','z*','p*'])[S[k.replace('*','b')],S[k.replace('*','c')]]=[S[k.replace('*','c')],S[k.replace('*','b')]]} // no gaps: C moves up when B is off
+  updateFl();$('fmsg').textContent='';save()});
+on('far','click',()=>{S.gam=S.zam='';updateFl();$('ga').focus();save()});
+on('flg','change',e=>{if(e.target.id==='za'&&!e.target.value.trim()){S.zam='';e.target.blur();updateFl();return save()} // an emptied scale goes back to the safe one
+  if(/^z[abc]$/.test(e.target.id)){const v=num(e.target.value);S[e.target.id]=e.target.value=String(v?Math.min(100,Math.max(10,v)):100);updateFl();save()}});
+on('fn','input',e=>{S.fn=e.target.value;save()});
+let dl=null;const say=t=>{$('fmsg').textContent=t};window.claude?.use?.('downloads').then(d=>{dl=d;if(last.r!==undefined)updateFl()},()=>{});
+const grab=async(name,data,done)=>{try{await dl.save({filename:name,data});say(done)}catch(x){say(x?.code==='declined'?'The download was cancelled.':x?.code==='rate_limited'?'A download is already waiting. Try again in a moment.':'The download did not work here.')}};
+on('fdl','click',()=>{const f=flFiles(),n=flFile()+'.zip';grab(n,zipFiles(f),`Saved ${n}. Open it to get ${f.length>1?`the ${f.length} XML files`:f[0][0]}.`)});
+on('fpn','click',async()=>{const n=flFile()+'.png';grab(n,await overlay(),`Saved ${n}.`)});
+on('fcp','click',async()=>{const t=flXml(),n=flFile();let ok=true;try{await navigator.clipboard.writeText(t)}catch(x){const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;top:0;opacity:0';document.body.append(a);a.select();ok=document.execCommand('copy');a.remove();$('fcp').focus()}
+  say(ok?`Copied. Paste it into a plain text file named ${n}.xml.`:'The browser blocked copying.')});
 for(const i of['cocv','cw','ch','cf','fr'])on(i,'input',e=>{S[i]=e.target.value;update()});
 const setK=fn=>{const a=extK();fn();S.t*=extK()/a;sync()}; // same iris, so the T-stop moves with the glass
 on('ex','change',e=>setK(()=>{S.ex=e.target.value}));on('exv','change',e=>{const v=num(e.target.value);setK(()=>{if(v>=.3&&v<=4)S.exv=String(v)});e.target.value=S.exv});
 on('snd','change',e=>{S.snd=e.target.checked;save();wake();if(S.snd)setTimeout(()=>tick(),60)});
 on('cq','change',e=>{S.cq=e.target.value;update()});
-const ro=new ResizeObserver(()=>{if(last.r!==undefined){drawSide(last.r,last.D,last.fh);drawCov();Object.values(RINGS).forEach(drawRing);if(shot)drawView(...shot)}});ro.observe($('side'));
+const ro=new ResizeObserver(()=>{if(last.r!==undefined){drawSide(last.r,last.D,last.fh);drawCov();Object.values(RINGS).forEach(drawRing);if(shot)drawView(...shot);if(!$('fls').hidden)drawFlp(flFrames())}});ro.observe($('side'));
 document.fonts?.addEventListener?.('loadingdone',()=>{if(last.r!==undefined)drawSide(last.r,last.D,last.fh)}); // label widths change with the font
-function start(d){let o=null;try{o=JSON.parse(localStorage.getItem('cine-dof-v1'))}catch(e){}
-  S={...DEF,...(d&&d.cam?d:Object.fromEntries(['snd','cw','ch','cf','cq','fr','cocv','exv','rb','rg'].filter(k=>o&&k in o).map(k=>[k,o[k]])))}; // every visit opens on DEF, rings at their minimums (0 is raised to the lens's own); only the sound switch and typed-in custom numbers carry over
-  S.cam={'URSA Cine 12K LF / PYXIS 12K':'URSA Cine 12K LF','KOMODO 6K / KOMODO-X':'KOMODO 6K','EPIC / SCARLET MX 5K':'EPIC MX 5K'}[S.cam]||S.cam; // bodies that used to share a line
+function start(d){let o=null;try{o=JSON.parse(localStorage.getItem('cine-dof-v2'))}catch(e){}
+  S={...DEF,...(d&&d.cam?d:o&&o.cam?o:{})}; // the first visit opens on DEF, rings at their minimums (0 is raised to the lens's own); after that the page comes back as it was left
+  S.cam={'VENICE / VENICE 2 6K':'VENICE 2 6K','URSA Cine 12K LF / PYXIS 12K':'URSA Cine 12K LF','KOMODO 6K / KOMODO-X':'KOMODO 6K','EPIC / SCARLET MX 5K':'EPIC MX 5K'}[S.cam]||S.cam; // bodies that used to share a line
   S.lens=S.lens?.replace(/^Hawk MiniHawk/,'Vantage MiniHawk').replace(/^Hawk/,'Vantage Hawk'); // Hawk used to be its own brand
   if(S.coc==='crit')S.coc='cinema';else if(S.coc!=='cus'&&!SCREENS.some(x=>x[0]===S.coc))S.coc='tv';$('snd').checked=S.snd=S.snd!==false;sync();window.claude?.hot?.snapshot?.(()=>S)}
 const h=window.claude?.hot;h?.ready?h.ready(start):start(h?.data??null);
