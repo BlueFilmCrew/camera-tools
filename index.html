@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cinema Camera Tools</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%234aa8f5'/%3E%3Cg fill='%23111'%3E%3Crect x='2' y='3' width='3' height='4' rx='.8'/%3E%3Crect x='2' y='10.5' width='3' height='4' rx='.8'/%3E%3Crect x='2' y='18' width='3' height='4' rx='.8'/%3E%3Crect x='2' y='25.5' width='3' height='4' rx='.8'/%3E%3Crect x='27' y='3' width='3' height='4' rx='.8'/%3E%3Crect x='27' y='10.5' width='3' height='4' rx='.8'/%3E%3Crect x='27' y='18' width='3' height='4' rx='.8'/%3E%3Crect x='27' y='25.5' width='3' height='4' rx='.8'/%3E%3Crect x='7.5' y='4' width='17' height='24' rx='2'/%3E%3C/g%3E%3C/svg%3E">
-<meta name="claude:search" content="A depth of field calculator for cinema cameras and lenses. Pick a camera and sensor mode, a circle of confusion with the screen it suits (phone, TV, theatre), a lens brand and set, a T-stop and a focus distance, and it shows the near and far limits, lens coverage and a simulated frame with background blur. It also makes framelines and works out recording time for each codec and card. Looks like black film strips on a near-black ground, with blue-grey lens barrels, DIN lettering and orange witness marks. Similar to pCAM or a DoF chart.">
+<meta name="claude:search" content="A depth of field calculator for cinema cameras and lenses. Pick a camera and sensor mode, a circle of confusion with the deliverable it suits (social, TV, cinema, IMAX), a lens brand and set, a T-stop and a focus distance, and it shows the near and far limits, lens coverage and a simulated frame with background blur. It also makes framelines and works out recording time for each codec and card. Looks like black film strips on a near-black ground, with blue-grey lens barrels, DIN lettering and orange witness marks. Similar to pCAM or a DoF chart.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@700&family=Barlow:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -110,6 +110,10 @@ svg text{font-family:var(--din);fill:var(--ink)}
 }
 @media(max-width:520px){#fan{min-height:3lh}.out{font-size:17px}.seg span{font-size:16px;padding:0 4px}}
 ::placeholder{color:#838b9b;opacity:1}
+/* Text right over or under a box starts a hair inside the box's edge, or its thin letters look as if they hang out to the left.
+   Text that stands alone, such as titles and results, looks right where it is and is not moved. */
+label:not(.seg label),.l:has(>.seg),#rml,#rfm,#rh,#frn,#fan,#fsn,#fmsg,.flh span,#fset legend,:is(#covs,#mbs) :is(.out,.mute){padding-left:3px}
+:is(label:not(.seg label),.l)>:is(select,input,.seg){margin-left:-3px;width:calc(100% + 3px)}
 </style>
 </head>
 <body>
@@ -141,7 +145,7 @@ svg text{font-family:var(--din);fill:var(--ink)}
     <div class="vis" aria-live="polite">Total Depth <span id="big"></span>, <span id="sub"></span></div>
     <div id="fbody"><svg id="side" height="300" role="img" aria-label="Side view of the camera, the subject and the zone in focus, with the total depth above it and the near, focus and far distances below" style="margin-top:16px"></svg><div id="fring">
     <div class="barrel"><div class="ring" id="rgd" role="slider" tabindex="0" aria-label="Focus" aria-describedby="drn"><canvas></canvas></div><div class="ring" id="rgf" role="slider" tabindex="0" aria-label="Focal length"><canvas></canvas></div><div class="ring" id="rgt" role="slider" tabindex="0" aria-label="Iris"><canvas></canvas></div></div><p class="mute" id="drn"></p></div></div>
-    <p class="mute" id="cinfo">Circle of confusion is the largest blur spot on the sensor that still looks like a sharp point. Bigger screens need a smaller one, which means less depth of field. <span id="cscr"></span></p>
+    <p class="mute" id="cinfo">Circle of confusion (COC) is the largest blur spot on the sensor that still looks like a sharp point. Bigger screens need smaller spots, which means less depth of field. The COCs listed are typical for each deliverable format (Social, TV, Cinema, IMAX).</p>
   </div>
 </section>
 </div>
@@ -180,7 +184,7 @@ svg text{font-family:var(--din);fill:var(--ink)}
 </section>
 <section class="strip o5">
   <div class="fr" id="rec"><h2>Data Calculator</h2>
-    <div class="g" id="recg"><label><span id="rcl">Codec</span><select id="rc"></select></label><label>Frame Rate<select id="rf"></select></label></div>
+    <div class="g" id="recg" style="align-items:start"><label><span id="rcl">Codec</span><select id="rc"></select></label><div><label>Frame Rate<select id="rf" aria-describedby="rfm"></select></label><p class="mute" id="rfm" style="margin:6px 0 0"></p></div></div>
     <label id="rbw" hidden style="margin-top:10px"><span>Data Rate (<span style="text-transform:none">Mb/s</span>)</span><input id="rb" inputmode="decimal" autocomplete="off"></label>
     <div id="rbody"><div><div class="l" id="rcap"></div><div class="fit"><div id="rbig" aria-live="polite"></div></div><dl class="nums" id="rn"></dl></div>
     <div><div class="l" id="rml"></div><div id="rm" role="group" aria-labelledby="rml"></div>
@@ -625,7 +629,8 @@ const TS=[[.7,.8,.85,.9],[1,1.1,1.2,1.3],[1.4,1.6,1.7,1.8],[2,2.2,2.4,2.5],[2.8,
 const FULL=[1,1.4,2,2.8,4,5.6,8,11,16,22];
 /* Circle of confusion choices: id, picture width and viewing distance in inches, the screen it is sharp enough for.
    TV = mode width / 1500, the usual cinema rule. The others scale by how wide the picture looks. Loosest first. */
-const SCREENS=[['phone',5.5,14,'Phone'],['tv',56.7,108,'TV'],['cinema',480,660,'Theatre'],['imax',840,720,'Large Theatre']];
+/* screen width and viewing distance in inches: a phone at 14 in, a 65 in TV at 9 ft, a 40 ft screen from 55 ft, a 70 ft screen from 60 ft */
+const SCREENS=[['phone',5.5,14,'Social'],['tv',56.7,108,'TV'],['cinema',480,660,'Cinema'],['imax',840,720,'IMAX']];
 const TVW=56.7/108,cocFor=(id,w)=>{const x=SCREENS.find(x=>x[0]===id)||SCREENS[1];return w/1500*TVW/(x[1]/x[2])};
 const S35D=31.1,BACK=24384; // BACK: the background sits 80 ft behind the subject in the preview
 
@@ -1265,8 +1270,6 @@ function update(){
   $('ex').value=S.ex;$('exw').hidden=S.ex!=='c';setV('exv',S.exv);
   const ok=S.coc==='cus'&&SCREENS.filter(x=>c<=cocFor(x[0],m[1])*1.03).pop(); // 3% slack so a typed, rounded number still matches
   $('coc').innerHTML=SCREENS.map(x=>`<option value="${x[0]}">${cocFor(x[0],m[1]).toFixed(3)} mm (${x[3]})</option>`).join('')+`<option value="cus">Set My Own${ok?` (${ok[3]})`:''}</option>`;
-  // the same sizes and distances as SCREENS, in round numbers
-  $('cscr').textContent='The displays are typical ones: '+(S.u==='ft'?'a phone held 14 inches away, a 65 inch TV from 9 feet, a 40 foot wide theatre screen from 55 feet, and a 70 foot wide large theatre screen from 60 feet.':'a phone held 36 cm away, a 65 inch TV from 2.7 metres, a 12 metre wide theatre screen from 17 metres, and a 21 metre wide large theatre screen from 18 metres.');
   $('cocw').hidden=S.coc!=='cus';$('coc').value=S.coc;$('u_ft').checked=S.u==='ft';$('u_m').checked=S.u==='m';
   $('drn').textContent=!sp.tip?'':S.d>=FAR?'The subject is at Infinity.':`The subject is ${fd(D-sp.mod*1000+sp.tip[0],1)} from the front of the lens.`;setV('cocv',S.cocv);setV('cw',S.cw);setV('ch',S.ch);setV('cf',S.cf);$('cq').value=S.cq;if(!$('fl').options.length)$('fl').innerHTML=opts(LINES,'');$('fl').value=S.fl;if($('fl').selectedIndex<0)$('fl').value=S.fl='';$('flw').hidden=S.fl!=='c';setV('fr',S.fr);{const x=lineR();$('frn').textContent=x?`${wholeRatio(x)} (${x.toFixed(2)}:1)`:'Type a ratio like 2.35, 21:9 or 1998x1080.'}$('pic').value=S.pic=/^[wd]$/.test(S.pic)?S.pic:'';
   const tot=r?r.far-r.near:0;
@@ -1820,6 +1823,7 @@ function drawRec(){
   $('rcap').textContent=film?'Recording Time Per Magazine':'Recording Time Per Card';$('rcl').textContent=film?'Perforations':'Codec';$('rml').textContent=film?'Magazine Size (Feet)':'Card Size';
   $('rc').innerHTML=(film?cs:byRate(cs)).map(c=>`<option${c[0]===S.rc?' selected':''}>${esc(c[0])}</option>`).join('');
   $('rf').innerHTML=rates.map(f=>`<option value="${f}"${f===+S.rf?' selected':''}>${f} fps</option>`).join('');
+  $('rfm').textContent=TOP[S.cam]?`Max ${rates[rates.length-1]} fps`:'';$('rfm').hidden=!TOP[S.cam]; // film and a custom sensor have no published limit
   $('rm').innerHTML=R.m.map(x=>[cardId(x),cardName(x),x[0],!okC(x)]).concat(film?[]:[['own','Custom','Any Size']]).map(([i,a,b,no])=>`<button type="button" data-c="${i}"${no?' disabled':''}${i===S.rm?' class="on" aria-current="true"':''}><b>${a}</b><span>${b}</span></button>`).join('');
   $('rbw').hidden=S.rc!=='Set My Own Data Rate';$('rgw').hidden=S.rm!=='own';setV('rb',S.rb);setV('rg',S.rg);
   const t=recTime(),s=Math.floor(t.sec+1e-6),h=Math.floor(s/3600),mi=Math.floor(s/60)%60;
