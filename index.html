@@ -12,10 +12,11 @@
 :root{color-scheme:light;--paper:#efe9da;--amb:#f5c400;--film:#111;--edge:#e8a33d}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--paper);color:#111;font:17px/1.5 Kalam,"Marker Felt",cursive;overflow-x:clip}
+body{margin:0;-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--paper);color:#111;font:17px/1.5 Kalam,"Marker Felt",cursive;overflow-x:clip}
 h1,h2,h3{font-weight:700;line-height:1.05;margin:0;text-transform:uppercase}
 .w{max-width:1240px;margin:0 auto}
-header .w,main{padding-inline:max(5vw,16px)}
+header .w,main,footer{padding-inline:max(5vw,16px)}
+footer{max-width:1370px;margin:0 auto;padding-bottom:40px;font-size:16px}footer p{margin:0;max-width:75ch}
 header{padding-top:clamp(20px,3vw,36px)}
 h1{font-size:max(min(33px,7.7vw),min(5.6vw,58px));-webkit-text-stroke:.045em currentColor;letter-spacing:.02em}
 .lband{background:var(--amb);margin-top:clamp(14px,2.4vw,26px);font-weight:700;font-size:14px;letter-spacing:.08em}
@@ -25,17 +26,17 @@ main{padding-block:clamp(20px,3vw,40px);max-width:1370px;margin:0 auto;display:g
 .vh{background:#24262a;padding:12px 16px;border-radius:6px 6px 0 0}
 @media(max-width:940px){main{grid-template-columns:minmax(0,1fr)}.col{display:contents}.o2{order:1}.o1{order:2}.o3{order:3}.o6{order:4}}
 /* On a wide screen the frameline generator is one strip across the page, its frames side by side */
-@media(min-width:941px){main{align-items:stretch}.col:first-child{grid-template-rows:auto 1fr}.o1{grid-template-rows:1fr auto}.o3{grid-template-rows:auto 1fr auto}#covs{display:flex;flex-direction:column}#covv{margin-block:auto!important}.o6{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr))}#flg{grid-column:1/-1}#flg .fla{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 26px}#flg .fla{grid-template-rows:auto 1fr}#flg #flp{margin:0;grid-area:1/2/3/3;align-self:center}#flg .flt{margin-top:4px}#flu[hidden]+#flx{grid-column:1/-1}}
+@media(min-width:941px){main{align-items:stretch}.col:first-child{grid-template-rows:auto 1fr}.o1{grid-template-rows:1fr auto}.o3{grid-template-rows:auto 1fr auto}#covs{display:flex;flex-direction:column}#covw{flex:1;display:flex;flex-direction:column}#covv{margin-block:auto!important;flex:none}.o6{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr))}#flg{grid-column:1/-1}#flg .fla{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 26px}#flg .fla{grid-template-rows:auto 1fr}#flg #flp{margin:0;grid-area:1/2/3/3;align-self:center}#flg .flt{margin-top:4px}#flu[hidden]+#flx{grid-column:1/-1}}
 @media(min-width:1180px){.o6{grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);grid-template-rows:auto 1fr}#flg{grid-column:1;grid-row:1/3}#flu,#flx{grid-column:2}#flu[hidden]+#flx{grid-column:2;grid-row:1/3}}
 /* film strip: dark band with punched sprocket holes; each .fr is a frame with edge print */
 .strip{--hole:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='22'%3E%3Crect y='5.5' width='16' height='11' rx='2.5'/%3E%3C/svg%3E");position:relative;background:var(--film);padding:18px 32px;border-radius:3px;color:#ececea;color-scheme:dark;counter-reset:fr;display:grid;gap:18px}
 .strip::before,.strip::after{content:"";position:absolute;top:0;bottom:0;width:16px;background:var(--paper);-webkit-mask:var(--hole) 0 0/16px 22px no-repeat space;mask:var(--hole) 0 0/16px 22px;mask-repeat:no-repeat space;-webkit-mask-repeat:no-repeat space}
 .strip::before{left:8px}.strip::after{right:8px}
-#covv{z-index:0;position:relative}#covm,#covf,#covh{position:relative;z-index:1}
+#covw{position:relative;margin:-14px -16px 0;padding:14px 16px 0;border-radius:6px 6px 0 0;overflow:hidden;contain:layout paint}#covv{overflow:visible}/* nothing drawn here can widen or lengthen the page */#covm,#covf,#covh{position:relative;z-index:1}
 .fr{position:relative;background:#24262a;border-radius:6px;padding:14px 16px;counter-increment:fr}
 .fr::before,.fr::after{position:absolute;top:-14px;font:700 10px/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:1px;color:var(--edge)}
 .fr::before{content:counter(fr) attr(data-e);left:2px}.fr::after{content:"\25B6  " counter(fr);right:2px}
-@media(max-width:520px){.strip{padding:18px 22px}.strip::before,.strip::after{width:12px;-webkit-mask-size:12px 17px;mask-size:12px 17px}.strip::before{left:5px}.strip::after{right:5px}.fr{padding:13px 12px}.vh{padding:13px 12px 12px}}
+@media(max-width:520px){.strip{padding:18px 22px}.strip::before,.strip::after{width:12px;-webkit-mask-size:12px 17px;mask-size:12px 17px}.strip::before{left:5px}.strip::after{right:5px}.fr{padding:13px 12px}#covw{margin:-13px -12px 0;padding:13px 12px 0}.vh{padding:13px 12px 12px}}
 h2{font-size:24px;color:var(--amb);margin-bottom:10px}
 label,.l{display:flex;flex-direction:column;gap:3px;font-size:15px;color:#b4b8bd}
 .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:end}
@@ -68,7 +69,7 @@ button:hover{border-color:var(--amb)}
 .seg input:focus-visible+span{outline:3px solid #fff;outline-offset:2px}
 @media(max-width:360px){.seg span{padding:2px 2px 0;font-size:15px}}
 .barrel{margin:0 -6px}
-.ring{cursor:grab;touch-action:pan-y;border-radius:6px;-webkit-user-select:none;user-select:none}.ring[hidden]{display:none}.ring:focus-visible{outline-offset:-3px}.ring:active{cursor:grabbing}.ring canvas{display:block;width:100%}
+.ring{cursor:grab;touch-action:none;border-radius:6px;-webkit-user-select:none;user-select:none}.still .ring{touch-action:pan-y}.o3{overflow-anchor:none}.ring[hidden]{display:none}.ring:focus-visible{outline-offset:-3px}.ring:active{cursor:grabbing}.ring canvas{display:block;width:100%}
 .mute{color:#b4b8bd;font-size:15px;margin:8px 0 0;line-height:1.4}.mute:empty{display:none}
 .spec{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
 .spec li{display:grid;height:56px;grid-template-rows:30px 22px;justify-items:center;gap:4px;text-align:center}
@@ -135,7 +136,7 @@ svg text{font-family:Kalam,"Marker Felt",cursive;fill:#ececea}
 <section class="strip o3">
   <div class="fr" data-e="C" style="padding:0;overflow:visible;background:#000"><div class="vh"><h2>Lens Coverage</h2><div class="g one"><label>Framelines<select id="fl"></select></label><label>Scene<select id="pic"><option value="d">Day</option><option value="">Night</option><option value="w">White</option></select></label></div><div id="flw" hidden style="margin-top:10px"><label>My Ratio<input id="fr" autocomplete="off" aria-describedby="frn"></label><p class="mute" id="frn" style="margin:6px 0 0"></p></div></div><canvas id="view" role="img" aria-label="Simulated frame showing framing and background blur" style="display:block;width:100%"></canvas><div id="vb" style="background:#24262a;border-radius:0 0 6px 6px;padding:10px 16px 14px"><div class="barrel"><div class="ring" id="rgd2" role="slider" tabindex="0" aria-label="Focus"><canvas></canvas></div><div class="ring" id="rgf2" role="slider" tabindex="0" aria-label="Focal length"><canvas></canvas></div><div class="ring" id="rgt2" role="slider" tabindex="0" aria-label="Iris"><canvas></canvas></div></div><p class="mute" id="znote" hidden>Zoom coverage across the range is an estimate and may differ from real-world conditions.</p></div></div>
   <div class="fr" data-e="C" id="covs">
-  <svg id="covv" height="300" role="img" aria-label="Image circle drawn to scale over the recording area" style="margin:2px 0 12px;overflow:visible;pointer-events:none"></svg>
+  <div id="covw"><svg id="covv" height="300" role="img" aria-label="Image circle drawn to scale over the recording area" style="margin:2px 0 12px;pointer-events:none"></svg></div>
   <div aria-live="polite"><p class="out" id="covm" style="margin-top:0"></p><p class="out" id="covf" style="margin-top:0"></p></div>
   <p class="mute" id="covh"></p></div>
   <div class="fr" data-e="C" id="mbs"><h2>Matte Box Coverage</h2>
@@ -165,6 +166,7 @@ svg text{font-family:Kalam,"Marker Felt",cursive;fill:#ececea}
   </div>
 </section>
 </main>
+<footer><p>This page is a work in progress, and poor functionality and factual errors are likely to appear. If you come across an error, please contact me so I can amend the issue.</p></footer>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -1491,8 +1493,6 @@ function paintCov(){
   const list=l.p||[];
 
   $('covh').textContent=known?'':`This is a default image circle, not a published one. No exact size could be found, so it uses a standard ${{ff:'full frame',lf:'65 mm',s35:'Super 35'}[l.ic]} circle. Please test to verify.`;
-  /* a circle bigger than the still is cut off by the still's own edges, behind the words */
-  const v=$('covv').getBoundingClientRect(),q=$('covs').getBoundingClientRect();$('covv').style.clipPath=`inset(${q.top-v.top}px ${v.right-q.right}px ${v.bottom-q.bottom}px ${q.left-v.left}px round 6px)`;
 }
 
 /* ---------- update ---------- */
@@ -1574,6 +1574,16 @@ for(const e of['pointerdown','pointerup','touchend','keydown'])addEventListener(
 /* no two clicks are quite the same pitch or level, and quick turns are a little quieter, so a long turn does not sound like a machine */
 function tick(){const c=SND.ctx,now=performance.now(),gap=now-SND.last;if(!S.snd||!c||c.state!=='running'||gap<18)return;SND.last=now;SND.log?.push(1);
   const n=c.createBufferSource(),g=c.createGain(),i=SND.n++;n.buffer=SND.buf;n.playbackRate.value=1+[0,-.02,.015,-.008,.028,-.03,.006][i%7];g.gain.value=.3*[1,.86,.95,.8,.91][i%5]*Math.min(1,.6+gap/300);n.connect(g).connect(c.destination);n.start()}
+/* scrolls the page for a finger that starts on a ring, and lets it coast to a stop like the browser's own scrolling */
+const glide={y:0,v:0,t:0,frame:0,off:()=>document.documentElement.classList.contains('still'), // the page is as tall as its window, so whatever holds it does the scrolling
+  start(y){this.stop();this.y=y;this.v=0;this.t=0},
+  by(d){scrollBy({top:d,behavior:'instant'})},
+  move(y,t){if(this.off())return;const d=this.y-y,dt=t-this.t;if(this.t&&dt>0)this.v=.6*d/dt+.4*this.v;this.t=t;this.y=y;this.by(d)},
+  end(t){if(this.off()||t-this.t>70||Math.abs(this.v)<.12)return;let was=performance.now(),v=Math.max(-5,Math.min(5,this.v)),rest=0;
+    const go=now=>{const dt=Math.min(40,Math.max(0,now-was));was=now;rest+=v*dt;const d=Math.trunc(rest);rest-=d;const s=scrollY;if(d)this.by(d);v*=.998**dt;this.frame=Math.abs(v)<.03||d&&scrollY===s?0:requestAnimationFrame(go)};this.frame=requestAnimationFrame(go)},
+  stop(){cancelAnimationFrame(this.frame);this.frame=0}};
+for(const e of['pointerdown','touchstart','wheel','keydown'])addEventListener(e,()=>glide.stop(),{capture:true,passive:true});
+{const fit=()=>{const d=document.documentElement;d.classList.toggle('still',d.scrollHeight<=innerHeight+1)};addEventListener('resize',fit);new ResizeObserver(fit).observe(document.body)}
 function ring(id,tag,gap,set,nudge){
   const el=$(id),o=RINGS[id]={el,tag,gap,cv:el.firstChild,list:[],key:'',at:0,raw:0,sel:0,busy:false,frame:0};
   const last=()=>o.list.length-1,lim=v=>Math.min(last(),Math.max(0,v)),half=()=>el.clientWidth/2-7;
@@ -1587,15 +1597,16 @@ function ring(id,tag,gap,set,nudge){
   o.go=(to,ms,quiet)=>{stop();const from=o.at,t0=performance.now();if(calm.matches||Math.abs(to-from)<.002)ms=0;
     const step=t=>{const k=ms?Math.min(1,Math.max(0,(t-t0)/ms)):1,v=o.val;o.at=from+(to-from)*(1-(1-k)**3);if(!quiet){pick(o.at);if(o.val!==v)tick()}if(k<1)o.frame=requestAnimationFrame(step);else{o.at=to;o.frame=0;o.busy=false}drawRing(o)};step(t0)};
   let x0=0,y0=0,r0=0,moved=false,trail=[],hold='';
-  /* A finger is judged once, in its first few pixels: sideways holds the page still until it lifts, however the thumb curves; up or down
-     belongs to the page and leaves the ring alone. Safari needs this said outright, because it scrolls on any drift, even mid-turn. */
-  const judge=(x,y)=>{const a=Math.abs(x-x0),b=Math.abs(y-y0);if(!hold&&Math.max(a,b)>=4)hold=a>.6*b?'ring':'page';return hold};
+  /* A finger is judged once, in its first few pixels: sideways turns the ring until it lifts, however the thumb curves; up or down scrolls
+     the page and leaves the ring alone. The browser itself never scrolls from a ring (touch-action none): Safari commits to a scroll early,
+     and does so while the picture is still being redrawn. glide does the scrolling instead. */
+  const judge=(x,y)=>{const a=Math.abs(x-x0),b=Math.abs(y-y0);if(!hold&&Math.max(a,b)>=4){hold=a>.6*b?'ring':'page';if(hold==='page')glide.start(y)}return hold};
   el.addEventListener('touchstart',e=>{if(e.touches.length===1){const t=e.touches[0];x0=t.clientX;y0=t.clientY;hold=''}},{passive:true});
-  el.addEventListener('touchmove',e=>{const t=e.targetTouches[0];if(t&&judge(t.clientX,t.clientY)==='ring'&&e.cancelable)e.preventDefault()},{passive:false});
+  el.addEventListener('touchmove',e=>{if(!glide.off()&&e.touches.length===1&&e.cancelable)e.preventDefault()},{passive:false});
   el.addEventListener('pointerdown',e=>{if(e.button)return;stop();o.busy=true;x0=e.clientX;y0=e.clientY;hold='';o.raw=o.at;r0=turned(o,o.at);moved=false;trail=[[e.timeStamp,x0]];el.setPointerCapture(e.pointerId)});
-  el.addEventListener('pointermove',e=>{if(!el.hasPointerCapture(e.pointerId)||e.pointerType==='touch'&&judge(e.clientX,e.clientY)!=='ring')return;if(!moved&&Math.abs(e.clientX-x0)<4)return;moved=true;trail.push([e.timeStamp,e.clientX]);if(trail.length>6)trail.shift();
+  el.addEventListener('pointermove',e=>{if(!el.hasPointerCapture(e.pointerId))return;if(e.pointerType==='touch'&&judge(e.clientX,e.clientY)!=='ring'){if(hold)glide.move(e.clientY,e.timeStamp);return}if(!moved&&Math.abs(e.clientX-x0)<4)return;moved=true;trail.push([e.timeStamp,e.clientX]);if(trail.length>6)trail.shift();
     o.raw=Math.min(last()+1,Math.max(-1,markAt(o,r0-(e.clientX-x0)/o.gap)));if(!o.frame)o.frame=requestAnimationFrame(()=>{o.frame=0;pull(o.raw)})});
-  const up=e=>{if(!o.busy||!trail.length)return;stop();let to=o.sel<0?o.at:o.sel;
+  const up=e=>{if(!o.busy||!trail.length)return;if(hold==='page'&&e.type==='pointerup')glide.end(e.timeStamp);stop();let to=o.sel<0?o.at:o.sel;
     if(e.type==='pointercancel'||hold==='page'&&e.pointerType==='touch');else if(!moved){const s=(e.clientX-el.getBoundingClientRect().left-el.clientWidth/2)/half();if(Math.abs(s)<1)to=lim(Math.round(markAt(o,turned(o,o.at)+Math.asin(s)*half()/o.gap)))} // a tap picks the mark under it
     else{const a=trail[0],b=trail[trail.length-1],v=e.timeStamp-b[0]<60&&b[0]>a[0]?(b[1]-a[1])/(b[0]-a[0]):0;to=lim(markAt(o,turned(o,o.raw)-(Math.abs(v)>.25?v*170/o.gap:0)));to=o.free?spot(o.list,whole(to)):Math.round(to)}
     trail=[];o.go(to,moved?Math.min(520,140+Math.abs(to-o.at)*45):260,e.type==='pointercancel'||hold==='page'&&e.pointerType==='touch')};
