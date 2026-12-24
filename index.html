@@ -15,7 +15,7 @@
 body{margin:0;background:var(--paper);color:#111;font:17px/1.5 Kalam,"Marker Felt",cursive;overflow-x:clip}
 h1,h2,h3{font-weight:700;line-height:1.05;margin:0;text-transform:uppercase}
 .w{max-width:1240px;margin:0 auto}
-header .w,main,footer{padding-inline:max(5vw,16px)}
+header .w,main{padding-inline:max(5vw,16px)}
 header{padding-top:clamp(20px,3vw,36px)}
 h1{font-size:max(min(33px,7.7vw),min(5.6vw,58px));-webkit-text-stroke:.045em currentColor;letter-spacing:.02em}
 .lband{background:var(--amb);margin-top:clamp(14px,2.4vw,26px);font-weight:700;font-size:14px;letter-spacing:.08em}
@@ -24,6 +24,9 @@ main{padding-block:clamp(20px,3vw,40px);max-width:1370px;margin:0 auto;display:g
 .col{display:grid;gap:22px}
 .vh{background:#24262a;padding:12px 16px;border-radius:6px 6px 0 0}
 @media(max-width:940px){main{grid-template-columns:minmax(0,1fr)}.col{display:contents}.o2{order:1}.o1{order:2}.o3{order:3}.o6{order:4}}
+/* On a wide screen the frameline generator is one strip across the page, its frames side by side */
+@media(min-width:941px){main{align-items:stretch}.col:first-child{grid-template-rows:auto 1fr}.o1{grid-template-rows:1fr auto}.o3{grid-template-rows:auto 1fr auto}#covs{display:flex;flex-direction:column}#covv{margin-block:auto!important}.o6{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr))}#flg{grid-column:1/-1}#flg .fla{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 26px}#flg .fla{grid-template-rows:auto 1fr}#flg #flp{margin:0;grid-area:1/2/3/3;align-self:center}#flg .flt{margin-top:4px}#flu[hidden]+#flx{grid-column:1/-1}}
+@media(min-width:1180px){.o6{grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);grid-template-rows:auto 1fr}#flg{grid-column:1;grid-row:1/3}#flu,#flx{grid-column:2}#flu[hidden]+#flx{grid-column:2;grid-row:1/3}}
 /* film strip: dark band with punched sprocket holes; each .fr is a frame with edge print */
 .strip{--hole:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='22'%3E%3Crect y='5.5' width='16' height='11' rx='2.5'/%3E%3C/svg%3E");position:relative;background:var(--film);padding:18px 32px;border-radius:3px;color:#ececea;color-scheme:dark;counter-reset:fr;display:grid;gap:18px}
 .strip::before,.strip::after{content:"";position:absolute;top:0;bottom:0;width:16px;background:var(--paper);-webkit-mask:var(--hole) 0 0/16px 22px no-repeat space;mask:var(--hole) 0 0/16px 22px;mask-repeat:no-repeat space;-webkit-mask-repeat:no-repeat space}
@@ -81,15 +84,12 @@ svg text{font-family:Kalam,"Marker Felt",cursive;fill:#ececea}
 .yes{color:#6fdc8c}.near{color:#f5c400}.out .no{color:#ff6f5e}.crop{color:#b4b8bd;font-size:16px;white-space:nowrap}.scaled{color:#6fdc8c}
 .dim{paint-order:stroke;stroke:#25272a;stroke-width:4px;stroke-linejoin:round}.out{font-size:19px;margin:12px 0 0;line-height:1.35}
 
-footer{max-width:1370px;margin:0 auto;padding-bottom:48px;font-size:16px}
-footer h2{color:#111;margin:0}footer summary{display:flex;align-items:center;gap:12px;cursor:pointer;list-style:none;width:fit-content;min-height:44px}footer summary::-webkit-details-marker{display:none}footer summary::after{content:"";width:9px;height:9px;border:solid #111;border-width:0 3px 3px 0;transform:translateY(-3px) rotate(45deg)}footer details[open] summary::after{transform:translateY(3px) rotate(225deg)}footer summary:focus-visible{outline:3px solid #111;outline-offset:4px}footer details .c{margin-top:10px}footer .c{columns:300px 3;column-gap:32px}footer p{margin:0 0 10px;break-inside:avoid}
-footer a{color:#111}
 .flr{display:grid;grid-template-columns:20px minmax(134px,1.5fr) minmax(52px,.7fr) minmax(84px,1fr);gap:8px;align-items:center;margin-top:8px}.flr b{font-size:20px;text-align:center;line-height:1}
 .flh{color:#b4b8bd;font-size:15px;margin-top:14px;margin-bottom:-5px}.flr select{padding:0 20px 0 8px;background-position:right 6px center}.flr input{padding:0 8px}.flr .cus{grid-column:2/-1}.fa{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:8px 0 12px}.fa p{margin:0}.fa button{width:auto;min-height:0;padding:4px 12px;font-size:15px}
 #flp{margin-top:16px}#flp svg{display:block;width:100%;border-radius:3px}
 .flt{width:100%;border-collapse:collapse;margin-top:14px;font-size:16px}.flt caption{text-align:left;color:#b4b8bd;font-size:15px}.flt th{font-weight:400;font-size:14px;color:#b4b8bd;text-align:left;padding:2px 0;line-height:1.2;vertical-align:bottom}.flt td{padding:4px 0;white-space:nowrap}.flt td:first-child,.flt th:first-child{width:28px;font-size:20px;font-weight:700}.flt td+td{padding-right:6px}
 .flt.big{margin-top:0;table-layout:fixed}.flt.big td{font-size:22px;font-weight:700}
-.go{background:var(--amb);border-color:var(--amb);color:#111}.go:hover{border-color:#fff}#flx button[hidden]{display:none}#flx .g button{padding:4px 6px}#flx .g button:nth-last-child(1 of :not([hidden])):nth-child(odd of :not([hidden])){grid-column:1/-1}
+.go{background:var(--amb);border-color:var(--amb);color:#111}.go:hover{border-color:#fff}#flx button[hidden]{display:none}#flx .g button{padding:4px 6px}
 @media(max-width:520px){.flt{font-size:15px}.flt th{font-size:13px}.flt th+th{padding-right:6px}.flh{font-size:13px;white-space:nowrap;word-spacing:-2px}.flr{gap:4px;grid-template-columns:15px minmax(0,1fr) 44px 74px}.flr select,.flr input{padding-left:6px;font-size:16px}.flr select{padding-right:15px;background-position:right 3px center}.lband{font-size:13px;letter-spacing:.02em}.g.one{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:370px){.flr{grid-template-columns:15px minmax(0,1fr) minmax(0,1fr);gap:5px;margin-top:12px}.flr>:nth-child(2){grid-column:2/-1}.flr>:nth-child(3){grid-column:2}}
 @media(max-width:360px){.flt{font-size:13px}.flt td:first-child,.flt th:first-child{width:20px}.flt td+td{padding-right:3px}.flt.big td{font-size:17px}#fhelp{overflow-wrap:anywhere}}
@@ -133,7 +133,7 @@ footer a{color:#111}
 </div>
 <div class="col">
 <section class="strip o3">
-  <div class="fr" data-e="C" style="padding:0;overflow:visible;background:#000"><div class="vh"><h2>Lens Coverage</h2><div class="g one"><label>Framelines<select id="fl"></select></label><label>Scene<select id="pic"><option value="d">Day</option><option value="">Night</option><option value="w">White</option></select></label></div><div id="flw" hidden style="margin-top:10px"><label>My Ratio<input id="fr" autocomplete="off" aria-describedby="frn"></label><p class="mute" id="frn" style="margin:6px 0 0"></p></div></div><canvas id="view" role="img" aria-label="Simulated frame showing framing and background blur" style="display:block;width:100%"></canvas><div id="vb" style="background:#24262a;border-radius:0 0 6px 6px;padding:10px 16px 14px"><div class="barrel"><div class="ring" id="rgd2" role="slider" tabindex="0" aria-label="Focus"><canvas></canvas></div><div class="ring" id="rgf2" role="slider" tabindex="0" aria-label="Focal length"><canvas></canvas></div></div><p class="mute" id="znote" hidden>Zoom coverage across the range is an estimate and may differ from real-world conditions.</p></div></div>
+  <div class="fr" data-e="C" style="padding:0;overflow:visible;background:#000"><div class="vh"><h2>Lens Coverage</h2><div class="g one"><label>Framelines<select id="fl"></select></label><label>Scene<select id="pic"><option value="d">Day</option><option value="">Night</option><option value="w">White</option></select></label></div><div id="flw" hidden style="margin-top:10px"><label>My Ratio<input id="fr" autocomplete="off" aria-describedby="frn"></label><p class="mute" id="frn" style="margin:6px 0 0"></p></div></div><canvas id="view" role="img" aria-label="Simulated frame showing framing and background blur" style="display:block;width:100%"></canvas><div id="vb" style="background:#24262a;border-radius:0 0 6px 6px;padding:10px 16px 14px"><div class="barrel"><div class="ring" id="rgd2" role="slider" tabindex="0" aria-label="Focus"><canvas></canvas></div><div class="ring" id="rgf2" role="slider" tabindex="0" aria-label="Focal length"><canvas></canvas></div><div class="ring" id="rgt2" role="slider" tabindex="0" aria-label="Iris"><canvas></canvas></div></div><p class="mute" id="znote" hidden>Zoom coverage across the range is an estimate and may differ from real-world conditions.</p></div></div>
   <div class="fr" data-e="C" id="covs">
   <svg id="covv" height="300" role="img" aria-label="Image circle drawn to scale over the recording area" style="margin:2px 0 12px;overflow:visible;pointer-events:none"></svg>
   <div aria-live="polite"><p class="out" id="covm" style="margin-top:0"></p><p class="out" id="covf" style="margin-top:0"></p></div>
@@ -142,45 +142,29 @@ footer a{color:#111}
     <label>Matte Box<select id="mb"></select></label>
     <div aria-live="polite"><p class="out" id="mbm"></p><p class="out" id="mbf" style="margin-top:0"></p></div><p class="mute" id="mbh"></p><p class="mute" id="mbn">Results are estimates and may differ from real-world conditions.</p></div>
 </section>
+</div>
 <section class="strip o6" id="fls">
   <div class="fr" data-e="E" id="flg"><h2>Frameline Generator</h2>
     <p class="mute" id="ffor" style="margin:0"></p>
-    <div class="flr flh" aria-hidden="true"><span></span><span>Ratio</span><span>Scale %</span><span>Position</span></div>
+    <div class="fla"><div><div class="flr flh" aria-hidden="true"><span></span><span>Ratio</span><span>Scale %</span><span>Position</span></div>
     <div id="flrows"></div>
     <div class="fa"><p class="mute" id="fan"></p><button id="far" type="button">Use Safe Frameline</button></div>
     <label id="fsw" style="margin-bottom:12px">Shading Outside Frame A<select id="fsd"><option value="0">None</option><option value="25">25%</option><option value="50">50%</option><option value="75">75%</option><option value="100">100%</option></select></label>
+    </div>
     <div id="flp"></div>
-    <table class="flt"><caption>Frame Sizes</caption><thead id="fsh"></thead><tbody id="fsb"></tbody></table>
+    <table class="flt"><caption>Frame Sizes</caption><thead id="fsh"></thead><tbody id="fsb"></tbody></table></div>
   </div>
   <div class="fr" data-e="E" id="flu"><h2>User Rectangles</h2>
     <table class="flt big"><thead id="urh"></thead><tbody id="urb"></tbody></table>
   </div>
   <div class="fr" data-e="E" id="flx"><h2>Frameline File</h2>
     <label>File Name<input id="fn" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
-    <div class="g" style="margin-top:10px"><button id="fdl" type="button" class="go">Download XML</button><button id="fcp" type="button">Copy XML</button><button id="fpn" type="button">Overlay PNG</button></div>
+    <div class="g" style="margin-top:10px"><button id="fdl" type="button" class="go">Download XML</button><button id="fpn" type="button">Overlay PNG</button></div>
     <p class="mute" id="fmsg" aria-live="polite"></p>
     <p class="mute" id="fhelp"></p>
   </div>
 </section>
-</div>
 </main>
-<footer>
-<details id="how"><summary><h2>How It Works</h2></summary><div class="c">
-<p>Distances are measured from the sensor plane, the way lens barrels are marked. The green band on the focus ring covers everything that looks sharp.</p>
-<p>The circle of confusion is the largest blur that still looks sharp, so it depends on how big the picture looks to the viewer. The TV value is the common cinema rule, the recorded width divided by 1500. The others scale from that by picture size and viewing distance. If the shot will be cropped in post, pick a smaller number.</p>
-<p>The T-stop is used as the f-stop. A lens passes slightly less light than its f-number suggests, so real depth is usually a touch shallower than shown.</p>
-<p>Lens makers' own charts can be tighter. At the same 0.025 mm circle of confusion, ZEISS's Master Prime charts nearly match this page at 50 mm, but show clearly less depth at 25, 35 and 100 mm. Pick a smaller circle of confusion when a miss would hurt, and check focus by eye.</p>
-<p>The background in the example shot blurs by distance, and those distances are estimated from the picture. The eyes stay on the top third line, or on the third line of your framelines when they are on. Framing and blur follow your camera, lens, stop and distance. Below about 13 mm on full frame the background widens a little less than it really would. The vignette edge gets sharper as you focus closer or stop down. The focus part is exaggerated so you can see it.</p>
-<p>Lens coverage compares the lens's image circle with the diagonal of the recording mode. Where circles are listed for each focal length, they change as you change lens. Coverage, the safe area and the scaled frame all go by the published circle. On primes, focusing closer can make the circle bigger. Where the whole lens moves to focus, that is about 1 plus the magnification, and the faint dashed ring shows it. It is only an estimate, and makers do not publish it, so it never counts toward coverage. Lenses that focus very close by moving glass inside, such as macros and the MiniHawks, get no ring. It does not include the T-stop, so test on the camera when it is close. When no circle has been published for a lens, a default for its format is used (31.1 mm for Super 35, 43.3 mm for full frame, 59.9 mm for 65 mm), marked Default, and coverage reads Likely or Unlikely.</p>
-<p>Lens weights are for the lens alone and can vary a little by mount. Where no weight is shown, none was found.</p>
-<p>An expander multiplies the focal length, the T-stop and the image circle by its number, and a reducer shrinks them the same way. Close focus stays the same. The adapter's own glass can limit coverage too, and not every lens fits every adapter.</p>
-<p>Useable coverage means the circle is short of the corners by 2% or less. The dark corners are then about a thousandth of the picture, so they are hard to spot, but bright skies and plain walls can still show them. The safe area is how much of the width and height you can keep with clean corners, by the published circle. At 86%, set your framelines to 86% or punch in to match. When the lens does not cover your framelines, a dashed green frame shows that same shape scaled down until it does.</p>
-<p>Matte box coverage uses ARRI's Matte Box Checker for the ARRI lenses it lists. Those results were made with ARRI's own LMB 4x5 and LMB 6x6, so other brands can differ a little. Three stages uses their rotating version, the deeper one. Everything else is an estimate fitted to the same results. It works from the angle of view and typical distances from the lens to each filter stage, with the lens wide open. Your lens may sit nearer or farther than that. Flags, eyebrows, rings, tilted filters and the matte box's own hood are not included.</p>
-<p>On zooms the circle is smallest at the wide end and grows as you zoom in. Fifteen zooms in the Cine Lens image circle database have both ends listed, and the rest follow the same pattern: a 10x zoom gains about a quarter, a 3x zoom about a tenth. Focus distance is left out for zooms.</p>
-<p>Frameline files follow the makers' own tools: the ARRI Frame Line Tool and Sony's VENICE 2 Frame Line Tool. ARRI's file changes with the camera, and each one matches what ARRI's tool writes for that body. User rectangles are worked out as shares of the picture, so they can be a few pixels off a file. The section shows only for cameras and modes that can load a frameline file, which today means the ARRI bodies and the VENICE 2. It uses the camera, recording mode and lens you have chosen, and Frame A starts on the framelines and safe scale from Lens Coverage until you edit it. Always check the lines on the camera before you shoot.</p>
-<p>Probe lenses put their optics at the tip, so depth is worked out from the front of the lens. Distances still read from the sensor. The angled and periscope versions are treated the same as the straight ones.</p>
-<p>Anamorphic depth uses the marked focal length. Sensor and lens figures come from the maker's own specs first. Where the maker lists nothing, they come from the CineD and Cinematography Salon lens databases, B&amp;H and rental-house listings. The Super Speed and Standard Speed circles are bench figures from True Lens Services and Offshoot. RED, Blackmagic and ALEXA 65 crop sizes are worked out from pixel counts. Modes marked Approx. are worked out from the full sensor size, because the maker does not list that mode in millimetres.</p></div></details>
-</footer>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -622,7 +606,7 @@ const TVW=56.7/108,cocFor=(id,w)=>{const x=SCREENS.find(x=>x[0]===id)||SCREENS[1
 const S35D=31.1,BACK=24384; // BACK: the background sits 80 ft behind the subject in the preview
 
 /* ---------- state ---------- */
-const DEF={mb:'A',mst:'2',v:1,cam:'ALEXA 35',mode:'4.6K 3:2 Open Gate',lens:'ARRI/ZEISS Ultra Prime',f:0,t:0,d:0,u:'ft',coc:'tv',fl:'1.7778',fr:'2.35',pic:'d',cocv:'0.025',cw:'24.89',ch:'14',cf:'50',cq:'1',ex:'1',exv:'1.5',snd:true,fc:'ALEXA 35',fm:'',fz:'1',ga:'1.78',gb:'0.5625',gc:'1.33',fsd:'50',gam:'',zam:'',gax:'2.35',gbx:'2.35',gcx:'2.35',za:'100',zb:'100',zc:'100',pa:'c',pb:'c',pc:'c',fn:''};
+const DEF={mb:'A',mst:'2',v:2,cam:'ALEXA 35',mode:'4.6K 3:2 Open Gate',lens:'ARRI/ZEISS Ultra Prime',f:0,t:0,d:0,u:'ft',coc:'tv',fl:'1.7778',fr:'2.35',pic:'d',cocv:'0.025',cw:'24.89',ch:'14',cf:'50',cq:'1',ex:'1',exv:'1.5',snd:true,fc:'ALEXA 35',fm:'',fz:'1',ga:'1.78',gb:'',gc:'',fsd:'50',gam:'',zam:'',gax:'2.35',gbx:'2.35',gcx:'2.35',za:'100',zb:'100',zc:'100',pa:'c',pb:'c',pc:'c',fn:''};
 let S={...DEF};
 const cam=()=>CAMS.find(c=>c[1]===S.cam)||CAMS[0],mode=()=>{const c=cam();if(c[1]==='Custom sensor')return['Custom size',num(S.cw)||24.89,num(S.ch)||14];return c[2].find(m=>m[0]===S.mode)||c[2][0]};
 const lens=()=>LENS.find(l=>l.n===S.lens)||LENS[0];
@@ -683,8 +667,8 @@ const IMG={cam:'data:image/webp;base64,UklGRvCXAABXRUJQVlA4WAoAAAAQAAAARQEAEQIAQ
 /* side view. Both cut-outs share one scale: K px per metre, soles on the floor. Distances along the floor have their own scale. */
 $('art').innerHTML=`<symbol id="iCam" viewBox="0 0 725 1177"><image href="${IMG.cam}" width="725" height="1177"/></symbol><symbol id="iMan" viewBox="0 0 207 1122"><image href="${IMG.man}" width="207" height="1122"/></symbol>`;
 function drawSide(r,D,fh){
-  const W=$('side').clientWidth||600,H=232,K=W<420?72:84,P=K/630,floor=192,x0=361*P+2,lens=x0+363*P,eye=floor-1052*P,far=r?r.far:D,inf=D>=FAR*999,max=inf?(r?r.near*1.8:D):Math.max(D*1.45,Math.min(far*1.12,D*3)),X=mm=>x0+(W-x0-14)*Math.min(1,mm/max);
-  $('side').setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const W=$('side').clientWidth||600,K=W<420?72:Math.min(130,84+(W-420)*.5),P=K/630,floor=192+Math.max(0,K-84)*1177/630,H=floor+40,x0=361*P+2,lens=x0+363*P,eye=floor-1052*P,far=r?r.far:D,inf=D>=FAR*999,max=inf?(r?r.near*1.8:D):Math.max(D*1.45,Math.min(far*1.12,D*3)),X=mm=>x0+(W-x0-14)*Math.min(1,mm/max);
+  $('side').setAttribute('viewBox',`0 0 ${W} ${H}`);$('side').setAttribute('height',H);
   const n=r?X(r.near):X(D),f=r?(r.far===Infinity?W:X(r.far)):X(D),xs=X(D),w=Math.max(3,f-n);
   let s=`<defs><linearGradient id="z"><stop stop-color="#f5c400" stop-opacity=".25"/><stop offset=".5" stop-color="#f5c400" stop-opacity=".6"/><stop offset="1" stop-color="#f5c400" stop-opacity=".25"/></linearGradient><linearGradient id="fv"><stop stop-color="#fff" stop-opacity=".03"/><stop offset="1" stop-color="#fff" stop-opacity=".2"/></linearGradient><clipPath id="sc"><rect y="26" width="${W}" height="${floor-26}"/></clipPath></defs>`;
   if(r){const h=fh/1000*K,e=eyeLine(mode()[1]*spec().q/mode()[2]),t=eye-e*h,b=eye+(1-e)*h;
@@ -1568,23 +1552,28 @@ const RINGS={},TURN=2*Math.PI/144, // 144 gear teeth all the way round, about ri
    turned() goes from mark number to place, markAt() back again; both run straight between marks. */
 const turned=(o,at)=>{const L=o.list;if(L[0]?.[2]===undefined||L.length<2)return at;const i=Math.min(L.length-2,Math.max(0,Math.floor(at)));return at<0?at:at>L.length-1?L[L.length-1][2]+at-L.length+1:L[i][2]+(L[i+1][2]-L[i][2])*(at-i)};
 const markAt=(o,p)=>{const L=o.list,n=L.length-1;if(L[0]?.[2]===undefined||n<1)return p;if(p<0)return p;if(p>=L[n][2])return n+p-L[n][2];let i=0;while(L[i+1][2]<=p)i++;return i+(p-L[i][2])/(L[i+1][2]-L[i][2])};
-/* ---------- sound: a small metal click for every step a ring passes, like a detent ball dropping into its notch ----------
-   Drawn once: two quick contacts 4 ms apart, each a set of high tones that do not line up as a chord, which is what makes it sound like metal,
-   with a touch of noise at the strike and a short low thump underneath for weight. Browsers keep audio off until the first tap, click or key. */
-const SND={ctx:null,buf:null,last:0,log:null};
-const METAL=[[2900,.34,.002],[4650,.28,.0028],[6830,.16,.0022],[9400,.07,.0014]]; // Hz, level, seconds to fade
-function tickData(rate){const len=.06,d=new Float32Array(Math.ceil(len*rate));let seed=7;
-  for(let i=0;i<d.length;i++){const T=i/rate;seed=seed*16807%2147483647;const nz=seed/1073741823.5-1;let v=0;
-    for(const[at,lv,up]of[[0,.45,1.06],[.004,1,1]]){const t=T-at;if(t<0)continue;let x=.22*nz*Math.exp(-t/.0005);for(const[f,a,k]of METAL)if(f*up<rate*.45)x+=a*Math.sin(2*Math.PI*f*up*t)*Math.exp(-t/k);v+=lv*x*Math.min(1,t/.00012)}
-    const t=T-.004;if(t>0)v+=(.85*Math.sin(2*Math.PI*(240*t+.9*(1-Math.exp(-t/.006))))*Math.exp(-t/.011)+.4*Math.sin(2*Math.PI*610*t)*Math.exp(-t/.0055))*Math.min(1,t/.0006); // the thump drops in pitch as it lands
-    d[i]=v*Math.min(1,(len-T)/.012)}return d}
+/* ---------- sound: a crisp metal click for every step a ring passes, like a small wind-up gear: a light lift, the snap, a tiny rebound ----------
+   Worked out once. c: contacts [seconds, level, pitch]. b: short knocks that give it weight. m: high tones that do not line up as a chord,
+   each a close pair, which is what makes it sound like metal. n: noise at the strike [level, seconds, softened above this many Hz].
+   Browsers keep audio off until the first tap, click or key. */
+const SND={ctx:null,buf:null,last:0,log:null,n:0};
+const CLICK={c:[[0,.2,1.24],[.009,1,1],[.0132,.3,1.11]],b:[[230,.34,.0058],[420,.24,.0022],[1500,.28,.0006]],m:[[2650,.19,.0055],[3840,.26,.0075],[5320,.26,.0068],[6980,.18,.0052],[8900,.1,.0036]],n:[.75,.0011,3400]};
+function tickData(rate,k){const len=.14,d=new Float32Array(Math.ceil(len*rate)),P=2*Math.PI;let seed=7,top=0,last=0,nz=0;
+  for(let i=0;i<d.length;i++){const T=i/rate;seed=seed*16807%2147483647;const w=seed/1073741823.5-1,raw=(w-last)/2;last=w;nz=k.n[2]?nz+(raw*3-nz)*(1-Math.exp(-P*k.n[2]/rate)):raw;let v=0;
+    for(const[at,lv,up]of k.c){const t=T-at;if(t<0)continue;let x=k.n[0]*nz*Math.exp(-t/k.n[1]);
+      for(const[f,a,s]of k.b)x+=a*Math.sin(P*f*up*t)*Math.exp(-t/s);
+      for(const[f,a,s]of k.m)if(f*up*1.02<rate*.45)x+=a*(.62*Math.sin(P*f*up*t)+.38*Math.sin(P*f*up*1.017*t+1))*Math.exp(-t/s);
+      v+=lv*x*Math.min(1,t/.00008)}
+    d[i]=v*Math.min(1,(len-T)/.02);top=Math.max(top,Math.abs(d[i]))}
+  return d.map(v=>v/top)}
 function wake(){if(!S.snd)return;const A=window.AudioContext||window.webkitAudioContext;if(!A)return;
   try{if(!SND.ctx){if(navigator.audioSession)navigator.audioSession.type='ambient'; // plays alongside music instead of stopping it
-    const c=SND.ctx=new A({latencyHint:'interactive'});const d=tickData(c.sampleRate);SND.buf=c.createBuffer(1,d.length,c.sampleRate);SND.buf.getChannelData(0).set(d)}
+    const c=SND.ctx=new A({latencyHint:'interactive'});const d=tickData(c.sampleRate,CLICK);SND.buf=c.createBuffer(1,d.length,c.sampleRate);SND.buf.getChannelData(0).set(d)}
     if(SND.ctx.state!=='running')SND.ctx.resume()?.catch?.(()=>{})}catch(e){}}
 for(const e of['pointerdown','pointerup','touchend','keydown'])addEventListener(e,wake,{capture:true,passive:true});
-function tick(){const c=SND.ctx,now=performance.now();if(!S.snd||!c||c.state!=='running'||now-SND.last<26)return;SND.last=now;SND.log?.push(1);
-  const n=c.createBufferSource(),g=c.createGain();n.buffer=SND.buf;g.gain.value=.24;n.connect(g).connect(c.destination);n.start()}
+/* no two clicks are quite the same pitch or level, and quick turns are a little quieter, so a long turn does not sound like a machine */
+function tick(){const c=SND.ctx,now=performance.now(),gap=now-SND.last;if(!S.snd||!c||c.state!=='running'||gap<18)return;SND.last=now;SND.log?.push(1);
+  const n=c.createBufferSource(),g=c.createGain(),i=SND.n++;n.buffer=SND.buf;n.playbackRate.value=1+[0,-.02,.015,-.008,.028,-.03,.006][i%7];g.gain.value=.3*[1,.86,.95,.8,.91][i%5]*Math.min(1,.6+gap/300);n.connect(g).connect(c.destination);n.start()}
 function ring(id,tag,gap,set,nudge){
   const el=$(id),o=RINGS[id]={el,tag,gap,cv:el.firstChild,list:[],key:'',at:0,raw:0,sel:0,busy:false,frame:0};
   const last=()=>o.list.length-1,lim=v=>Math.min(last(),Math.max(0,v)),half=()=>el.clientWidth/2-7;
@@ -1631,7 +1620,7 @@ function feedRings(l,sp,T){
   else if(l.z){const z=clicks(l.z[0],l.z[1],[[70,1,5],[140,5,10],[300,10,20],[600,25,50],[3000,50,100]]);z[0][1]=String(z[0][0]);z[z.length-1][1]=String(l.z[1]);both('rgf',z,S.f,S.f+' mm')}
   /* the iris is spaced by true fractions of a stop, four gaps to a full stop, with the half marked taller than the thirds */
   const at=t=>{const i=TS.findIndex(x=>x[0]===t);return i<0?2*Math.log2(t):Math.floor(i/4)-1+[0,1/3,1/2,2/3][i%4]};
-  feed('rgt',T.map((t,i)=>{const k=TS.findIndex(x=>x[0]===t),full=!i||k%4===0;return[t,full?tname(t).slice(1):'',+((at(t)-at(T[0]))*4).toFixed(4),full?9:k%4===2?6.5:3.5]}),S.t,tname(S.t));
+  both('rgt',T.map((t,i)=>{const k=TS.findIndex(x=>x[0]===t),full=!i||k%4===0;return[t,full?tname(t).slice(1):'',+((at(t)-at(T[0]))*4).toFixed(4),full?9:k%4===2?6.5:3.5]}),S.t,tname(S.t));
   const a=1000*minD(sp),ft=S.u==='ft',u=ft?FT:1000;let b=ft?FTS:MS;if(sp.tip){const m=(a+300)/u,s=ft?1/48:.01;b=[[Math.ceil(m/s)*s,s,ft?.25:.1],...b.filter(x=>x[0]>m)]}
   const m=clicks(a,FAR*1000,b,u).map(x=>[x[0]/1000,x[1]&&ft?ringName(RINGS.rgd,x[0]/1000):x[1]]);m[m.length-1][1]='∞';
   /* the sharp zone, as distances along the ring either side of the pointer. In front of the first mark it carries on at the same rate. */
@@ -1667,7 +1656,7 @@ function drawRing(o){
   if(o.band){const at=v=>m+R*Math.sin(Math.max(-1.57,Math.min(1.57,v*a0))),l=Math.min(m-1.5,at(o.band[0])),r=Math.max(m+1.5,at(o.band[1]));
     box(l,29,r-l,33,'rgba(111,220,140,.3)');box(l,29,1.25,33,'rgba(111,220,140,.85)');box(r-1.25,29,1.25,33,'rgba(111,220,140,.85)')}
   /* engraved marks, nearest the middle first so their numbers win the space */
-  g.textAlign='center';g.textBaseline='alphabetic';const used=[],pre=o===RINGS.rgt?'T':'',post=o.tag==='Zoom'?'mm':o.tag==='Focus'&&S.u==='m'?'m':'',n=Math.round(o.at),span=Math.ceil(2.3/a0);
+  g.textAlign='center';g.textBaseline='alphabetic';const used=[],pre=o.tag==='Iris'?'T':'',post=o.tag==='Zoom'?'mm':o.tag==='Focus'&&S.u==='m'?'m':'',n=Math.round(o.at),span=Math.ceil(2.3/a0);
   /* The picked number carries its unit, T before or mm after. The digits stay centred on the mark and the unit hangs off them. */
   const picked=(s,x,cs)=>{g.font=LENS_FONT(17);const w=g.measureText(s).width/2,l=pre?g.measureText(pre).width+.5:0;let e=0;g.fillStyle='#f5c400';g.save();g.translate(x,50);g.scale(cs,1);g.fillText(pre+s,-l/2,0);
     if(post&&s!=='∞'){g.font=LENS_FONT(13);g.textAlign='left';g.fillText(post,w+1.5,0);e=g.measureText(post).width+1.5}g.restore();used.push([x-(w+l+3)*cs,x+(w+e+3)*cs])};
@@ -1679,7 +1668,7 @@ function drawRing(o){
   /* The pointer sits in the middle of the plain section below the marks (63.5 to 90), and stay put as the barrel turns. */
   const mid=76.75;g.globalAlpha=1;box(m-1.75,62,3.5,mid-62,'#f5c400');g.fillStyle='#f5c400';g.beginPath();g.moveTo(m,mid-6.5);g.lineTo(m+7.5,mid+6.5);g.lineTo(m-7.5,mid+6.5);g.fill();
 }
-const ringName=(o,v)=>o===RINGS.rgt?tname(v).slice(1):o.tag==='Zoom'?String(v):fd(v*1000).replace(/ m$/,'').replace("' ","'").replace(/'0"$/,"'");
+const ringName=(o,v)=>o.tag==='Iris'?tname(v).slice(1):o.tag==='Zoom'?String(v):fd(v*1000).replace(/ m$/,'').replace("' ","'").replace(/'0"$/,"'");
 
 /* ---------- ARRI framelines ----------
    Everything here follows ARRI's own Frame Line & Lens Illumination Tool, version 5.3.7 (tools.arri.com/flt, read December 2026).
@@ -1767,7 +1756,7 @@ function zipFiles(files){const e=new TextEncoder,now=new Date,T=now.getHours()<<
   const size=dir.reduce((a,b)=>a+b.length,0),[z,zv]=rec(22);zv.setUint32(0,0x06054b50,true);zv.setUint16(8,files.length,true);zv.setUint16(10,files.length,true);zv.setUint32(12,size,true);zv.setUint32(16,at,true);
   return new Blob([...out,...dir,z])}
 /* the frames alone on a clear picture the size of the recording, for monitors and editing software */
-function overlay(){const[,W,H]=flMode(),c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),t=Math.max(2,Math.round(H/540));for(const f of flFrames()){g.strokeStyle=FLCOL[f.id];g.lineWidth=t;g.strokeRect(f.l+t/2,f.t+t/2,f.w-t,f.h-t)}return new Promise(k=>c.toBlob(k))}
+function overlay(){const[,W,H]=flMode(),c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),t=Math.max(2,Math.round(H/540));for(const f of flFrames()){g.strokeStyle=FLCOL[f.id];g.lineWidth=t;g.strokeRect(f.l+t/2,f.t+t/2,f.w-t,f.h-t)}return new Blob([Uint8Array.from(atob(c.toDataURL('image/png').split(',')[1]),x=>x.charCodeAt(0))],{type:'image/png'})} // made at once: toBlob can put the job off for seconds
 function drawFlp(F){const[,W,H]=flMode(),px=$('flp').clientWidth;if(!px)return;const k=W/px,a=F[0],r=f=>`x="${f.l}" y="${f.t}" width="${f.w}" height="${f.h}"`;
   let g=`<rect width="${W}" height="${H}" fill="#565a60"/>`;if(a)g+=`<path d="M0 0H${W}V${H}H0ZM${a.l} ${a.t}V${a.t+a.h}H${a.l+a.w}V${a.t}Z" fill="#16171a" fill-opacity="${flBakes()?S.fsd/100:.5}"/>`;
   F.forEach((f,i)=>{g+=`<rect ${r({l:f.l+k,t:f.t+k,w:f.w-2*k,h:f.h-2*k})} fill="none" stroke="${FLCOL[f.id]}" stroke-width="${2*k}"/>`;
@@ -1797,7 +1786,7 @@ function updateFl(){
   $('fsw').hidden=!flBakes();$('fsd').value=S.fsd;
   $('flu').hidden=!a||!F.length;$('flx').hidden=!F.length;
   if(a){$('urh').innerHTML=head(four?['Top','Bottom','Left','Right']:['Width','Height','Offset Left','Offset Top']);$('urb').innerHTML=F.map(f=>row(f,flRect(f))).join('');}
-  $('fdl').hidden=!dl;$('fcp').hidden=!a;$('fpn').hidden=!dl;$('fn').placeholder=flFile(true);$('fn').maxLength=a?FLD[a[2]][2]:56;setV('fn',S.fn);
+  $('fdl').hidden=!dl;$('fpn').hidden=!dl;$('fn').placeholder=flFile(true);$('fn').maxLength=a?FLD[a[2]][2]:56;setV('fn',S.fn);
   const many=F.length>1,set=a?.[2]==='35'&&sq!==1?flSet()>1?` Set the camera’s lens squeeze to ${flSet()}x.`:' The camera has no squeeze setting for this lens in this mode, so the frames are drawn for a squeezed picture.':'',twin=sq===2&&flModes().some(x=>x[10]&&Math.hypot(x[5]-m[5],x[6]-m[6])<.3)?' This file is not for ProRes that the camera desqueezes.':'';
   $('fhelp').textContent=a?`${flBakes()?'':'Shading is set in the camera. '}Copy the file to ${FLD[a[2]][0]} on the ${FLD[a[2]][1]}, then add it in MENU > Monitoring > Frame Lines > Frame Line. The camera must be in the same sensor mode.${S.fc==='ALEXA 35'?' It needs software SUP 1.2 or later.':a[1]==='ALEXA XT'?' It is made for the ALEXA XT, so test it on a Classic.':''}${set}${twin}`
     :`${many?'Each frame is its own file, and the camera holds two. ':''}Copy ${many?'them':'it'} to PRIVATE/SONY/PRO/CAMERA/${SNY[S.fc][0].replace('-','')} on an SD card formatted in the camera. The camera must be in the same imager mode. Sony made this file for the VENICE 2, version 4.0 or later.`}
@@ -1814,7 +1803,7 @@ const fine=v=>{const sp=spec();return sp.tip&&v<sp.mod*1000+300?(S.u==='ft'?6.35
 const stepD=k=>{const s=fine(S.d*1000-1)/1000||(S.u==='ft'?(S.d<3.05?.0254:.3048):(S.d<3?.05:.25));const top=S.u==='ft'?152.4:150,v=S.d>=FAR?(k<0?top:FAR):Math.max(.1,(Math.round(S.d/s)+k)*s);S.d=v>top+.01&&k>0?FAR:v;update()};
 
 for(const i of['rgf','rgf2'])ring(i,'Zoom',54,v=>{S.f=v;if(lens().p)sync();else update()},k=>{const l=lens();if(l.p)RINGS[i].go(Math.min(l.p.length-1,Math.max(0,RINGS[i].sel+k)),160);else{S.f=Math.min(l.z[1],Math.max(l.z[0],k>0?Math.floor(S.f+.001)+1:Math.ceil(S.f-.001)-1));update()}});
-ring('rgt','Iris',24,v=>{S.t=v;update()});for(const i of['rgd','rgd2'])ring(i,'Focus',16,v=>{S.d=v;update()},k=>stepD(k));
+for(const i of['rgt','rgt2'])ring(i,'Iris',24,v=>{S.t=v;update()});for(const i of['rgd','rgd2'])ring(i,'Focus',16,v=>{S.d=v;update()},k=>stepD(k));
 document.fonts?.ready.then(()=>Object.values(RINGS).forEach(drawRing));
 on('fl','change',e=>{S.fl=e.target.value;update()});
 on('pic','change',e=>{S.pic=e.target.value;update()});
@@ -1827,12 +1816,14 @@ on('far','click',()=>{S.gam=S.zam='';updateFl();$('ga').focus();save()});
 on('flg','change',e=>{if(e.target.id==='za'&&!e.target.value.trim()){S.zam='';e.target.blur();updateFl();return save()} // an emptied scale goes back to the safe one
   if(/^z[abc]$/.test(e.target.id)){const v=num(e.target.value);S[e.target.id]=e.target.value=String(v?Math.min(100,Math.max(10,v)):100);updateFl();save()}});
 on('fn','input',e=>{S.fn=e.target.value;save()});
-let dl=null;const say=t=>{$('fmsg').textContent=t};window.claude?.use?.('downloads').then(d=>{dl=d;if(last.r!==undefined)updateFl()},()=>{});
+let dl=null;const say=t=>{$('fmsg').textContent=t};const setDl=d=>{dl=d;if(last.r!==undefined)updateFl()};
+/* Inside Claude, files go through its download tool. On an ordinary website there is none, so the browser saves them itself. */
+const webDl={web:true,save:async({filename,data})=>{const a=document.createElement('a'),u=URL.createObjectURL(data instanceof Blob?data:new Blob([data],{type:/xml$/.test(filename)?'application/xml':'application/zip'}));
+  a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}};
+{const web=()=>{if(!dl&&window===window.top)setDl(webDl)};if(window.claude?.use){window.claude.use('downloads').then(setDl,web);setTimeout(web,4000)}else setDl(webDl)}
 const grab=async(name,data,done)=>{try{await dl.save({filename:name,data});say(done)}catch(x){say(x?.code==='declined'?'The download was cancelled.':x?.code==='rate_limited'?'A download is already waiting. Try again in a moment.':'The download did not work here.')}};
-on('fdl','click',()=>{const f=flFiles(),n=flFile()+'.zip';grab(n,zipFiles(f),`Saved ${n}. Open it to get ${f.length>1?`the ${f.length} XML files`:f[0][0]}.`)});
-on('fpn','click',async()=>{const n=flFile()+'.png';grab(n,await overlay(),`Saved ${n}.`)});
-on('fcp','click',async()=>{const t=flXml(),n=flFile();let ok=true;try{await navigator.clipboard.writeText(t)}catch(x){const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;top:0;opacity:0';document.body.append(a);a.select();ok=document.execCommand('copy');a.remove();$('fcp').focus()}
-  say(ok?`Copied. Paste it into a plain text file named ${n}.xml.`:'The browser blocked copying.')});
+on('fdl','click',()=>{const f=flFiles();if(dl.web&&f.length===1)return grab(f[0][0],f[0][1],`Saved ${f[0][0]}.`);const n=flFile()+'.zip';grab(n,zipFiles(f),`Saved ${n}. Open it to get ${f.length>1?`the ${f.length} XML files`:f[0][0]}.`)});
+on('fpn','click',()=>{const n=flFile()+'.png';grab(n,overlay(),`Saved ${n}.`)});
 for(const i of['cocv','cw','ch','cf','fr'])on(i,'input',e=>{S[i]=e.target.value;update()});
 const setK=fn=>{const a=extK();fn();S.t*=extK()/a;sync()}; // same iris, so the T-stop moves with the glass
 on('ex','change',e=>setK(()=>{S.ex=e.target.value}));on('exv','change',e=>{const v=num(e.target.value);setK(()=>{if(v>=.3&&v<=4)S.exv=String(v)});e.target.value=S.exv});
@@ -1842,6 +1833,7 @@ const ro=new ResizeObserver(()=>{if(last.r!==undefined){drawSide(last.r,last.D,l
 document.fonts?.addEventListener?.('loadingdone',()=>{if(last.r!==undefined)drawSide(last.r,last.D,last.fh)}); // label widths change with the font
 function start(d){let o=null;try{o=JSON.parse(localStorage.getItem('cine-dof-v2'))}catch(e){}
   S={...DEF,...(d&&d.cam?d:o&&o.cam?o:{})}; // the first visit opens on DEF, rings at their minimums (0 is raised to the lens's own); after that the page comes back as it was left
+  if(!(S.v>1)){if(S.gb==='0.5625'&&S.gc==='1.33')S.gb=S.gc='';S.v=2} // frames B and C used to start switched on
   S.cam={'VENICE / VENICE 2 6K':'VENICE 2 6K','URSA Cine 12K LF / PYXIS 12K':'URSA Cine 12K LF','KOMODO 6K / KOMODO-X':'KOMODO 6K','EPIC / SCARLET MX 5K':'EPIC MX 5K'}[S.cam]||S.cam; // bodies that used to share a line
   S.lens=S.lens?.replace(/^Hawk MiniHawk/,'Vantage MiniHawk').replace(/^Hawk/,'Vantage Hawk'); // Hawk used to be its own brand
   if(S.coc==='crit')S.coc='cinema';else if(S.coc!=='cus'&&!SCREENS.some(x=>x[0]===S.coc))S.coc='tv';$('snd').checked=S.snd=S.snd!==false;sync();window.claude?.hot?.snapshot?.(()=>S)}
