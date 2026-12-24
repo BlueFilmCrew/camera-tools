@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cinema Camera Tools</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23f5c400'/%3E%3Cg fill='%23111'%3E%3Crect x='2' y='3' width='3' height='4' rx='.8'/%3E%3Crect x='2' y='10.5' width='3' height='4' rx='.8'/%3E%3Crect x='2' y='18' width='3' height='4' rx='.8'/%3E%3Crect x='2' y='25.5' width='3' height='4' rx='.8'/%3E%3Crect x='27' y='3' width='3' height='4' rx='.8'/%3E%3Crect x='27' y='10.5' width='3' height='4' rx='.8'/%3E%3Crect x='27' y='18' width='3' height='4' rx='.8'/%3E%3Crect x='27' y='25.5' width='3' height='4' rx='.8'/%3E%3Crect x='7.5' y='4' width='17' height='24' rx='2'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%234aa8f5'/%3E%3Cg fill='%23111'%3E%3Crect x='2' y='3' width='3' height='4' rx='.8'/%3E%3Crect x='2' y='10.5' width='3' height='4' rx='.8'/%3E%3Crect x='2' y='18' width='3' height='4' rx='.8'/%3E%3Crect x='2' y='25.5' width='3' height='4' rx='.8'/%3E%3Crect x='27' y='3' width='3' height='4' rx='.8'/%3E%3Crect x='27' y='10.5' width='3' height='4' rx='.8'/%3E%3Crect x='27' y='18' width='3' height='4' rx='.8'/%3E%3Crect x='27' y='25.5' width='3' height='4' rx='.8'/%3E%3Crect x='7.5' y='4' width='17' height='24' rx='2'/%3E%3C/g%3E%3C/svg%3E">
 <meta name="claude:search" content="A depth of field calculator for cinema cameras and lenses. Pick a camera and sensor mode, a circle of confusion with the screen it suits (phone, TV, theatre), a lens brand and set, a T-stop and a focus distance, and it shows the near and far limits, lens coverage and a simulated frame with background blur. It also makes framelines and works out recording time for each codec and card. Looks like black film strips on a near-black ground, with blue-grey lens barrels, DIN lettering and orange witness marks. Similar to pCAM or a DoF chart.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@700&family=Barlow:wght@400;500&display=swap" rel="stylesheet">
@@ -1311,14 +1311,17 @@ for(const e of['pointerdown','pointerup','touchend','keydown'])addEventListener(
 /* no two clicks are quite the same pitch or level, and quick turns are a little quieter, so a long turn does not sound like a machine */
 function tick(){const c=SND.ctx,now=performance.now(),gap=now-SND.last;if(!c||c.state!=='running'||gap<18)return;SND.last=now;SND.log?.push(1);
   const n=c.createBufferSource(),g=c.createGain(),i=SND.n++;n.buffer=SND.buf;n.playbackRate.value=1+[0,-.02,.015,-.008,.028,-.03,.006][i%7];g.gain.value=.3*[1,.86,.95,.8,.91][i%5]*Math.min(1,.6+gap/300);n.connect(g).connect(c.destination);n.start()}
-/* scrolls the page for a finger that starts on a ring, and lets it coast to a stop like the browser's own scrolling */
-const glide={y:0,v:0,t:0,frame:0,off:()=>document.documentElement.classList.contains('still'), // the page is as tall as its window, so whatever holds it does the scrolling
-  start(y){this.stop();this.y=y;this.v=0;this.t=0},
+/* scrolls the page for a finger that starts on a ring, and lets it coast to a stop like the browser's own scrolling.
+   While the finger is down the page is only shifted, and the real scroll is set once when it lifts. An iPhone works out a finger's place in
+   the window from a scroll position a few frames old, so scrolling under a finger feeds back into its own readings and the page flies off. */
+const glide={y:0,y0:0,d:0,v:0,t:0,frame:0,off:()=>document.documentElement.classList.contains('still'), // the page is as tall as its window, so whatever holds it does the scrolling
+  start(y){this.stop();this.y=this.y0=y;this.v=0;this.t=0;this.top=scrollY;this.end0=document.documentElement.scrollHeight-innerHeight},
   by(d){scrollBy({top:d,behavior:'instant'})},
-  move(y,t){if(this.off())return;const d=this.y-y,dt=t-this.t;if(this.t&&dt>0)this.v=.6*d/dt+.4*this.v;this.t=t;this.y=y;this.by(d)},
-  end(t){if(this.off()||t-this.t>70||Math.abs(this.v)<.12)return;let was=performance.now(),v=Math.max(-5,Math.min(5,this.v)),rest=0;
+  move(y,t){if(this.off())return;const dt=t-this.t;if(this.t&&dt>0)this.v=.6*(this.y-y)/dt+.4*this.v;this.t=t;this.y=y;this.d=Math.max(-this.top,Math.min(Math.max(0,this.end0-this.top),this.y0-y));document.body.style.transform=this.d?`translateY(${-this.d}px)`:''},
+  land(){const d=this.d;this.d=0;if(document.body.style.transform)document.body.style.transform='';if(d)this.by(d)},
+  end(t){this.land();if(this.off()||t-this.t>70||Math.abs(this.v)<.12)return;let was=performance.now(),v=Math.max(-5,Math.min(5,this.v)),rest=0;
     const go=now=>{const dt=Math.min(40,Math.max(0,now-was));was=now;rest+=v*dt;const d=Math.trunc(rest);rest-=d;const s=scrollY;if(d)this.by(d);v*=.998**dt;this.frame=Math.abs(v)<.03||d&&scrollY===s?0:requestAnimationFrame(go)};this.frame=requestAnimationFrame(go)},
-  stop(){cancelAnimationFrame(this.frame);this.frame=0}};
+  stop(){this.land();cancelAnimationFrame(this.frame);this.frame=0}};
 for(const e of['pointerdown','touchstart','wheel','keydown'])addEventListener(e,()=>glide.stop(),{capture:true,passive:true});
 {const fit=()=>{const d=document.documentElement;d.classList.toggle('still',d.scrollHeight<=innerHeight+1)};addEventListener('resize',fit);new ResizeObserver(fit).observe(document.body)}
 function ring(id,tag,gap,set,nudge){
@@ -1343,11 +1346,11 @@ function ring(id,tag,gap,set,nudge){
   el.addEventListener('pointerdown',e=>{if(e.button)return;stop();o.busy=true;x0=e.clientX;y0=e.clientY;hold='';o.raw=o.at;r0=turned(o,o.at);moved=false;trail=[[e.timeStamp,x0]];el.setPointerCapture(e.pointerId)});
   el.addEventListener('pointermove',e=>{if(!el.hasPointerCapture(e.pointerId))return;if(e.pointerType==='touch'&&judge(e.clientX,e.clientY)!=='ring'){if(hold)glide.move(e.clientY,e.timeStamp);return}if(!moved&&Math.abs(e.clientX-x0)<4)return;moved=true;trail.push([e.timeStamp,e.clientX]);if(trail.length>6)trail.shift();
     o.raw=Math.min(last()+1,Math.max(-1,markAt(o,r0-(e.clientX-x0)/o.gap)));if(!o.frame)o.frame=requestAnimationFrame(()=>{o.frame=0;pull(o.raw)})});
-  const up=e=>{if(!o.busy||!trail.length)return;if(hold==='page'&&e.type==='pointerup')glide.end(e.timeStamp);stop();let to=o.sel<0?o.at:o.sel;
+  const up=e=>{if(e.type!=='pointerup')glide.land();if(!o.busy||!trail.length)return;if(hold==='page'&&e.type==='pointerup')glide.end(e.timeStamp);stop();let to=o.sel<0?o.at:o.sel;
     if(e.type==='pointercancel'||hold==='page'&&e.pointerType==='touch');else if(!moved){const s=(e.clientX-el.getBoundingClientRect().left-el.clientWidth/2)/half();if(Math.abs(s)<1)to=lim(Math.round(markAt(o,turned(o,o.at)+Math.asin(s)*half()/o.gap)))} // a tap picks the mark under it
     else{const a=trail[0],b=trail[trail.length-1],v=e.timeStamp-b[0]<60&&b[0]>a[0]?(b[1]-a[1])/(b[0]-a[0]):0;to=lim(markAt(o,turned(o,o.raw)-(Math.abs(v)>.25?v*170/o.gap:0)));to=o.free?spot(o.list,whole(to)):Math.round(to)}
     trail=[];o.go(to,moved?Math.min(520,140+Math.abs(to-o.at)*45):260,e.type==='pointercancel'||hold==='page'&&e.pointerType==='touch')};
-  el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+  el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);el.addEventListener('lostpointercapture',()=>glide.land());
   let idle=0;/* once a sideways swipe has started turning the ring, its up and down drift must not scroll the page; a clear vertical scroll still does */
   el.addEventListener('wheel',e=>{const ax=Math.abs(e.deltaX),ay=Math.abs(e.deltaY);if(idle?ay>30&&ay>2*ax:ax<=ay)return;e.preventDefault();if(!idle){stop();o.raw=o.at}o.busy=true;o.raw=lim(markAt(o,turned(o,o.raw)+e.deltaX/o.gap));pull(o.raw);clearTimeout(idle);idle=setTimeout(()=>{idle=0;o.go(o.free?spot(o.list,o.val):o.sel,140)},130)},{passive:false});
   el.addEventListener('keydown',e=>{const k={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key],big={PageUp:4,PageDown:-4}[e.key];
