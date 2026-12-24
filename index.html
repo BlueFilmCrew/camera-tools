@@ -110,6 +110,7 @@ svg text{font-family:var(--din);fill:var(--ink)}
 }
 @media(max-width:520px){#fan{min-height:3lh}.out{font-size:17px}.seg span{font-size:16px;padding:0 4px}}
 ::placeholder{color:#838b9b;opacity:1}
+#bodyl{position:relative}#bodyl[data-now]::after{content:attr(data-now);position:absolute;left:11px;right:33px;bottom:0;font-size:17px;line-height:44px;letter-spacing:0;text-transform:none;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
 /* Text right over or under a box starts a hair inside the box's edge, or its thin letters look as if they hang out to the left.
    Text that stands alone, such as titles and results, looks right where it is and is not moved. */
 label:not(.seg label),.l:has(>.seg),#rml,#rfm,#rh,#frn,#fan,#fsn,#fmsg,.flh span,#fset legend,:is(#covs,#mbs) :is(.out,.mute){padding-left:3px}
@@ -1250,9 +1251,14 @@ function paintCov(){
 const cocOf=m=>S.coc==='cus'&&num(S.cocv)?Math.min(.5,num(S.cocv)):cocFor(S.coc,m[1]);
 const setV=(id,v)=>{const e=$(id);if(e!==document.activeElement&&e.value!==String(v))e.value=v};
 let last={};
+/* Framelines offers only the cameras it can make a file for. Another camera picked on a different page still shows in the closed menu, drawn over it, but is not in the list. */
+const hasFl=n=>!!SNY[n]||FLC.some(c=>c[0]===n);
+function fillCams(){const fl=document.body.dataset.view==='framelines',out=fl&&!hasFl(S.cam),e=$('cam');
+  e.innerHTML=groups(fl?CAMS.filter(c=>hasFl(c[1])):CAMS,S.cam);if(out)e.selectedIndex=-1;
+  $('bodyl').toggleAttribute('data-now',out);if(out){$('bodyl').dataset.now=S.cam;e.setAttribute('aria-label',`Body, now ${S.cam}`)}else e.removeAttribute('aria-label')}
 function sync(){ // rebuild the menus that depend on other choices
   const c=cam(),l=lens();S.cam=c[1];if(!S.gen)S.lens=l.n;S.mode=mode()[0];
-  $('cam').innerHTML=groups(CAMS,S.cam);if(!S.gen){const br=brand(l);$('brand').innerHTML=opts(BRANDS.map(x=>[x,x]),br);$('lensw').hidden=!!l.custom;
+  fillCams();if(!S.gen){const br=brand(l);$('brand').innerHTML=opts(BRANDS.map(x=>[x,x]),br);$('lensw').hidden=!!l.custom;
   $('lens').innerHTML=groups(LENS.filter(x=>brand(x)===br).map(x=>[x.g,x.n]),S.lens,x=>l.custom?x:x.slice(br.length+1))}
   $('mode').innerHTML=c[2].map(m=>`<option value="${esc(m[0])}"${m[0]===S.mode?' selected':''}>${esc(tc(m[0]))}</option>`).join('');
   $('custS').hidden=c[1]!=='Custom sensor';$('custL').hidden=$('cfw').hidden=!l.custom;$('rgf').hidden=$('rgf2').hidden=!!l.custom;$('fset').hidden=!!l.custom;$('rgf3').hidden=!l.z;
@@ -1844,7 +1850,7 @@ const uhome=$('unit').parentNode,camf=$('bodyl').parentNode;
 function placeMenus(){const v=document.body.dataset.view,row=$({focus:'cocg',data:'recg'}[v]);
   if(row){row.prepend($('bodyl'),$('model'));row.after($('custS'))}else camf.append($('bodyl'),$('model'),$('custS'));
   if(v==='focus')row.append($('unit'));else uhome.prepend($('unit'))}
-function setView(v){v=VIEWS.includes(v)?v:VIEWS[0];document.body.dataset.view=v;placeMenus();for(const a of $('nav').children)a.hash.slice(1)===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');moveNav(NAV.x>0);if(last.r!==undefined){pickLens()?sync():update();Object.values(RINGS).forEach(drawRing)}}
+function setView(v){v=VIEWS.includes(v)?v:VIEWS[0];document.body.dataset.view=v;placeMenus();for(const a of $('nav').children)a.hash.slice(1)===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');moveNav(NAV.x>0);if(last.r!==undefined){fillCams();pickLens()?sync():update();Object.values(RINGS).forEach(drawRing)}}
 $('nav').addEventListener('click',e=>{const a=e.target.closest('a');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();const v=a.hash.slice(1);if(!a.hasAttribute('aria-current'))tick();try{history.pushState(null,'','#'+v)}catch(x){}setView(v)}); // the address can be saved; where a page may not change it, the buttons still work
 for(const t of['popstate','hashchange'])addEventListener(t,()=>setView(location.hash.slice(1)));
 setView(location.hash.slice(1));
