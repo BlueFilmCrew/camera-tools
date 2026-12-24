@@ -18,14 +18,13 @@ body{margin:0;-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var
 h1,h2,h3{font-weight:500;line-height:1.05;margin:0;font-variant-caps:small-caps}
 .w{max-width:1240px;margin:0 auto}
 header .w,main,footer{padding-inline:max(5vw,16px)}
-footer{text-align:center;padding-bottom:40px;font-size:13px;color:var(--mut)}footer p{margin:0;text-wrap:balance}
+footer{text-align:center;padding-bottom:40px;font-size:11px;color:var(--mut)}footer p{margin:0;text-wrap:balance}
 header{padding-top:clamp(20px,3vw,36px)}
-h1{font-size:min(10.6vw,66px);letter-spacing:.02em;white-space:nowrap} /* one line that fills a phone's width, never above 66px */
-/* the header rule is a plain barrel band with a lit top edge */
-.lband{margin-top:clamp(14px,2.4vw,26px);font-weight:500;font-size:14px;letter-spacing:.05em;text-transform:uppercase;color:#c3c9d6;background:var(--b2);border-top:3px solid var(--lip);border-bottom:3px solid #1a1d26}
-.lband .w{white-space:nowrap;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 12px}
-#nav{display:flex;margin-left:-14px}#nav a{position:relative;display:grid;place-items:center;min-height:46px;padding:0 14px;color:#c3c9d6;text-decoration:none;font-size:15px}#nav a:hover{color:#fff}
-#nav a[aria-current]{color:var(--amb)}#nav a[aria-current]::after{content:"";position:absolute;left:50%;bottom:0;width:3px;height:9px;margin-left:-1.5px;background:var(--amb);box-shadow:0 0 7px #fea93499}
+h1{font-size:min(9.4vw,66px);letter-spacing:.02em;white-space:nowrap;text-align:center}#logo{display:inline-block;width:.76em;height:.76em;margin-right:.26em;vertical-align:-.03em} /* one line that fills a phone's width, never above 66px */
+/* the menu is a lens ring as wide as the page: knurled grip, engraved names, and the witness mark under the page that is open. drawNav paints it. */
+.lband{position:relative;height:78px;margin-top:clamp(14px,2.4vw,26px);overflow:hidden}#navc{display:block;position:absolute;inset:0}
+#nav{position:relative;display:flex;width:min(100%,680px);height:100%;margin:0 auto;padding:0 6px}#nav a{flex:1 1 auto;display:flex;justify-content:center;padding:29px 6px 0;color:#c3c9d6;text-decoration:none;font-weight:500;font-size:15.5px;line-height:22px;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}#nav a:hover{color:#fff}#nav a:focus-visible{outline-offset:-3px}#nav a[aria-current]{color:var(--amb)}
+@media(max-width:360px){#nav a{font-size:14px;padding-inline:4px}}
 main{padding-block:clamp(20px,3vw,40px);max-width:1370px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
 .col{display:grid;gap:22px}
 .vh{background:var(--slate);padding:12px 16px;border-radius:3px 3px 0 0}
@@ -77,7 +76,7 @@ button:hover{border-color:var(--amb)}
 @media(max-width:360px){.seg span{padding:0 2px;font-size:15px}}
 .barrel{margin:0 -6px}
 .ring{cursor:grab;touch-action:none;border-radius:6px;-webkit-user-select:none;user-select:none}.still .ring{touch-action:pan-y}.o3{overflow-anchor:none}.ring[hidden]{display:none}.ring:focus-visible{outline-offset:-3px}.ring:active{cursor:grabbing}.ring canvas{display:block;width:100%}
-.mute{color:var(--mut);font-size:15px;margin:8px 0 0;line-height:1.4}.mute:empty{display:none}
+.mute{color:var(--mut);font-size:13px;margin:8px 0 0;line-height:1.4}.mute:empty{display:none}
 .vis{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .fit{container-type:inline-size}
 #drn,#zx{white-space:nowrap;overflow:hidden;height:26px;line-height:26px} /* fixed heights: nothing above a ring may move while it turns */
@@ -102,7 +101,7 @@ svg text{font-family:var(--din);fill:var(--ink)}
 .flt{width:100%;border-collapse:collapse;margin-top:14px;font-size:16px}.flt caption{text-align:left;color:var(--amb);font-size:19px;letter-spacing:.02em;font-variant-caps:small-caps}.flt th{font-weight:400;font-size:14px;color:var(--mut);text-align:left;padding:2px 0;line-height:1.2;vertical-align:bottom}.flt td{padding:4px 0;white-space:nowrap}.flt td:first-child,.flt th:first-child{width:28px;font-size:20px;font-weight:600}.flt td+td{padding-right:6px}
 .flt.big{margin-top:0;table-layout:fixed}.flt.big td{font-size:22px;font-weight:500}
 .go{background:linear-gradient(#ffc56e 0 3px,#0000 3px),var(--amb);color:#131418}.go:hover{border-color:#fff}#flx button[hidden]{display:none}#flx .g button{padding:4px 6px}
-@media(max-width:520px){.flt{font-size:15px}.flt th{font-size:13px}.flt th+th{padding-right:6px}.flh{font-size:13px;white-space:nowrap;letter-spacing:0;text-transform:none}.flr{gap:4px;grid-template-columns:15px minmax(0,1fr) 44px 74px}.flr select,.flr input{padding-left:6px;font-size:16px}.flr select{padding-right:15px;background-position:right 3px center,0 0,0 0}.lband{font-size:13px;letter-spacing:.02em}.lband .w{padding-bottom:8px}#nav{margin-inline:-10px;flex:1 0 100%}#nav a{padding:0 10px}.g.one{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.flt{font-size:15px}.flt th{font-size:13px}.flt th+th{padding-right:6px}.flh{font-size:13px;white-space:nowrap;letter-spacing:0;text-transform:none}.flr{gap:4px;grid-template-columns:15px minmax(0,1fr) 44px 74px}.flr select,.flr input{padding-left:6px;font-size:16px}.flr select{padding-right:15px;background-position:right 3px center,0 0,0 0}.g.one{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:370px){.flr{grid-template-columns:15px minmax(0,1fr) minmax(0,1fr);gap:5px;margin-top:12px}.flr>:nth-child(2){grid-column:2/-1}.flr>:nth-child(3){grid-column:2}.flr .fst,.flr .fsz{grid-column:2/-1}}
 @media(max-width:360px){.flt{font-size:13px}.flt td:first-child,.flt th:first-child{width:20px}.flt td+td{padding-right:3px}.flt.big td{font-size:17px}}
 @media(min-width:521px){.flt th{font-size:13px;letter-spacing:0;text-transform:uppercase}.flt.big th{font-size:12.5px}.flt.big th+th{padding-right:8px}
@@ -112,8 +111,8 @@ svg text{font-family:var(--din);fill:var(--ink)}
 </style>
 </head>
 <body>
-<header><div class="w"><h1>Cinema Camera Tools</h1></div>
-<div class="lband"><div class="w"><nav id="nav" aria-label="Pages"><a href="#coverage">Coverage</a><a href="#data">Data</a><a href="#focus">Focus</a><a href="#framelines">Framelines</a></nav><span id="count"></span></div></div></header>
+<header><div class="w"><h1><svg id="logo" viewBox="0 0 32 32" aria-hidden="true"><path fill="#4aa8f5" fill-rule="evenodd" d="M4 0H28Q32 0 32 4V28Q32 32 28 32H4Q0 32 0 28V4Q0 0 4 0ZM9.5 4Q7.5 4 7.5 6V26Q7.5 28 9.5 28H22.5Q24.5 28 24.5 26V6Q24.5 4 22.5 4ZM2.8 3h1.4q.8 0 .8.8v2.4q0 .8-.8.8h-1.4q-.8 0-.8-.8v-2.4q0-.8.8-.8zM2.8 10.33h1.4q.8 0 .8.8v2.4q0 .8-.8.8h-1.4q-.8 0-.8-.8v-2.4q0-.8.8-.8zM2.8 17.67h1.4q.8 0 .8.8v2.4q0 .8-.8.8h-1.4q-.8 0-.8-.8v-2.4q0-.8.8-.8zM2.8 25h1.4q.8 0 .8.8v2.4q0 .8-.8.8h-1.4q-.8 0-.8-.8v-2.4q0-.8.8-.8zM27.8 3h1.4q.8 0 .8.8v2.4q0 .8-.8.8h-1.4q-.8 0-.8-.8v-2.4q0-.8.8-.8zM27.8 10.33h1.4q.8 0 .8.8v2.4q0 .8-.8.8h-1.4q-.8 0-.8-.8v-2.4q0-.8.8-.8zM27.8 17.67h1.4q.8 0 .8.8v2.4q0 .8-.8.8h-1.4q-.8 0-.8-.8v-2.4q0-.8.8-.8zM27.8 25h1.4q.8 0 .8.8v2.4q0 .8-.8.8h-1.4q-.8 0-.8-.8v-2.4q0-.8.8-.8z"/></svg>Cinema Camera Tools</h1></div>
+<div class="lband"><canvas id="navc" aria-hidden="true"></canvas><nav id="nav" aria-label="Pages"><a href="#coverage">Coverage</a><a href="#data">Data</a><a href="#focus">Focus</a><a href="#framelines">Framelines</a></nav></div></header>
 <svg id="art" width="0" height="0" style="position:absolute" aria-hidden="true"></svg>
 <main>
 <div class="col">
@@ -681,7 +680,6 @@ const minD=sp=>sp.tip?sp.mod:Math.max(sp.mod,.15,sp.f*.00401);
 const tc=t=>String(t).replace(/(^|[\s(-])(sensor|size|lens|anamorphic|aperture|crop|film|frame|full|height|primes|zooms|approx|perf)\b/g,(_,a,b)=>a+b[0].toUpperCase()+b.slice(1));
 const opts=(a,sel)=>a.map(([v,t])=>`<option value="${esc(v)}"${String(v)===String(sel)?' selected':''}>${esc(tc(t))}</option>`).join('');
 const groups=(a,sel,cut=x=>x)=>[...new Set(a.map(x=>x[0]))].map(g=>`<optgroup label="${esc(tc(g))}">${opts(a.filter(x=>x[0]===g).map(x=>[x[1],cut(x[1])]),sel)}</optgroup>`).join('');
-$('count').textContent=`${CAMS.length-2} Cameras, ${LENS.reduce((n,l)=>n+(l.custom?0:l.p?l.p.length:1),0).toLocaleString('en')} Lenses`;
 /* The lens's widest stop as it is marked, then full stops with thirds and a half between them. Anything within a tenth of a stop of
    wide open is skipped, so the list does not say the same stop twice. */
 const tlist=()=>{const t=spec().t;return[t,...TS.map(x=>x[0]).filter(x=>x>t*1.035)]};
@@ -1388,14 +1386,33 @@ function feedRings(l,sp,T){
 /* Numbers on the barrels use a plain engraver's face, like road-sign lettering, instead of the page's handwriting. */
 const ENG='DINish,Barlow,Arial,sans-serif',LENS_FONT=px=>`500 ${px}px ${ENG}`;
 document.fonts?.load(LENS_FONT(15)).then(()=>Object.values(RINGS).forEach(drawRing),()=>{}); // a canvas does not ask for its font by itself
+/* a smooth round barrel: lit in the middle, falling away to dark at both sides */
+function barrelLight(g,m,r,mid,side){const G=g.createLinearGradient(m-r,0,m+r,0);for(let i=0;i<=16;i++){const x=i/8-1,l=Math.sqrt(1-x*x)**1.3;G.addColorStop(i/16,`rgb(${mid.map((v,j)=>Math.round(side[j]+(v-side[j])*l))})`)}return G}
+/* The menu ring. Its names stay put so they keep their order; the witness mark slides to the open page and the grip turns with it. */
+const NAV={x:0,frame:0};
+function drawNav(){
+  const c=$('navc'),w=c.parentNode.clientWidth,H=78,k=Math.min(3,devicePixelRatio||1);if(!w)return;
+  if(c.width!==Math.round(w*k)||c.height!==Math.round(H*k)){c.width=Math.round(w*k);c.height=Math.round(H*k);c.style.width=w+'px';c.style.height=H+'px'}
+  const g=c.getContext('2d'),m=w/2,R=m,E=Math.PI/2,box=(x,y,W,h,f)=>{g.fillStyle=f;g.fillRect(x,y,W,h)},lit=(a,b)=>barrelLight(g,m,R,a,b);g.setTransform(k,0,0,k,0,0);
+  const body=lit([43,46,57],[22,24,31]),edge=lit([86,92,109],[38,41,51]),face=lit([62,67,81],[33,35,44]),high=lit([98,105,124],[52,56,68]),low=lit([34,37,46],[20,22,28]);
+  box(0,0,w,H,body);box(0,0,w,1.5,'#0b0c0d');box(0,1.5,w,1.5,edge);for(const x of[-.74,.38])box(m+x*R,3,.36*R,H-3,'rgba(150,165,200,.07)');
+  box(0,6,w,18,'#0d0e12');const st=8.6/R,off=((NAV.x*.35/R)%st+st)%st; // grip: teeth in three bands, as on the other rings
+  for(let t=-E-st+off;t<E+st;t+=st){const a=m+R*Math.sin(Math.max(-E,t-st*.29)),W=m+R*Math.sin(Math.min(E,t+st*.29))-a;if(W<=0)continue;box(a,6,W,4,high);box(a,10,W,10,face);box(a,20,W,4,low)}
+  const at=[...$('nav').children].map(a=>[a.offsetLeft+$('nav').offsetLeft+a.offsetWidth/2,a.hasAttribute('aria-current')]),mark=(x,h,f)=>box(x-.9,58-h,1.8,h,f);
+  at.forEach(([x,on],i)=>{mark(x,6,on?'#fea934':'#a3aabb');const n=at[i+1]?.[0];if(n)for(let q=1;q<4;q++)mark(x+(n-x)*q/4,3,'#737b8d')});
+  for(const[a,d]of[[0,-1],[at.length-1,1]]){const s=Math.abs(at[a][0]-at[a+(a?-1:1)][0])/4;for(let x=at[a][0]+d*s,q=1;x>0&&x<w;x+=d*s,q++)mark(x,q%4?3:6,'#4d5464')}
+  box(0,58,w,1.5,'#0b0c0d');box(0,H-3,w,1.5,'#0b0c0d');box(0,H-1.5,w,1.5,edge);
+  const x=NAV.x;g.save();g.shadowColor='#fea934aa';g.shadowBlur=6*(devicePixelRatio||1);box(x-1.5,58,3,6,'#fea934');g.fillStyle='#fea934';g.beginPath();g.moveTo(x,64);g.lineTo(x+6,72);g.lineTo(x-6,72);g.fill();g.restore()}
+function moveNav(glide){cancelAnimationFrame(NAV.frame);const a=$('nav').querySelector('[aria-current]');if(!a)return;const to=$('nav').offsetLeft+a.offsetLeft+a.offsetWidth/2,from=NAV.x,t0=performance.now();
+  if(!glide||calm.matches){NAV.x=to;drawNav();return}
+  const go=t=>{const q=Math.min(1,Math.max(0,(t-t0)/260));NAV.x=from+(to-from)*(1-(1-q)**3);drawNav();if(q<1)NAV.frame=requestAnimationFrame(go)};go(t0)}
 function drawRing(o){
   let nx=o.el.nextElementSibling;while(nx&&nx.hidden)nx=nx.nextElementSibling;
   const top=o.el.previousElementSibling?0:13,end=nx?0:18,w=o.el.clientWidth,H=90+top+end,k=Math.min(3,devicePixelRatio||1),c=o.cv;if(!w)return;
   if(c.width!==Math.round(w*k)||c.height!==Math.round(H*k)){c.width=Math.round(w*k);c.height=Math.round(H*k);c.style.height=H+'px'}
   const g=c.getContext('2d'),m=w/2,R=m-7,a0=o.gap/R;g.setTransform(k,0,0,k,0,top*k);g.clearRect(0,-top,w,H);
   const box=(x,y,W,h,f)=>{g.fillStyle=f;g.fillRect(x,y,W,h)};
-  /* a smooth round barrel: lit in the middle, falling away to dark at both sides */
-  const round=(r,mid,side)=>{const G=g.createLinearGradient(m-r,0,m+r,0);for(let i=0;i<=16;i++){const x=i/8-1,l=Math.sqrt(1-x*x)**1.3;G.addColorStop(i/16,`rgb(${mid.map((v,j)=>Math.round(side[j]+(v-side[j])*l))})`)}return G};
+  const round=(...a)=>barrelLight(g,m,...a);
   const body=round(R,[43,46,57],[22,24,31]),edge=round(R,[86,92,109],[38,41,51]);
   /* two soft panels of light down the barrel, as from a pair of windows. They stay put while it turns. */
   const shine=(y,h)=>{for(const x of[-.74,.38])box(m+x*R,y,.36*R,h,'rgba(150,165,200,.07)')};
@@ -1819,12 +1836,12 @@ const uhome=$('unit').parentNode,camf=$('bodyl').parentNode;
 function placeMenus(){const v=document.body.dataset.view,row=$({focus:'cocg',data:'recg'}[v]);
   if(row){row.prepend($('bodyl'),$('model'));row.after($('custS'))}else camf.append($('bodyl'),$('model'),$('custS'));
   if(v==='focus')row.append($('unit'));else uhome.prepend($('unit'))}
-function setView(v){v=VIEWS.includes(v)?v:VIEWS[0];document.body.dataset.view=v;placeMenus();for(const a of $('nav').children)a.hash.slice(1)===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(last.r!==undefined){pickLens()?sync():update();Object.values(RINGS).forEach(drawRing)}}
-$('nav').addEventListener('click',e=>{const a=e.target.closest('a');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();const v=a.hash.slice(1);try{history.pushState(null,'','#'+v)}catch(x){}setView(v)}); // the address can be saved; where a page may not change it, the buttons still work
+function setView(v){v=VIEWS.includes(v)?v:VIEWS[0];document.body.dataset.view=v;placeMenus();for(const a of $('nav').children)a.hash.slice(1)===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');moveNav(NAV.x>0);if(last.r!==undefined){pickLens()?sync():update();Object.values(RINGS).forEach(drawRing)}}
+$('nav').addEventListener('click',e=>{const a=e.target.closest('a');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();const v=a.hash.slice(1);if(!a.hasAttribute('aria-current'))tick();try{history.pushState(null,'','#'+v)}catch(x){}setView(v)}); // the address can be saved; where a page may not change it, the buttons still work
 for(const t of['popstate','hashchange'])addEventListener(t,()=>setView(location.hash.slice(1)));
 setView(location.hash.slice(1));
-const ro=new ResizeObserver(()=>{if(last.r!==undefined){drawSide(last.r,last.D,last.fh);drawCov();Object.values(RINGS).forEach(drawRing);if(shot)drawView(...shot);if(!$('fls').hidden)drawFlp(flFrames())}});ro.observe($('side'));ro.observe(document.querySelector('header')); // the header shows on every page
-document.fonts?.addEventListener?.('loadingdone',()=>{if(last.r!==undefined){drawSide(last.r,last.D,last.fh);covKey='';drawCov();Object.values(RINGS).forEach(drawRing)}}); // label widths change with the font
+const ro=new ResizeObserver(()=>{moveNav();if(last.r!==undefined){drawSide(last.r,last.D,last.fh);drawCov();Object.values(RINGS).forEach(drawRing);if(shot)drawView(...shot);if(!$('fls').hidden)drawFlp(flFrames())}});ro.observe($('side'));ro.observe(document.querySelector('header')); // the header shows on every page
+document.fonts?.addEventListener?.('loadingdone',()=>{moveNav();if(last.r!==undefined){drawSide(last.r,last.D,last.fh);covKey='';drawCov();Object.values(RINGS).forEach(drawRing)}}); // label widths change with the font
 function start(d){let o=null;try{o=JSON.parse(localStorage.getItem('cine-dof-v2'))}catch(e){}
   S={...DEF,...(d&&d.cam?d:o&&o.cam?o:{})}; // the first visit opens on DEF, rings at their minimums (0 is raised to the lens's own); after that the page comes back as it was left
   if(!(S.v>1)){if(S.gb==='0.5625'&&S.gc==='1.33')S.gb=S.gc='';S.v=2} // frames B and C used to start switched on
