@@ -1438,10 +1438,7 @@ function feedRings(l,sp,T){
   both('rgt',T.map((t,i)=>{const k=TS.findIndex(x=>x[0]===t),full=!i||k%4===0;return[t,full?tname(t).slice(1):'',+((at(t)-at(T[0]))*4).toFixed(4),full?9:k%4===2?6.5:3.5]}),S.t,tname(S.t));
   const a=1000*minD(sp),ft=S.u==='ft',u=ft?FT:1000;let b=ft?FTS:MS;if(sp.tip){const m=(a+300)/u,s=ft?1/48:.01;b=[[Math.ceil(m/s)*s,s,ft?.25:.1],...b.filter(x=>x[0]>m)]}
   const m=clicks(a,FAR*1000,b,u).map(x=>[x[0]/1000,x[1]&&ft?ringName(RINGS.rgd,x[0]/1000):x[1]]);m[m.length-1][1]='∞';
-  /* the sharp zone, as distances along the ring either side of the pointer. In front of the first mark it carries on at the same rate. */
-  const q=last.mark,place=v=>v<m[0][0]&&m[1]?Math.log(v/m[0][0])/Math.log(m[1][0]/m[0][0]):spot(m,Math.min(v,FAR)),mid=spot(m,S.d);
-  RINGS.rgd.band=q?[place(q.near/1000)-mid,place(q.far/1000)-mid]:null;
-  both('rgd',m,S.d,S.d<FAR?fd(S.d*1000):'Infinity');drawRing(RINGS.rgd);
+  both('rgd',m,S.d,S.d<FAR?fd(S.d*1000):'Infinity');
 }
 /* Numbers on the barrels use a plain engraver's face, like road-sign lettering, instead of the page's handwriting. */
 const ENG='DINish,Barlow,Arial,sans-serif',LENS_FONT=px=>`500 ${px}px ${ENG}`;
@@ -1523,9 +1520,6 @@ function drawRing(o){
   wedge(-E,E,R,G,ya,yb,'#171920');box(m-G,yb,2*G,yc-yb,'#0d0e12');wedge(-E,E,G,R,yc,yd,'#0b0c10');
   for(let i=-N;i<=N;i++){const t=i*st-first,l=Math.max(-E,t-st*.29),r=Math.min(E,t+st*.29);if(r<=-E||l>=E)continue;
     wedge(l,r,R,G,ya,yb,top1);wedge(l,r,G,G,yb,yc,face);wedge(l,r,G,R,yc,yd,low)}
-  /* depth of field: a green glaze over the numbers and marks, between the gear and the pointer, from the near limit to the far one, never thinner than a hairline */
-  if(o.band){const at=v=>m+R*Math.sin(Math.max(-1.57,Math.min(1.57,v*a0))),l=Math.min(m-1.5,at(o.band[0])),r=Math.max(m+1.5,at(o.band[1]));
-    box(l,29,r-l,33,'rgba(111,220,140,.3)');box(l,29,1.25,33,'rgba(111,220,140,.85)');box(r-1.25,29,1.25,33,'rgba(111,220,140,.85)')}
   /* engraved marks, nearest the middle first so their numbers win the space */
   g.textAlign='center';g.textBaseline='alphabetic';const used=[],unit={Iris:'T',EI:'EI ',ND:'ND '}[o.tag]||'',post=o.tag==='Zoom'?'mm':o.tag==='Rate'?'fps':o.tag==='Shutter'?'°':o.tag==='Focus'&&S.u==='m'?'m':'',n=Math.round(o.at),span=Math.ceil(2.3/a0);
   /* The picked number carries its unit, T before or mm after. The digits stay centred on the mark and the unit hangs off them. */
