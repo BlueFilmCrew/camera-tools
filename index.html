@@ -24,7 +24,7 @@ h1{font-size:min(9.4vw,66px);letter-spacing:.02em;white-space:nowrap;text-align:
 /* the menu is a small lens as wide as the title: knurled grip, engraved names, and the witness mark under the page that is open. drawNav paints it. */
 .head{width:max-content;margin:0 auto}.lband{position:relative;height:97px;margin-top:clamp(12px,1.8vw,20px);width:0;min-width:100%}#navc{display:block;position:absolute;inset:0}
 #nav{position:relative;display:flex;height:100%;padding:0 8px}#nav a{flex:1 1 auto;min-width:44px;display:flex;justify-content:center;padding:39px 4px 0;color:#c3c9d6;text-decoration:none;font-weight:500;font-size:15.5px;line-height:22px;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}#nav a:hover{color:#fff}#nav a:focus-visible{outline-offset:-3px}#nav a[aria-current]{color:var(--amb)}
-@media(max-width:560px){#nav{padding:0 5px}#nav a{font-size:min(3.3vw,15.5px);padding-inline:2px;letter-spacing:.01em;min-width:44px}}
+@media(max-width:560px){#nav{padding:0 5px}#nav a{font-size:min(2.95vw,15.5px);padding-inline:1px;letter-spacing:0;min-width:36px}}
 main{padding-block:clamp(20px,3vw,40px);max-width:calc(1060px + 10vw);margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
 .col{display:grid;gap:22px}
 .vh{background:var(--slate);padding:12px 16px;border-radius:3px 3px 0 0}
@@ -33,17 +33,17 @@ main{padding-block:clamp(20px,3vw,40px);max-width:calc(1060px + 10vw);margin:0 a
 @media(min-width:941px){main{align-items:stretch}.col:first-child{grid-template-rows:auto 1fr}.o1{grid-template-rows:1fr auto}.o3{grid-template-rows:auto 1fr auto}#covs{display:flex;flex-direction:column}#covw{flex:1;display:flex;flex-direction:column}#covv{margin-block:auto!important;flex:none}.o6{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr))}#flg{grid-column:1/-1}#flg .fla{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 26px}#flg .fla{grid-template-rows:auto auto 1fr}#flg #flp{margin:0;grid-area:1/2/4/3;align-self:start;position:sticky;top:12px}#flg .flt{margin-top:4px;align-self:start;grid-area:2/1}#flg #fset{grid-area:3/1;align-self:start}#flu[hidden]+#flx{grid-column:1/-1}}
 /* Pages. Coverage and Framelines show the camera and lens on top and the tool below; Focus and Data are one frame each, with the camera menus in it. Exposure is one frame with no camera. */
 #nofl{display:none;order:9;grid-column:1/-1}[data-view=framelines] #fls[hidden]~#nofl{display:grid}
-[data-view=coverage] :is(.o1,.o5,.o6),[data-view=focus] :is(.o2,.o3,.o5,.o6),[data-view=framelines] :is(.o1,.o3,.o5),[data-view=data] :is(.o1,.o2,.o3,.o6),[data-view=framelines] #unit,[data-view=exposure] main>:not(.o7),[data-view=exposure] .col>*,body:not([data-view=exposure]) .o7{display:none!important}[data-view=framelines] #unit+label{grid-column:1/-1}
+[data-view=coverage] :is(.o1,.o5,.o6),[data-view=focus] :is(.o2,.o3,.o5,.o6),[data-view=framelines] :is(.o1,.o3,.o5),[data-view=data] :is(.o1,.o2,.o3,.o6),[data-view=framelines] #unit,[data-view=exposure] main>:not(.o7),[data-view=exposure] .col>*,body:not([data-view=exposure]) .o7,[data-view=flicker] main>:not(.o8),[data-view=flicker] .col>*,body:not([data-view=flicker]) .o8{display:none!important}[data-view=framelines] #unit+label{grid-column:1/-1}
 @media(min-width:941px){body[data-view] main{grid-template-columns:minmax(0,1fr)}body[data-view] .col{display:contents}
 body[data-view] :is(.o2,.o1,.o3){grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto}body[data-view] .o3{grid-template-rows:1fr auto}body[data-view] .o3>:first-child{grid-row:1/3}
 body[data-view=focus] .o1{grid-template-columns:minmax(0,1fr)}[data-view=focus] #cocg{grid-template-columns:repeat(4,minmax(0,1fr))}
 [data-view=focus] #fbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 26px;align-items:center}[data-view=focus] #fring{order:-1}[data-view=focus] #cocw{margin-left:calc(50% + 5px)}[data-view=focus] #cocw{width:calc(25% - 7.5px)}}
 @media(min-width:941px) and (max-width:1200px){[data-view=focus] #cocg{grid-template-columns:.95fr .95fr 1.3fr .8fr}[data-view=focus] #cocw{margin-left:calc((100% - 30px)*.475 + 20px);width:calc((100% - 30px)*.325)}}
 /* placeMenus brings the camera menus into Focus and Data. On a phone the rings of Focus go under the drawing. */
-:is(#cocg,#recg)>label{margin-top:0!important}@media(max-width:940px){[data-view=focus] #fring{margin-top:18px}}@media(max-width:420px){#fctl h2{font-size:min(6.6vw,25px);letter-spacing:0}}
+:is(#cocg,#recg)>label{margin-top:0!important}@media(max-width:940px){[data-view=focus] #fring{margin-top:18px}}@media(max-width:420px){:is(#fctl,#flk) h2{font-size:min(6.6vw,25px);letter-spacing:0}}
 /* film strip: dark band with punched sprocket holes; each .fr is a frame with edge print */
 /* edge marks: a letter for each page, in the order of the menu, and frames numbered down the page */
-main{counter-reset:fr}[data-view=coverage]{--roll:"A"}[data-view=data]{--roll:"B"}[data-view=exposure]{--roll:"C"}[data-view=focus]{--roll:"D"}[data-view=framelines]{--roll:"E"}
+main{counter-reset:fr}[data-view=coverage]{--roll:"A"}[data-view=data]{--roll:"B"}[data-view=exposure]{--roll:"C"}[data-view=flicker]{--roll:"D"}[data-view=focus]{--roll:"E"}[data-view=framelines]{--roll:"F"}
 .strip{--punch:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='22'%3E%3Crect y='5.5' width='16' height='11' rx='2.5'/%3E%3C/svg%3E");position:relative;background:var(--film);padding:18px 32px;border-radius:3px;color:var(--ink);color-scheme:dark;display:grid;gap:18px}
 .strip::before,.strip::after{content:"";position:absolute;top:0;bottom:0;width:16px;background:var(--hole);-webkit-mask:var(--punch) 0 0/16px 22px no-repeat space;mask:var(--punch) 0 0/16px 22px;mask-repeat:no-repeat space;-webkit-mask-repeat:no-repeat space}
 .strip::before{left:8px}.strip::after{right:8px}
@@ -84,6 +84,9 @@ button:hover{border-color:var(--amb)}
 #drn,#zx{white-space:nowrap;overflow:hidden;height:26px;line-height:26px} /* fixed heights: nothing above a ring may move while it turns */
 /* Exposure page */
 .o7{grid-column:1/-1}#xs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:end;margin-top:5px}#x0{width:100%;margin-top:14px}#xbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:0 34px;align-items:center;margin-top:22px}
+.o8{grid-column:1/-1}#kg{grid-template-columns:repeat(3,minmax(0,1fr))}#kb{width:calc(100% + 3px);margin-left:-3px;min-height:44px}#ks{margin:12px 0 0;padding-left:3px;min-height:22px;font-size:16px}#khow{margin:0 0 12px;font-size:14px;color:var(--mut)}#ks.no{color:var(--mut)}#kbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:0 34px;align-items:center;margin-top:14px}#flk h3{font-size:19px;letter-spacing:.02em;color:var(--amb);padding-left:3px;margin-bottom:8px}
+#kbig{font-size:clamp(34px,10cqi,60px);line-height:1.1;white-space:nowrap;text-align:center;min-height:1.1em}#kbig small{font-size:.5em;color:var(--mut);margin-left:.5em}#kw{display:block;width:100%;margin:10px 0 14px}#kc{display:grid;min-height:86px}#kc button{min-width:0;padding:6px 1px;line-height:1.2;min-height:60px}#kc b{display:block;font-size:var(--b);font-weight:500}#kc span{display:block;font-size:var(--s);color:var(--mut)}#flk .r0{color:#6fdc8c}#flk .r1{color:var(--mut)}#flk .r2{color:var(--amb)}#flk .r3{color:#ff6f5e}#kc p{margin:0;align-self:center;font-size:16px;color:var(--mut)}#kc [aria-pressed=true]{border-color:var(--amb)}#kc [aria-pressed=true] b{color:var(--amb)}
+@media(max-width:940px){#kbody{grid-template-columns:minmax(0,1fr)}#kout{margin-top:20px}}@media(max-width:620px){#kg{grid-template-columns:minmax(0,1fr)}}
 #xbig{font-size:clamp(34px,10cqi,60px);line-height:1.1;white-space:nowrap;text-align:center}#xm{margin:6px 0 20px}#exp h3{font-size:19px;letter-spacing:.02em;color:var(--amb);padding-left:3px}#xrl{margin-bottom:8px}#xnums{grid-template-columns:repeat(2,minmax(0,1fr))}#xnums>div{padding-left:3px}#xc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:5px}#xc button{padding:6px 2px;line-height:1.2;min-height:66px}#xc b{display:block;font-size:21px;font-weight:500}#xc span{display:block;font-size:13px;color:var(--mut)}#xc button:disabled{opacity:.45;cursor:default;border-color:var(--line)}
 @media(max-width:940px){#xbody{grid-template-columns:minmax(0,1fr)}#xout,#xring{display:contents}#xring :is(.barrel,#x0){order:2}#xtop{order:3;margin-top:20px}#xbot{order:4;margin-top:12px}#xm{margin-bottom:8px}}@media(max-width:700px){#xs{grid-template-columns:repeat(6,minmax(0,1fr))}#xs>*{grid-column:span 2}#xs>:nth-child(n+4){grid-column:span 3}}@media(max-width:520px){#xc{grid-template-columns:repeat(2,minmax(0,1fr))}#xs>:nth-child(n){grid-column:span 3}#xs>:last-child{grid-column:1/-1}}
 /* Data page */
@@ -117,13 +120,13 @@ svg text{font-family:var(--din);fill:var(--ink)}
 #bodyl{position:relative}#bodyl[data-now]::after{content:attr(data-now);position:absolute;left:11px;right:33px;bottom:0;font-size:17px;line-height:44px;letter-spacing:0;text-transform:none;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
 /* Text right over or under a box starts a hair inside the box's edge, or its thin letters look as if they hang out to the left.
    Text that stands alone, such as titles and results, looks right where it is and is not moved. */
-label:not(.seg label),.l:has(>.seg),#rml,#rfm,#rh,#frn,#fan,#fsn,#fmsg,.flh span,#fset legend,:is(#covs,#mbs) :is(.out,.mute){padding-left:3px}
+label:not(.seg label),.l:has(>.seg),.l:has(>#kb),#rml,#rfm,#rh,#frn,#fan,#fsn,#fmsg,.flh span,#fset legend,:is(#covs,#mbs) :is(.out,.mute){padding-left:3px}
 :is(label:not(.seg label),.l)>:is(select,input,.seg){margin-left:-3px;width:calc(100% + 3px)}
 </style>
 </head>
 <body>
 <header><div class="w"><div class="head"><h1><svg id="logo" viewBox="0 0 32 32" aria-hidden="true"><path fill="#4aa8f5" fill-rule="evenodd" d="M4 0H28Q32 0 32 4V28Q32 32 28 32H4Q0 32 0 28V4Q0 0 4 0ZM9.5 4Q7.5 4 7.5 6V26Q7.5 28 9.5 28H22.5Q24.5 28 24.5 26V6Q24.5 4 22.5 4ZM2.8 3h1.4q.8 0 .8.8v2.4q0 .8-.8.8h-1.4q-.8 0-.8-.8v-2.4q0-.8.8-.8zM2.8 10.33h1.4q.8 0 .8.8v2.4q0 .8-.8.8h-1.4q-.8 0-.8-.8v-2.4q0-.8.8-.8zM2.8 17.67h1.4q.8 0 .8.8v2.4q0 .8-.8.8h-1.4q-.8 0-.8-.8v-2.4q0-.8.8-.8zM2.8 25h1.4q.8 0 .8.8v2.4q0 .8-.8.8h-1.4q-.8 0-.8-.8v-2.4q0-.8.8-.8zM27.8 3h1.4q.8 0 .8.8v2.4q0 .8-.8.8h-1.4q-.8 0-.8-.8v-2.4q0-.8.8-.8zM27.8 10.33h1.4q.8 0 .8.8v2.4q0 .8-.8.8h-1.4q-.8 0-.8-.8v-2.4q0-.8.8-.8zM27.8 17.67h1.4q.8 0 .8.8v2.4q0 .8-.8.8h-1.4q-.8 0-.8-.8v-2.4q0-.8.8-.8zM27.8 25h1.4q.8 0 .8.8v2.4q0 .8-.8.8h-1.4q-.8 0-.8-.8v-2.4q0-.8.8-.8z"/></svg>Cinema Camera Tools</h1>
-<div class="lband"><canvas id="navc" aria-hidden="true"></canvas><nav id="nav" aria-label="Pages"><a href="#coverage">Coverage</a><a href="#data">Data</a><a href="#exposure">Exposure</a><a href="#focus">Focus</a><a href="#framelines">Framelines</a></nav></div></div></div></header>
+<div class="lband"><canvas id="navc" aria-hidden="true"></canvas><nav id="nav" aria-label="Pages"><a href="#coverage">Coverage</a><a href="#data">Data</a><a href="#exposure">Exposure</a><a href="#flicker">Flicker</a><a href="#focus">Focus</a><a href="#framelines">Framelines</a></nav></div></div></div></header>
 <svg id="art" width="0" height="0" style="position:absolute" aria-hidden="true"></svg>
 <main>
 <div class="col">
@@ -206,6 +209,18 @@ label:not(.seg label),.l:has(>.seg),#rml,#rfm,#rh,#frn,#fan,#fsn,#fmsg,.flh span
     <div id="xout"><div id="xtop"><div class="fit"><div id="xbig" aria-live="polite"></div></div><svg id="xm" height="60" role="img"></svg></div>
     <div id="xbot"><h3 id="xcl">To Match, Change One</h3><div id="xc" role="group" aria-labelledby="xcl"></div>
     <dl class="nums" id="xnums"></dl></div></div></div>
+  </div>
+</section>
+<section class="strip o8">
+  <div class="fr" id="flk"><h2>Flicker-Free Shutter</h2>
+    <p id="khow">Use your phone to capture a 120 or 240fps slo-mo video of the light in question. 240fps works best.</p>
+    <div class="g" id="kg"><div class="l">Slo-Mo Video of the Light<button type="button" id="kb">Select Video</button><input type="file" id="kf" accept="video/*" hidden></div>
+    <div class="l">Video Recorded At<div class="seg" role="radiogroup" aria-label="Video recorded at"><label><input type="radio" name="kp" id="kp240" value="240"><span>240 fps</span></label><label><input type="radio" name="kp" id="kp120" value="120"><span>120 fps</span></label></div></div>
+    <label>Light Flickers At<select id="kz"></select></label></div>
+    <label id="kow" hidden style="margin-top:10px">My Flicker Rate (Hz)<input id="ko" inputmode="decimal" autocomplete="off"></label>
+    <p id="ks" role="status"></p>
+    <div id="kbody"><div id="kring"><h3>Camera Frame Rate</h3><div class="barrel"><div class="ring" id="rgk" role="slider" tabindex="0" aria-label="Camera frame rate"><canvas></canvas></div></div></div>
+    <div id="kout"><div class="fit"><div id="kbig" aria-live="polite"></div></div><svg id="kw" height="112" role="img"></svg><div id="kc" role="group" aria-label="Shutters"></div></div></div>
   </div>
 </section>
 <section class="strip" id="nofl"><div class="fr"><h2>Frameline Generator</h2><p class="mute">There is no frameline file for this camera or sensor setting. The generator works with ARRI cameras and the VENICE 2.</p></div></section>
@@ -653,7 +668,7 @@ const S35D=31.1,BACK=24384; // BACK: the background sits 80 ft behind the subjec
 /* ---------- state ---------- */
 /* Exposure page: x is the starting exposure, y the new one. r frame rate, h shutter angle, i EI, d ND, t T-stop */
 function XP0(){const o={r:23.976,h:180,i:800,d:0,t:2},q={};for(const k in o)q['x'+k]=q['y'+k]=o[k];return q}
-const DEF={mb:'A',mst:'2',v:2,cam:'ALEXA 35',mode:'4.6K 3:2 Open Gate',lens:'ARRI/ZEISS Ultra Prime',f:0,t:0,d:0,u:'ft',coc:'tv',fl:'1.7778',fr:'2.35',pic:'d',cocv:'0.025',cw:'24.89',ch:'14',cf:'50',cq:'1',dp:0,ex:'1',exv:'1.5',fc:'ALEXA 35',fm:'',fz:'1',ga:'1.78',gb:'',gc:'',fsd:'50',gam:'',zam:'',fls:'',gax:'2.35',gbx:'2.35',gcx:'2.35',za:'100',zb:'100',zc:'100',pa:'c',pb:'c',pc:'c',ta:'Full Box',tb:'Full Box',tc:'Full Box',na:'0.1',nb:'0.1',nc:'0.1',fn:'',rc:'',rf:'23.976',rm:'',rg:'1000',rb:'500',...XP0()};
+const DEF={mb:'A',mst:'2',v:2,cam:'ALEXA 35',mode:'4.6K 3:2 Open Gate',lens:'ARRI/ZEISS Ultra Prime',f:0,t:0,d:0,u:'ft',coc:'tv',fl:'1.7778',fr:'2.35',pic:'d',cocv:'0.025',cw:'24.89',ch:'14',cf:'50',cq:'1',dp:0,ex:'1',exv:'1.5',fc:'ALEXA 35',fm:'',fz:'1',ga:'1.78',gb:'',gc:'',fsd:'50',gam:'',zam:'',fls:'',gax:'2.35',gbx:'2.35',gcx:'2.35',za:'100',zb:'100',zc:'100',pa:'c',pb:'c',pc:'c',ta:'Full Box',tb:'Full Box',tc:'Full Box',na:'0.1',nb:'0.1',nc:'0.1',fn:'',rc:'',rf:'23.976',rm:'',rg:'1000',rb:'500',kp:'240',kz:'120',ko:'',kr:23.976,kn:-1,km:'',...XP0()};
 let S={...DEF};
 const cam=()=>CAMS.find(c=>c[1]===S.cam)||CAMS[0],mode=()=>{const c=cam();if(c[1]==='Custom sensor')return['Custom size',num(S.cw)||24.89,num(S.ch)||14];return c[2].find(m=>m[0]===S.mode)||c[2][0]};
 /* The Focus page has a lens of its own with no name: any focal length from 8 to 1200 mm, the longest on the list, from T1 and from 15 cm. Depth of field needs only focal length, stop,
@@ -1309,7 +1324,7 @@ function update(){
   $('znote').hidden=!l.z;
   const fh=m[2]*(r?r.g:D-f)/f;
   last={m,sp,r,mark,N,D,c};feedRings(l,sp,T);
-  last.fh=fh;drawSide(r,D,fh);drawCov();drawView(r,sp,N,m);updateFl();drawExp();save();
+  last.fh=fh;drawSide(r,D,fh);drawCov();drawView(r,sp,N,m);updateFl();drawExp();drawFlk();save();
 }
 /* ---------- Exposure page ----------
    Light is counted in stops from the true values, not the rounded ones engraved on a lens: every third of a stop is a third, EI doubles every three marks, 0.3 of ND is one stop. */
@@ -1344,11 +1359,140 @@ function drawExp(){
   const row=(a,b)=>`<div><dt>${a}</dt><dd>${b}</dd></div>`,was=xSec(S.xr,S.xh),now=xSec(S.yr,S.yh);
   $('xnums').innerHTML=row('Shutter Was',was)+row('Shutter Now',now);
   $('x0').disabled=[...'rhidt'].every(k=>S['x'+k]===S['y'+k])}
+/* ---------- Flicker page ----------
+   kz: the light's flicker rate (120, 100, own, or one read from a clip), km: rates read from the last clip, kr: the camera's frame rate, kn: flickers per exposure picked by hand,
+   or -1 for 180 degrees, which the page opens on: the everyday shutter is always there, marked with its own risk, and stays picked as the frame rate turns. */
+const kHz=()=>S.kz==='own'?num(S.ko):+S.kz||120,kName=v=>+(+v).toFixed(1)+' Hz';
+/* how likely 180 degrees is to show flicker, for a light that goes fully dark between pulses. gap: stops between its brightest and darkest exposure,
+   from the part of a flicker left over. beat: how many times a second that comes round from frame to frame; under one in two seconds it is a faint
+   band that hardly moves, so it takes a bigger gap to notice than brightness that pulses. */
+const RISK=['Flicker Free','Low Risk','Some Risk','High Risk'];
+function kRisk(hz,fps){const c=hz/fps/2,a=Math.abs(Math.sin(Math.PI*c)/(Math.PI*c)),gap=Math.log2((1+a)/(1-a)),t=hz/fps,beat=Math.abs(t-Math.round(t))*fps,[lo,hi]=beat<.5?[.5,1]:[.05,.5];return gap<.02?0:gap<lo?1:gap<hi?2:3}
+function drawFlk(){
+  const read=String(S.km||'').split(',').filter(Boolean),hz=kHz(),fps=S.kr;$('kp'+S.kp).checked=true;
+  $('kz').innerHTML=(read.length?`<optgroup label="From the Video">${read.map(v=>`<option value="${v}">${kName(v)}</option>`).join('')}</optgroup>`:'')+[['120','120 Hz (60 Hz Power)'],['100','100 Hz (50 Hz Power)']].filter(x=>!read.includes(x[0])).map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('')+'<option value="own">Set My Own</option>';
+  $('kz').value=S.kz;if($('kz').selectedIndex<0){S.kz='120';return drawFlk()}$('kow').hidden=S.kz!=='own';setV('ko',S.ko);
+  feed('rgk',X.r.map(v=>[v,xN(v)]),fps,fps+' fps');
+  const off=x=>Math.abs(x.deg-180),all=hz?FLK.shutters(hz,fps).filter(x=>off(x)>=.5):[],half=hz?{k:-1,deg:180,sec:.5/fps,cut:hz/fps/2,risk:kRisk(hz,fps)}:null,on=all.find(x=>x.k===S.kn)||half;
+  const sec=x=>{const d=1/x.sec;return d>=1?`1/${Math.abs(d-Math.round(d))<.05?Math.round(d):d.toFixed(1)}`:x.sec.toFixed(1)},deg=x=>+x.deg.toFixed(1)+'°';
+  const mark=(x,t)=>x.k<0?`<${t} class="cut r${x.risk}">${RISK[x.risk]}</${t}>`:'';
+  $('kbig').innerHTML=on?`${deg(on)}<small>${sec(on)} sec</small>${mark(on,'small')}`:'–';
+  /* one row at any width: each card gets an even share, and where there are too many to read, the ones farthest from 180 degrees drop out */
+  const kc=$('kc'),W=kc.clientWidth||570,g=W<420?4:8,room=Math.min(9,Math.floor((W+g)/(40+g)));
+  const list=[...all].sort((a,b)=>off(a)-off(b)).slice(0,room-1);if(on&&on.k>0&&!list.includes(on))list[list.length-1]=on;if(half)list.push(half);list.sort((a,b)=>a.deg-b.deg);
+  const n=hz&&fps/hz>1.0008?2:list.length||1,cw=(W-g*(n-1))/n;kc.style.cssText=`gap:${g}px;grid-template-columns:repeat(${n},minmax(0,1fr));--b:${Math.min(20,cw*.33).toFixed(1)}px;--s:${Math.min(13,cw*.29).toFixed(1)}px`;
+  kc.innerHTML=list.map(x=>`<button type="button" value="${x.k}" aria-pressed="${x===on}"><b>${deg(x)}</b><span>${sec(x)}${cw<62?'':' sec'}</span>${mark(x,'span')}</button>`).join('')+(hz&&fps/hz>1.0008?`<p>No Flicker-Free Shutter Above ${+(+hz).toFixed(1)} fps</p>`:'');drawWave(hz,fps,on)}
+/* the light over two frames, with the shutter's opening lit up: a whole number of flickers fits inside it, except where 180 degrees cuts one short */
+function drawWave(hz,fps,on){
+  const e=$('kw'),W=e.clientWidth;if(!W)return;const H=112,x0=1,w=W-2,span=2/fps,top=24,bot=88,y=t=>bot-(bot-top)*(.18+.82*Math.abs(Math.sin(Math.PI*hz*t))),n=Math.min(1600,Math.max(200,Math.round(w))),path=(a,b)=>{let d='';for(let i=0;i<=n;i++){const t=a+(b-a)*i/n;d+=`${i?'L':'M'}${(x0+t/span*w).toFixed(1)} ${y(t).toFixed(1)}`}return d},X1=t=>x0+t/span*w;
+  let s='';const many=hz*span>w/4;for(const f of[0,1/fps]){if(on){const a=f,b=Math.min(f+on.sec,f+1/fps);s+=`<rect x="${X1(a)}" y="${top-8}" width="${X1(b)-X1(a)}" height="${bot-top+8}" fill="#fea934" fill-opacity=".1"/>`+(many?`<rect x="${X1(a)}" y="${top}" width="${X1(b)-X1(a)}" height="${bot-top}" fill="#fea934" fill-opacity=".45"/>`:`<path d="${path(a,b)}L${X1(b)} ${bot}L${X1(a)} ${bot}z" fill="#fea934" fill-opacity=".45"/>`)}}
+  if(hz&&!many)s+=`<path d="${path(0,span)}" fill="none" stroke="#a8b0bf" stroke-width="1.5"/>`;s+=`<path d="M0 ${bot}H${W}" stroke="#5b6579" stroke-width="2"/>`;for(const k of[0,1]){s+=`<path d="M${X1(k/fps)} ${top-14}V${bot+6}" stroke="#5b6579" stroke-width="1.5"/><text x="${X1((k+.5)/fps)}" y="${bot+20}" text-anchor="middle" font-size="14" style="fill:#a8b0bf">Frame ${k+1}</text>`}s+=`<path d="M${W-1} ${top-14}V${bot+6}" stroke="#5b6579" stroke-width="1.5"/>`;
+  e.setAttribute('viewBox',`0 0 ${W} ${H}`);e.innerHTML=s;e.setAttribute('aria-label',!on?'No flicker rate set':on.k<0&&Math.abs(on.cut-Math.round(on.cut))>.02?`The shutter stays open for ${+on.cut.toFixed(2)} flickers of the light, so the last one is cut short`:(n=>`The shutter stays open for ${n} whole flicker${n>1?'s':''} of the light`)(on.k<0?Math.round(on.cut):on.k))}
+const kSay=(t,dim)=>{$('ks').textContent=t;$('ks').classList.toggle('no',!!dim)};
+/* the clip's frames are kept, so a change of 240 or 120 is answered without reading it again */
+const CLIP={g:null,n:0};
+function readFlk(){
+  const r=FLK.measure(CLIP.g,+S.kp);S.kn=-1;
+  if(r.dark)return kSay('Too dark or too bright to read. Try again closer to the light.');
+  if(r.none){if(S.kp==='120')return kSay('No flicker found, but 120 fps hides 60 Hz power. Film it again at 240 fps.');return kSay('No flicker found.')}
+  const got=[r.hz,...r.other].map(v=>String(Math.round(v)));S.km=got.join();S.kz=got[0];drawFlk();save();
+  kSay(r.sure?`The light flickers at ${kName(got[0])}.`:`Not sure. It could be ${got.map(kName).join(', ').replace(/, ([^,]*)$/,' or $1')}.`)}
+async function takeClip(file){const me=++CLIP.n,gone=()=>me!==CLIP.n;CLIP.g=null;$('kb').textContent='Reading…';kSay('Opening the video…',1);
+  try{const c=await FLK.openClip(file);if(gone())return;if(c.F.length<48){kSay('That video is too short.');return}
+    const real=c.rate>200?'240':c.rate>100?'120':'';if(real)S.kp=real; // a clip that still carries its true rate answers the question itself
+    const g=await FLK.frames(c,p=>{if(!gone())kSay(`Reading the video, ${Math.min(99,Math.round(p*100))}%`,1)},gone);if(gone())return;CLIP.g=g;drawFlk();readFlk()}
+  catch(e){if(!gone()){console.warn(e);kSay('This video would not open here. Try another video or browser.')}}
+  finally{if(!gone())$('kb').textContent='Select Another Video'}}
 function save(){try{localStorage.setItem('cine-dof-v2',JSON.stringify(S))}catch(e){}}
 
 /* ---------- geared rings: a lens seen from the side, turned by dragging ----------
    Each ring has a list of clicks [value, engraved label or ''], evenly spaced around it. at is the click under the pointer line and may sit
    between two for a typed value. While dragging, the ring lags near a click and jumps past halfway, so it feels magnetic. */
+/* ---------- Flicker: reads a slow-motion clip and finds how fast a light flickers. Built into the page by build.py; tested by flicker.cjs ----------
+   A phone hands a slow-motion clip to a page as an ordinary 30 fps file, so the rate it was shot at has to be told. The start and end play at normal speed,
+   with most frames left out, so only the stretch where the flicker shows is measured. */
+const FLK=(()=>{
+const ROWS=90,COLS=32; // what is kept of each frame: sensor lines down, averages across
+/* ---- the container: where each frame sits in an mp4 or mov, read in pieces so a big clip never has to fit in memory ---- */
+async function openClip(file){
+  const at=async(o,n)=>new DataView(await file.slice(o,o+n).arrayBuffer()),tag=(v,o)=>String.fromCharCode(v.getUint8(o),v.getUint8(o+1),v.getUint8(o+2),v.getUint8(o+3));
+  let o=0,moov=null;while(o+8<=file.size){const v=await at(o,16);let n=v.getUint32(0),h=8;const t=tag(v,4);if(n===1){n=Number(v.getBigUint64(8));h=16}else if(!n)n=file.size-o;if(n<h)break;if(t==='moov'){moov=await at(o+h,n-h);break}o+=n}
+  if(!moov)throw Error('no moov');
+  const kids=(v,s,e)=>{const r={};for(let p=s;p+8<=e;){let n=v.getUint32(p);const t=tag(v,p+4);if(n<8)break;(r[t]??=[]).push([p+8,Math.min(e,p+n)]);p+=n}return r},V=moov;
+  for(const[s,e]of kids(V,0,V.byteLength).trak||[]){
+    const trak=kids(V,s,e),mdia=kids(V,...trak.mdia[0]),hd=mdia.hdlr[0][0];if(tag(V,hd+8)!=='vide')continue;
+    const mh=mdia.mdhd[0][0],scale=V.getUint32(mh+(V.getUint8(mh)?20:12)),tk=trak.tkhd[0][0],mx=tk+(V.getUint8(tk)?52:40),turn=(Math.round(Math.atan2(V.getInt32(mx+4),V.getInt32(mx))/Math.PI*2)+4)%4;
+    const st=kids(V,...kids(V,...mdia.minf[0]).stbl[0]),sd=st.stsd[0][0]+8,kind=tag(V,sd+4),W=V.getUint16(sd+32),H=V.getUint16(sd+34),ex=kids(V,sd+86,sd+V.getUint32(sd));
+    const u32=(b,i)=>V.getUint32(b+4*i),z=st.stsz[0][0],n=u32(z,2),size=i=>u32(z,1)||u32(z,3+i),c0=(st.stco||st.co64)[0][0],chunk=i=>st.stco?u32(c0,2+i):Number(V.getBigUint64(c0+8+8*i)),chunks=u32(c0,1);
+    const F=[],sc=st.stsc[0][0],runs=u32(sc,1);for(let c=0,r=0,i=0;c<chunks;c++){while(r+1<runs&&u32(sc,2+3*(r+1))<=c+1)r++;let p=chunk(c);for(let k=u32(sc,3+3*r);k--&&i<n;i++){F.push({o:p,n:size(i),key:!st.stss});p+=size(i)}}
+    if(st.stss){const b=st.stss[0][0];for(let i=u32(b,1);i--;)F[u32(b,2+i)-1].key=true}
+    {const b=st.stts[0][0];let t=0,i=0;for(let r=0;r<u32(b,1);r++)for(let k=u32(b,2+2*r);k--&&i<n;){F[i++].t=t;t+=u32(b,3+2*r)}}
+    if(st.ctts){const b=st.ctts[0][0];let i=0;for(let r=0;r<u32(b,1);r++)for(let k=u32(b,2+2*r);k--&&i<n;)F[i++].t+=V.getInt32(b+12+8*r)}
+    const box=k=>ex[k]&&new Uint8Array(V.buffer,V.byteOffset+ex[k][0][0],ex[k][0][1]-ex[k][0][0]),hex=x=>x.toString(16).padStart(2,'0');let codec=kind,description;
+    if(box('avcC')){description=box('avcC').slice();codec=kind+'.'+[1,2,3].map(i=>hex(description[i])).join('')}
+    else if(box('hvcC')){const d=description=box('hvcC').slice();let f=0,x=(d[2]<<24|d[3]<<16|d[4]<<8|d[5])>>>0;for(let i=0;i<32;i++){f=(f<<1|x&1)>>>0;x>>>=1}let c=[...d.slice(6,12)];while(c.length&&!c[c.length-1])c.pop();
+      codec=[kind,['','A','B','C'][d[1]>>6]+(d[1]&31),f.toString(16),(d[1]&32?'H':'L')+d[12],...c.map(b=>b.toString(16))].join('.')}
+    else if(box('vpcC')){const d=box('vpcC');codec=['vp09',...[d[4],d[5],d[6]>>4].map(x=>String(x).padStart(2,'0'))].join('.')}
+    const t=F.map(f=>f.t).sort((a,b)=>a-b),gaps=t.slice(1).map((x,i)=>x-t[i]).sort((a,b)=>a-b);
+    return{file,F,scale,W,H,turn,codec,description,t0:t[0],rate:scale/(gaps[gaps.length>>1]||scale)}}
+  throw Error('no video')}
+/* ---- the pictures, squeezed to ROWS by COLS of light. turn: quarter turns between the sensor and the upright picture ---- */
+function squeezer(W,H){const c=document.createElement('canvas');c.width=128;c.height=ROWS;const g=c.getContext('2d',{willReadFrequently:true}),lin=Float32Array.from({length:256},(_,i)=>(i/255)**2.2);g.imageSmoothingQuality='high';
+  return(src,turn=0)=>{g.setTransform(1,0,0,1,0,0);if(turn){g.translate(64,ROWS/2);g.scale(128/W,ROWS/H);g.rotate(-turn*Math.PI/2);turn&1?g.drawImage(src,-H/2,-W/2,H,W):g.drawImage(src,-W/2,-H/2,W,H)}else g.drawImage(src,0,0,128,ROWS);
+    const d=g.getImageData(0,0,128,ROWS).data,o=new Float32Array(ROWS*COLS);for(let i=0;i<128*ROWS;i++)o[(i>>7)*COLS+((i&127)>>2)]+=(lin[d[4*i]]+lin[d[4*i+1]])/8;return o}}
+const MOST=720; // frames are plenty: 3 seconds of light at 240 fps
+async function frames(clip,step,stop=()=>false){
+  const{F}=clip,order=[...F.keys()].sort((a,b)=>F[a].t-F[b].t),n=Math.min(MOST,F.length),skip=(F.length-n)>>1,want=new Set(order.slice(skip,skip+n)),squeeze=squeezer(clip.W,clip.H);
+  const config={codec:clip.codec,codedWidth:clip.W,codedHeight:clip.H,description:clip.description,optimizeForLatency:false};
+  if(window.VideoDecoder&&(await VideoDecoder.isConfigSupported(config).catch(()=>({}))).supported)try{return await fast()}catch(e){if(stop())throw e;console.warn(e)}
+  return slow();
+  async function fast(){let a=Math.min(...want);const b=Math.max(...want),us=i=>Math.round((F[i].t-clip.t0)*1e6/clip.scale),need=new Set([...want].map(us));while(a&&!F[a].key)a--;
+    const out=[];let bad=null;const d=new VideoDecoder({output:f=>{if(need.has(f.timestamp)){out.push([f.timestamp,squeeze(f)]);step(out.length/n)}f.close()},error:e=>{bad=e}});d.configure(config);
+    for(let i=a;i<=b;i++){while(d.decodeQueueSize>12&&!bad)await new Promise(r=>setTimeout(r,4));if(bad)throw bad;if(stop()){d.close();throw Error('stopped')}
+      d.decode(new EncodedVideoChunk({type:F[i].key?'key':'delta',timestamp:us(i),data:await clip.file.slice(F[i].o,F[i].o+F[i].n).arrayBuffer()}))}
+    await d.flush();d.close();if(bad||out.length<n*.9)throw bad||Error('frames missing');return out.sort((x,y)=>x[0]-y[0]).map(x=>x[1])}
+  /* no direct way to the frames: step an ordinary video through them, which is slower */
+  async function slow(){const v=document.createElement('video'),url=URL.createObjectURL(clip.file),once=(k,ms)=>new Promise((r,j)=>{const t=setTimeout(()=>j(Error('no answer')),ms);v.addEventListener(k,()=>{clearTimeout(t);r()},{once:true});v.addEventListener('error',()=>{clearTimeout(t);j(Error('will not play'))},{once:true})});
+    try{v.muted=v.playsInline=true;v.preload='auto';const ready=once('loadeddata',15000);v.src=url;v.load();await ready;const all=order.slice(skip,skip+n),m=Math.min(360,n),s=(n-m)>>1,out=[],half=.5/clip.rate;
+      for(const i of all.slice(s,s+m)){if(stop())throw Error('stopped');const done=once('seeked',6000);v.currentTime=(F[i].t-clip.t0)/clip.scale+half;await done;out.push(squeeze(v,clip.turn));step(out.length/m)}return out}
+    finally{v.removeAttribute('src');v.load();URL.revokeObjectURL(url)}}}
+/* ---- the sums. g: frames from above, fs: the rate they were shot at ----
+   Returns {hz, sure, mains, other: [rates it could also be]}, {none: true} or {dark: true}. A light at a multiple of fs looks steady, so 120 Hz cannot be seen at 120 fps. */
+function measure(g,fs){
+  const n=g.length;if(n<48)return{none:true};
+  const BR=10,BC=8,cells=[],hp=x=>{const o=new Float32Array(n);for(let i=0;i<n;i++){let s=0,k=0;for(let j=Math.max(0,i-5);j<=Math.min(n-1,i+5);j++){s+=x[j];k++}o[i]=x[i]-s/k}return o};
+  const patch=(r0,r1,c0,c1)=>{const x=new Float32Array(n);let top=0;for(let i=0;i<n;i++){let s=0;for(let r=r0;r<r1;r++)for(let c=c0;c<c1;c++){const v=g[i][r*COLS+c];s+=v;if(v>.44)top++}x[i]=s}
+    const k=(r1-r0)*(c1-c0),m=x.reduce((a,b)=>a+b)/n;if(m/k<.0015||top>.25*n*k)return null;return hp(x.map(v=>v/m-1))}; // too dark or burnt out says nothing
+  for(let r=0;r<BR;r++)for(let c=0;c<BC;c++){const x=patch(r*ROWS/BR,(r+1)*ROWS/BR,c*COLS/BC,(c+1)*COLS/BC);if(x)cells.push(x)}
+  if(cells.length<4)return{dark:true};
+  const wave=(x,a,s,e)=>{let p=0,q=0,w=0;const cs=Math.cos(2*Math.PI*a),sn=Math.sin(2*Math.PI*a);let c=1,d=0;for(let i=s;i<e;i++){const h=.5-.5*Math.cos(2*Math.PI*(i-s+.5)/(e-s));p+=h*x[i]*c;q-=h*x[i]*d;w+=h;const t=c*cs-d*sn;d=c*sn+d*cs;c=t}return[p/w,q/w]};
+  const power=(a,s,e)=>{let P=0;for(const x of cells){const[p,q]=wave(x,a,s,e);P+=p*p+q*q}return P/cells.length/(a>.497?2:1)};
+  const LO=.07,W=48,grid=[];for(let a=LO;a<=.5001;a+=1/160)grid.push(Math.min(.5,a));
+  const wins=[];for(let s=0;s+W<=n;s+=12)wins.push(s);const M=wins.map(s=>grid.map(a=>power(a,s,s+W)));
+  const mid=v=>{const s=[...v].sort((a,b)=>a-b);return s[s.length>>1]},score=grid.map((_,j)=>M.reduce((t,m)=>t+m[j]/(mid(m)+1e-10),0)/M.length),best=score.indexOf(Math.max(...score));
+  /* the stretch where the flicker shows */
+  const env=M.map(m=>Math.max(...m.slice(Math.max(0,best-1),best+2))),strong=[...env].sort((a,b)=>b-a)[Math.floor(env.length*.25)];let run=[0,0],s0=-1;env.forEach((v,i)=>{if(v>strong*.2){if(s0<0)s0=i;if(i-s0>=run[1]-run[0])run=[s0,i]}else s0=-1});
+  const s=wins[run[0]],e=wins[run[1]]+W;let a=grid[best],w=1/160;for(let k=0;k<5;k++){let top=-1,at=a;for(let j=-6;j<=6;j++){const b=Math.min(.5,a+j*w/6*1.5),P=power(b,s,e);if(P>top*(1+1e-9)){top=P;at=b}}a=at;w/=3}
+  const floor=mid(grid.filter(b=>Math.abs(b-a)>.02).map(b=>power(b,s,e))),amp=Math.sqrt(power(a,s,e))*2,snr=power(a,s,e)/(floor+1e-12);
+  if(snr<25||amp<.0012)return{none:true,snr,amp};
+  /* the bands: how many flickers go by while the sensor is read from its first line to its last. Each line is fitted with a cosine and a sine at the rate found. */
+  let turns=null;{const near=[];for(let b=a-.0012;b<=a+.0012;b+=.00008)if(b<=.5+.0012)near.push(b);
+    const lines=[];for(let r=0;r<ROWS;r+=2)for(let c=0;c<4;c++){const x=patch(r,r+2,c*8,c*8+8);if(x)lines.push([r+1,x])}
+    const fit=b=>{let err=0;const out=[];let cc=0,ss=0,cs=0;const C=[],D=[];for(let i=s;i<e;i++){const c=Math.cos(2*Math.PI*b*i),d=Math.sin(2*Math.PI*b*i);C.push(c);D.push(d);cc+=c*c;ss+=d*d;cs+=c*d}const det=cc*ss-cs*cs;if(det<1e-3*cc*(e-s))return null;
+      for(const[r,x]of lines){let p=0,q=0,t=0;for(let i=s;i<e;i++){p+=x[i]*C[i-s];q+=x[i]*D[i-s];t+=x[i]*x[i]}const u=(p*ss-q*cs)/det,v=(q*cc-p*cs)/det;err+=t-u*p-v*q;out.push([r/ROWS,u,-v])}return{err,out,b}};
+    const F=near.map(fit).filter(Boolean).sort((x,y)=>x.err-y.err)[0];
+    if(F){let tot=0;for(const[,u,v]of F.out)tot+=Math.hypot(u,v);let top=0,at=0;for(let k=-14;k<=14;k+=.02){let p=0,q=0;for(const[y,u,v]of F.out){const c=Math.cos(2*Math.PI*k*y),d=Math.sin(2*Math.PI*k*y);p+=u*c+v*d;q+=v*c-u*d}const m=Math.hypot(p,q);if(m>top){top=m;at=k}}if(top>.6*tot)turns=at;a=F.b}}
+  /* every rate that would look like this at fs, and which of them the bands allow: a phone reads its sensor in 1.2 ms to one whole frame */
+  const all=[];for(let k=0;k*fs<3000;k++)for(const[f,sg]of[[k*fs+a*fs,1],[(k+1)*fs-a*fs,-1]])if(f>=45&&!all.some(x=>Math.abs(x[0]-f)<.8))all.push([f,sg]);all.sort((x,y)=>x[0]-y[0]);
+  const lo=.0012,hi=1.05/fs,slack=.22,fits=([f,sg])=>turns===null||sg*turns>f*lo-slack&&sg*turns<f*hi+slack;
+  const plug=[120,100].find(m=>all.some(x=>Math.abs(x[0]-m)<.6)),pf=plug&&all.find(x=>Math.abs(x[0]-plug)<.6),half=Math.abs(a-.5)<.0025; // at exactly half the rate both directions look alike
+  const ok=x=>fits(x)||half&&fits([x[0],-x[1]]);
+  if(plug&&ok(pf))return{hz:plug,mains:true,sure:true,other:[],amp,snr,turns,from:s,to:e};
+  const left=all.filter(ok),pick=left.length?left:all;return{hz:pick[0][0],sure:left.length===1&&turns!==null,other:pick.slice(1,4).map(x=>x[0]),amp,snr,turns,from:s,to:e}}
+/* ---- the shutters: open for a whole number of flickers, and never longer than the frame ---- */
+const shutters=(hz,fps)=>{const o=[];for(let k=1;k<=5000&&k*fps/hz<=1.0008;k++)o.push({k,deg:Math.min(360,360*k*fps/hz),sec:k/hz});return o};
+return{ROWS,COLS,openClip,frames,measure,shutters}})();
+
 const RINGS={},TOOTH=7, // width of one gear tooth and its gap, in px. The same on every ring whatever its size, as 0.8 pitch gears are
   calm=matchMedia('(prefers-reduced-motion:reduce)');
 /* Marks need not be evenly spaced: a list entry may carry its place on the ring as a third item, counted in gaps.
@@ -1731,6 +1875,11 @@ const stepD=k=>{const s=fine(S.d*1000-1)/1000||(S.u==='ft'?(S.d<3.05?.0254:.3048
 
 for(const[i,t,gap,k]of[['rgr','Rate',44,'r'],['rgh','Shutter',42,'h'],['rgi','EI',22,'i'],['rgn','ND',40,'d'],['rgx','Iris',24,'t']])ring(i,t,gap,v=>{S['y'+k]=v;drawExp();save()});
 for(const k of'rhidt')on('x'+k,'change',e=>{const v=+e.target.value;if(S['y'+k]===S['x'+k])S['y'+k]=v;S['x'+k]=v;drawExp();save()}); // a ring that has not been turned away follows the start
+ring('rgk','Rate',44,v=>{S.kr=v;if(S.kn>0)S.kn=-1;drawFlk();save()});
+on('kb','click',()=>$('kf').click());on('kf','change',e=>{const f=e.target.files[0];e.target.value='';if(f)takeClip(f)});
+for(const v of['240','120'])on('kp'+v,'change',()=>{S.kp=v;save();if(CLIP.g)readFlk()});
+on('kz','change',e=>{S.kz=e.target.value;S.kn=-1;drawFlk();save();if(S.kz==='own')$('ko').focus()});on('ko','input',e=>{S.ko=e.target.value;S.kn=-1;drawFlk();save()});
+on('kc','click',e=>{const b=e.target.closest('button');if(!b)return;S.kn=+b.value;drawFlk();save();tick()});
 on('x0','click',()=>{for(const k of'rhidt')S['y'+k]=S['x'+k];drawExp();save();tick()});
 on('xc','click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;S['y'+b.value]=+b.dataset.v;drawExp();save();tick()});
 for(const i of['rgf','rgf2','rgf3'])ring(i,'Zoom',54,v=>{S.f=v;if(lens().p)sync();else update()},k=>{const l=lens();if(l.p||S.gen)RINGS[i].go(Math.min(RINGS[i].list.length-1,Math.max(0,RINGS[i].sel+k)),160);else{S.f=Math.min(l.z[1],Math.max(l.z[0],k>0?Math.floor(S.f+.001)+1:Math.ceil(S.f-.001)-1));update()}});
@@ -1927,7 +2076,7 @@ on('rm','click',e=>{const b=e.target.closest('[data-c]');if(b){S.rm=b.dataset.c;
 for(const k of['rb','rg'])on(k,'input',e=>{const v=parseFloat(e.target.value.replace(/,/g,''));if(v>0&&v<1e7){S[k]=String(v);update()}});
 return drawRec})();
 /* ---------- pages ---------- */
-const VIEWS=['coverage','data','exposure','focus','framelines'];
+const VIEWS=['coverage','data','exposure','flicker','focus','framelines'];
 /* Focus and Data hold the camera menus in their own frame, and Focus the unit switch too; the other pages have them where they were written */
 const uhome=$('unit').parentNode,camf=$('bodyl').parentNode;
 function placeMenus(){const v=document.body.dataset.view,row=$({focus:'cocg',data:'recg'}[v]);
@@ -1937,7 +2086,7 @@ function setView(v){v=VIEWS.includes(v)?v:VIEWS[0];document.body.dataset.view=v;
 $('nav').addEventListener('click',e=>{const a=e.target.closest('a');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();const v=a.hash.slice(1);if(!a.hasAttribute('aria-current'))tick();try{history.pushState(null,'','#'+v)}catch(x){}setView(v)}); // the address can be saved; where a page may not change it, the buttons still work
 for(const t of['popstate','hashchange'])addEventListener(t,()=>setView(location.hash.slice(1)));
 setView(location.hash.slice(1));
-const ro=new ResizeObserver(()=>{moveNav();if(last.r!==undefined){drawMeter(xEv('y')-xEv('x'));drawSide(last.r,last.D,last.fh);drawCov();Object.values(RINGS).forEach(drawRing);if(shot)drawView(...shot);if(!$('fls').hidden)drawFlp(flFrames())}});ro.observe($('side'));ro.observe($('xm'));ro.observe(document.querySelector('header')); // the header shows on every page
+const ro=new ResizeObserver(()=>{moveNav();if(last.r!==undefined){drawMeter(xEv('y')-xEv('x'));drawFlk();drawSide(last.r,last.D,last.fh);drawCov();Object.values(RINGS).forEach(drawRing);if(shot)drawView(...shot);if(!$('fls').hidden)drawFlp(flFrames())}});ro.observe($('side'));ro.observe($('xm'));ro.observe($('kw'));ro.observe(document.querySelector('header')); // the header shows on every page
 document.fonts?.addEventListener?.('loadingdone',()=>{moveNav();if(last.r!==undefined){drawSide(last.r,last.D,last.fh);covKey='';drawCov();Object.values(RINGS).forEach(drawRing)}}); // label widths change with the font
 function start(d){let o=null;try{o=JSON.parse(localStorage.getItem('cine-dof-v2'))}catch(e){}
   S={...DEF,...(d&&d.cam?d:o&&o.cam?o:{})}; // the first visit opens on DEF, rings at their minimums (0 is raised to the lens's own); after that the page comes back as it was left
@@ -1947,6 +2096,7 @@ function start(d){let o=null;try{o=JSON.parse(localStorage.getItem('cine-dof-v2'
   let again=!!(d&&d.cam)||performance.getEntriesByType?.('navigation')[0]?.type==='reload';try{again=again||!!sessionStorage.getItem('cine-open');sessionStorage.setItem('cine-open','1')}catch(e){}
   if(!again){S.gb=S.gc='';if(S.gen)Object.assign(S,opening());else S.o=null} // a new visit starts with framelines B and C off and Focus at its opening settings; a refresh in the same tab keeps them
   if(!again||[...'rhidt'].some(k=>!X[k].includes(S['x'+k])||k!=='h'&&!X[k].includes(S['y'+k])||!(S['y'+k]>=0)))Object.assign(S,XP0());
+  if(!again)Object.assign(S,{kp:'240',kz:'120',ko:'',kr:23.976,kn:-1,km:''});if(!X.r.includes(S.kr))S.kr=23.976;if(S.kp!=='120')S.kp='240';
   if(!S.cm)S.coc='tv'; // cm: the circle of confusion was picked by hand; until then it is the TV one, whatever an older save holds
   if(S.coc==='crit')S.coc='cinema';else if(S.coc!=='cus'&&!SCREENS.some(x=>x[0]===S.coc))S.coc='tv';delete S.snd; // the sound switch is gone; the device's own volume does that
   pickLens();sync();window.claude?.hot?.snapshot?.(()=>S)}
